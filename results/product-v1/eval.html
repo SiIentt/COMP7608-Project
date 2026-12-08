@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace · Evaluation panel</title>
+<meta name="description" content="Every score the report cites, with the file that produced it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316453c'/%3E%3Cpath d='M8 11h16M16 11v13' stroke='%2379d2b4' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#12211d;--muted:#5f716c;--line:#d9e3dd;--bone:#f4f6f4;--card:#fff;--mint:#e3f3ea;--deep:#16453c;--accent:#2f7d68}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bone);color:var(--ink);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 28px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+header b{font-size:19px;letter-spacing:-.01em}
+header span{color:var(--muted);font-size:13px}
+header a{margin-left:auto;color:var(--accent);font-size:13px;text-decoration:none;font-weight:600}
+header a:hover{text-decoration:underline}
+main{max-width:1180px;margin:0 auto;padding:22px 28px 60px}
+h1{font-size:24px;margin:6px 0 4px;letter-spacing:-.02em}
+.lede{color:var(--muted);margin:0 0 18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+section h2{font-size:15px;margin:0 0 4px;letter-spacing:-.01em}
+section p.note{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.best{font-weight:700;color:var(--deep)}
+td.cfg{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:11.5px;color:var(--muted)}
+.src{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:11px;color:#7a8b85}
+.empty{color:var(--muted);font-size:12.5px;padding:10px 0}
+footer{color:var(--muted);font-size:12px;padding:4px 28px 26px;max-width:1180px;margin:0 auto}
+</style>
+</head>
+<body>
+<header>
+  <b>Trace</b><span>Tool recall + model judgement · evaluation panel</span>
+  <a href="/">← Review desk</a>
+</header>
+<main>
+  <h1>Evaluation panel</h1>
+  <p class="lede">Every number the report cites, read from a stored score file. Nothing here calls a model or a GPU: it is a view over <code>results/</code>.</p>
+  <div id="sections" aria-live="polite"><div class="empty">Loading…</div></div>
+</main>
+<footer id="stamp"></footer>
+<script>
+const COLUMNS = {
+  triage_gold: [["json_valid","JSON valid"],["evidence_valid","Evidence valid"],["contract_macro_evidence","Contract macro evid."],["gold_verdict_acc","Gold acc"],["gold_worth_fix_precision","Worth-fix P"],["gold_worth_fix_recall","Worth-fix R"]],
+  triage_goldv2: [["n","n"],["model_only","Model only"],["with_rules","With rules"]],
+  triage_modern08: [["n","n"],["model_only","Model only"],["with_rules","With rules"],["abstain_all_baseline","Abstain-all baseline"],["non_abstain_model","Non-abstain (model)"],["non_abstain_rules","Non-abstain (rules)"]],
+  triage_v5: [["v3_model","v3 model"],["v3_with_rules","v3 + rules"],["v5b_model","v5b model"],["v5b_with_rules","v5b + rules"],["v5_model","v5 model"],["v5_with_rules","v5 + rules"]],
+  triage_v5_seeds: [["model_mean","Model mean"],["model_sd","Model sd"],["model_ci_low","Model CI low"],["model_ci_high","Model CI high"],["rules_mean","Rules mean"],["rules_sd","Rules sd"],["rules_ci_low","Rules CI low"],["rules_ci_high","Rules CI high"]],
+  triage_v5_ablations: [["rows","Rows"],["rank","Rank"],["gold60_m","gold-60 (m)"],["gold60_r","gold-60 (+r)"],["m08e_m","0.8 holdout (m)"],["m08e_r","0.8 holdout (+r)"],["neg381_m","neg-381 (m)"]],
+  safe_100: [["contracts","Contracts"],["alerts_remaining","Alerts left"],["mean_per_contract","Mean / contract"],["suppressed","Suppressed"],["suppression_rate","Suppress rate"],["gold_v2_acc","gold-v2 acc (60)"]],
+  triage_holdout: [["n","n"],["agreement","Agreement"],["negative_recall","Neg. recall"],["false_abstain","False abstain"]],
+  triage_fold: [["json_valid","JSON valid"],["evidence_valid","Evidence valid"],["gold_verdict_acc","Acc"],["gold_worth_fix_precision","Worth-fix P"],["gold_worth_fix_recall","Worth-fix R"]],
+  triage_negatives: [["agreement","Agreement"],["negative_recall","Neg. recall"],["false_abstain","False abstain"],["likely_recall","Likely recall"]],
+  triage_distractors: [["rows","Rows"],["insufficient_rate","Abstain rate"],["misses","Misses"]],
+  triage_kappa: [["n","n"],["agreement","Agreement"],["cohen_kappa","Cohen κ"],["kappa_ci95","95% Bootstrap CI"]],
+  discovery: [["macro_f1","Macro F1"],["matched","Matched"],["targets","Targets"],["none_ok","Empty ok"],["prompts","Windows"]],
+  c4_mvp: [["pos_hit","Pos hit (32)"],["neg_fp","Unlab. FP (20)"],["precision","Precision"],["recall","Recall"],["f1","F1"],["grounded_exact_pos","Grounded (32)"],["mech_aligned_pos","Mech. aligned"],["json_collapse","JSON bad"]],
+  repair_rq3: [["n","n"],["compile_rate","Compile"],["alert_clear_rate","Alert clear"],["abi_same_rate","ABI same"],["fixture_evm_pass_rate","EVM pass (15)"],["genuine_fix_rate","Audit fix (30)"],["mean_seconds","Mean s"]],
+  proposal_ci_swc: [["primary_metric","Primary metric"],["primary_ci95","Primary 95% CI"],["secondary_metric","Secondary metric"],["secondary_ci95","Secondary 95% CI"],["tertiary_metric","Additional metric"],["audit_check","Verification"]]
+};
+const HIGHER_IS_BETTER = new Set(["json_valid","evidence_valid","contract_macro_evidence","gold_verdict_acc","gold_worth_fix_precision","gold_worth_fix_recall","model_only","with_rules","v3_model","v3_with_rules","v5b_model","v5b_with_rules","v5_model","v5_with_rules","model_mean","rules_mean","gold60_m","gold60_r","m08e_m","m08e_r","neg381_m","suppression_rate","gold_v2_acc","agreement","negative_recall","likely_recall","insufficient_rate","cohen_kappa","macro_f1","matched","none_ok","pos_hit","precision","recall","f1","grounded_exact_pos","mech_aligned_pos","compile_rate","alert_clear_rate","abi_same_rate","fixture_evm_pass_rate","genuine_fix_rate"]);
+function fmt(v){
+  if(v === null || v === undefined) return "—";
+  if(typeof v === "number") return Number.isInteger(v) ? String(v) : v.toFixed(4);
+  if(Array.isArray(v)) return "[" + v.map(x => typeof x === "number" ? x.toFixed(4) : String(x)).join(", ") + "]";
+  if(typeof v === "object") return Object.entries(v).map(([k,n]) => k + " " + n).join(" · ");
+  return String(v);
+}
+function render(section){
+  const cols = COLUMNS[section.id] || [];
+  const wrap = document.createElement("section");
+  wrap.innerHTML = '<h2></h2><p class="note"></p>';
+  wrap.querySelector("h2").textContent = section.title;
+  wrap.querySelector("p.note").textContent = section.note || "";
+  if(!section.rows.length){
+    const p = document.createElement("div");
+    p.className = "empty";
+    p.textContent = "No score files yet for this section.";
+    wrap.appendChild(p);
+    return wrap;
+  }
+  const table = document.createElement("table");
+  const thead = document.createElement("thead");
+  const hr = document.createElement("tr");
+  ["Runner"].concat(cols.map(c => c[1])).forEach((label, i) => {
+    const th = document.createElement("th");
+    th.textContent = label;
+    if(i > 0) th.style.textAlign = "left";
+    hr.appendChild(th);
+  });
+  thead.appendChild(hr);
+  table.appendChild(thead);
+  const tbody = document.createElement("tbody");
+  const best = {};
+  cols.forEach(([key]) => {
+    if(!HIGHER_IS_BETTER.has(key)) return;
+    const vals = section.rows.map(r => r.metrics[key]).filter(v => typeof v === "number");
+    if(vals.length) best[key] = Math.max.apply(null, vals);
+  });
+  section.rows.forEach(row => {
+    const tr = document.createElement("tr");
+    const name = document.createElement("td");
+    name.textContent = row.label;
+    tr.appendChild(name);
+    cols.forEach(([key]) => {
+      const td = document.createElement("td");
+      td.className = "num";
+      td.textContent = fmt(row.metrics[key]);
+      if(best[key] !== undefined && row.metrics[key] === best[key]) td.className = "num best";
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+    const src = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = cols.length + 1;
+    td.className = "src";
+    td.textContent = row.source + (row.updated ? " · updated " + row.updated : "");
+    src.appendChild(td);
+    tbody.appendChild(src);
+  });
+  table.appendChild(tbody);
+  const tblWrap = document.createElement("div");
+  tblWrap.className = "tbl-wrap";
+  tblWrap.appendChild(table);
+  wrap.appendChild(tblWrap);
+  return wrap;
+}
+const EMBEDDED = window.__PANEL__ || null;
+(EMBEDDED ? Promise.resolve(EMBEDDED) : fetch("/api/eval").then(r => r.json())).then(panel => {
+  const host = document.getElementById("sections");
+  host.textContent = "";
+  (panel.sections || []).forEach(s => host.appendChild(render(s)));
+  document.getElementById("stamp").textContent = "Panel generated " + (panel.generated || "?") + " · best value per column shown in bold where higher is better";
+}).catch(err => {
+  document.getElementById("sections").innerHTML = '<div class="empty">Could not load /api/eval: ' + err + '</div>';
+});
+</script>
+</body>
+</html>

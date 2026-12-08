@@ -1,0 +1,82 @@
+{
+  "results/triage-v1/runs/R0-rules.jsonl": {
+    "n": 30,
+    "agree": 0.4667,
+    "neg_recall": 0.75,
+    "false_abstain": 0.4167,
+    "confusion": {
+      "('likely', 'likely')": 3,
+      "('insufficient', 'insufficient')": 6,
+      "('likely', 'insufficient')": 7,
+      "('confirmed', 'confirmed')": 5,
+      "('confirmed', 'insufficient')": 5,
+      "('confirmed', 'likely')": 2,
+      "('insufficient', 'confirmed')": 2
+    }
+  },
+  "results/triage-v1/runs/R1-base.jsonl": {
+    "n": 30,
+    "agree": 0.4,
+    "neg_recall": 0.5,
+    "false_abstain": 0.4167,
+    "confusion": {
+      "('likely', 'likely')": 1,
+      "('insufficient', 'insufficient')": 4,
+      "('likely', 'confirmed')": 7,
+      "('confirmed', 'insufficient')": 5,
+      "('insufficient', 'confirmed')": 4,
+      "('confirmed', 'confirmed')": 7,
+      "('likely', 'insufficient')": 2
+    }
+  },
+  "results/triage-v1/runs/R2-epoch1.jsonl": {
+    "n": 30,
+    "agree": 0.3333,
+    "neg_recall": 0.0,
+    "false_abstain": 0.0833,
+    "confusion": {
+      "('likely', 'confirmed')": 10,
+      "('insufficient', 'confirmed')": 8,
+      "('confirmed', None)": 1,
+      "('confirmed', 'confirmed')": 10,
+      "('confirmed', 'insufficient')": 1
+    }
+  },
+  "results/triage-v1/runs/R3-triage.jsonl": {
+    "n": 30,
+    "agree": 0.9333,
+    "neg_recall": 0.875,
+    "false_abstain": 0.0833,
+    "confusion": {
+      "('likely', 'likely')": 10,
+      "('insufficient', 'insufficient')": 7,
+      "('confirmed', 'confirmed')": 11,
+      "('insufficient', 'confirmed')": 1,
+      "('confirmed', 'insufficient')": 1
+    }
+  },
+  "results/triage-v1/runs/R4-triage.jsonl": {
+    "n": 30,
+    "agree": 0.9667,
+    "neg_recall": 0.875,
+    "false_abstain": 0.0,
+    "confusion": {
+      "('likely', 'likely')": 10,
+      "('insufficient', 'insufficient')": 7,
+      "('confirmed', 'confirmed')": 12,
+      "('insufficient', 'confirmed')": 1
+    }
+  },
+  "results/triage-v1/runs/R5-triage.jsonl": {
+    "n": 30,
+    "agree": 0.9667,
+    "neg_recall": 0.875,
+    "false_abstain": 0.0,
+    "confusion": {
+      "('likely', 'likely')": 10,
+      "('insufficient', 'insufficient')": 7,
+      "('confirmed', 'confirmed')": 12,
+      "('insufficient', 'confirmed')": 1
+    }
+  }
+}

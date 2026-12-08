@@ -1,0 +1,130 @@
+{
+ "gold": "results/triage-v1/gold-v2.jsonl",
+ "runs": [
+  {
+   "label": "R0 rules",
+   "source": "results/triage-v1/runs\\R0-rules.jsonl",
+   "n": 60,
+   "gold_verdict_acc": 0.6,
+   "rules_verdict_acc": 0.6,
+   "raw_dist": {
+    "confirmed": 30,
+    "insufficient": 15,
+    "likely": 15
+   },
+   "rules_dist": {
+    "confirmed": 30,
+    "insufficient": 15,
+    "likely": 15
+   }
+  },
+  {
+   "label": "R1 base 7B",
+   "source": "results/triage-v1/runs\\R1-base.jsonl",
+   "n": 60,
+   "gold_verdict_acc": 0.6,
+   "rules_verdict_acc": 0.7,
+   "raw_dist": {
+    "confirmed": 46,
+    "insufficient": 13,
+    "None": 1
+   },
+   "rules_dist": {
+    "confirmed": 38,
+    "insufficient": 21,
+    "None": 1
+   }
+  },
+  {
+   "label": "R2 localisation",
+   "source": "results/triage-v1/runs\\R2-constrain.jsonl",
+   "n": 60,
+   "gold_verdict_acc": 0.6,
+   "rules_verdict_acc": 0.7667,
+   "raw_dist": {
+    "confirmed": 57,
+    "None": 2,
+    "insufficient": 1
+   },
+   "rules_dist": {
+    "confirmed": 44,
+    "insufficient": 14,
+    "None": 2
+   }
+  },
+  {
+   "label": "R3 triage",
+   "source": "results/triage-v1/runs\\R3-triage.jsonl",
+   "n": 60,
+   "gold_verdict_acc": 0.65,
+   "rules_verdict_acc": 0.8167,
+   "raw_dist": {
+    "confirmed": 47,
+    "insufficient": 6,
+    "likely": 7
+   },
+   "rules_dist": {
+    "confirmed": 33,
+    "insufficient": 20,
+    "likely": 7
+   }
+  },
+  {
+   "label": "R4 triage",
+   "source": "results/triage-v1/runs\\R4-triage.jsonl",
+   "n": 60,
+   "gold_verdict_acc": 0.75,
+   "rules_verdict_acc": 0.9167,
+   "raw_dist": {
+    "confirmed": 51,
+    "insufficient": 5,
+    "likely": 4
+   },
+   "rules_dist": {
+    "confirmed": 37,
+    "insufficient": 19,
+    "likely": 4
+   }
+  },
+  {
+   "label": "R5 triage v3",
+   "source": "results/triage-v1/runs\\R5-triage.jsonl",
+   "n": 60,
+   "gold_verdict_acc": 0.7333,
+   "rules_verdict_acc": 0.9,
+   "raw_dist": {
+    "confirmed": 50,
+    "insufficient": 5,
+    "likely": 5
+   },
+   "rules_dist": {
+    "confirmed": 36,
+    "insufficient": 19,
+    "likely": 5
+   }
+  },
+  {
+   "label": "T4 triage v4",
+   "source": "results/triage-v1/runs\\T4-gold.jsonl",
+   "n": 60,
+   "gold_verdict_acc": 0.75,
+   "rules_verdict_acc": 0.9167,
+   "raw_dist": {
+    "confirmed": 50,
+    "insufficient": 6,
+    "likely": 4
+   },
+   "rules_dist": {
+    "confirmed": 37,
+    "insufficient": 19,
+    "likely": 4
+   }
+  }
+ ],
+ "modern_08": {
+  "n": 25,
+  "gold_verdict_acc": 0.24,
+  "rules_verdict_acc": 0.36,
+  "source": "results/triage-v1/gold-08b.jsonl"
+ }
+}

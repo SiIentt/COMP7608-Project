@@ -1,0 +1,360 @@
+{
+ "summary": {
+  "format": {
+   "windows": 55,
+   "none": 30,
+   "findings": 25,
+   "quote_ok": 25,
+   "quote_bad": 0,
+   "parse_bad": 0
+  },
+  "rows": 55,
+  "valid": 1.0,
+  "states": {
+   "valid": 55
+  },
+  "macro_f1": 0.5325757575757576,
+  "matched": 22,
+  "targets": 44,
+  "out_of_window": 0,
+  "classes": {
+   "access_control": 0.75,
+   "arithmetic": 0.909,
+   "bad_randomness": 1.0,
+   "denial_of_service": 0,
+   "front_running": 0,
+   "other": 0,
+   "reentrancy": 1.0,
+   "short_addresses": 0,
+   "time_manipulation": 0.667,
+   "unchecked_low_level_calls": 1.0
+  }
+ },
+ "windows": [
+  {
+   "window_id": "sb:arithmetic/integer_overflow_1#10-18",
+   "findings": [
+    {
+     "category": "arithmetic",
+     "line": 14,
+     "quote": "id1 += value"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:access_control/arbitrary_location_write_simple#23-29",
+   "findings": [
+    {
+     "category": "arithmetic",
+     "line": 27,
+     "quote": "require(0 <= id1.length)"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:access_control/parity_wallet_bug_2#231-235",
+   "findings": [
+    {
+     "category": "access_control",
+     "line": 233,
+     "quote": "function id77(address id24) id49(sha3(msg.data)) external {"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:arithmetic/integer_overflow_mul#13-18",
+   "findings": [
+    {
+     "category": "arithmetic",
+     "line": 17,
+     "quote": "id1 *= id3"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:unchecked_low_level_calls/0x958a8f594101d2c0485a52319f29b2647f2ebc06#51-56",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 55,
+     "quote": "id8.call.value(id9)(id10)"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:arithmetic/integer_overflow_benign_1#13-18",
+   "findings": [
+    {
+     "category": "arithmetic",
+     "line": 17,
+     "quote": "uint id4 = id1 - id3"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:access_control/mycontract#16-22",
+   "findings": [
+    {
+     "category": "access_control",
+     "line": 20,
+     "quote": "require(tx.origin == id1)"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:access_control/phishable#16-22",
+   "findings": [
+    {
+     "category": "access_control",
+     "line": 20,
+     "quote": "require(tx.origin == id1)"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:front_running/eth_tx_order_dependence_minimal#16-25",
+   "findings": [
+    {
+     "category": "access_control",
+     "line": 21,
+     "quote": "require(msg.sender == id1)"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:bad_randomness/guess_the_random_number#10-16",
+   "findings": [
+    {
+     "category": "bad_randomness",
+     "line": 15,
+     "quote": "id1 = uint8(keccak256(block.blockhash(block.number - 1), now))"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:front_running/eth_tx_order_dependence_minimal#25-33",
+   "findings": [
+    {
+     "category": "denial_of_service",
+     "line": 31,
+     "quote": "msg.sender.transfer(id3)"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:unchecked_low_level_calls/0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37#37-46",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 45,
+     "quote": "id6.call.value(msg.value)(data)"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:unchecked_low_level_calls/0x806a6bd219f162442d992bdc4ee6eba1f2c5a707#36-45",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 44,
+     "quote": "id5.call.value(msg.value)(data)"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:unchecked_low_level_calls/0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87#31-40",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 39,
+     "quote": "id5.call.value(msg.value)(data)"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:arithmetic/tokensalechallenge#26-34",
+   "findings": [
+    {
+     "category": "arithmetic",
+     "line": 31,
+     "quote": "id1[msg.sender] -= id6"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:time_manipulation/roulette#13-24",
+   "findings": [
+    {
+     "category": "time_manipulation",
+     "line": 18,
+     "quote": "require(now != id1)"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:arithmetic/integer_overflow_multitx_onefunc_feasible#14-23",
+   "findings": [
+    {
+     "category": "arithmetic",
+     "line": 22,
+     "quote": "id2 -= id4"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:bad_randomness/lottery#32-51",
+   "findings": [
+    {
+     "category": "bad_randomness",
+     "line": 38,
+     "quote": "bool id4 = (block.number % 2) == 0"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4#204-213",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 210,
+     "quote": "id21.call.value(id9)(bytes4(keccak256(\"donate()\")))"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4#192-201",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 198,
+     "quote": "id21.call.value(id9)(bytes4(keccak256(\"donate()\")))"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:reentrancy/reentrancy_dao#11-22",
+   "findings": [
+    {
+     "category": "reentrancy",
+     "line": 18,
+     "quote": "bool id4 = msg.sender.call.value(id3)()"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:reentrancy/0x8c7777c45481dba411450c228cb692ac3d550344#32-47",
+   "findings": [
+    {
+     "category": "reentrancy",
+     "line": 41,
+     "quote": "if(msg.sender.call.value(id9)())"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:reentrancy/0x7541b76cb60f4c60af330c208b0623b7f54bf615#19-35",
+   "findings": [
+    {
+     "category": "reentrancy",
+     "line": 29,
+     "quote": "if(msg.sender.call.value(id9)())"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:bad_randomness/smart_billions#696-720",
+   "findings": [
+    {
+     "category": "bad_randomness",
+     "line": 700,
+     "quote": "return( ( uint(block.blockhash(id133  )) & 0xFFFFFF )"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "sb:bad_randomness/smart_billions#538-591",
+   "findings": [
+    {
+     "category": "bad_randomness",
+     "line": 560,
+     "quote": "id64 = uint24(block.blockhash(id59.id41))"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  }
+ ]
+}

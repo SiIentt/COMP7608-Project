@@ -1,0 +1,32 @@
+[
+ {
+  "label": "R5 triage v3 on 0.8 batch 1+2 (dev, 47 alerts)",
+  "n": 47,
+  "model": 0.1702,
+  "with_rules": 0.617,
+  "abstain_all": 0.766,
+  "non_abstain_model": 45,
+  "non_abstain_rules": 23,
+  "source": "results/triage-v1/gold-08b.jsonl + gold-08c.jsonl"
+ },
+ {
+  "label": "R5 triage v3 on 0.8 batch 3 (clean holdout, 29 alerts)",
+  "n": 29,
+  "model": 0.069,
+  "with_rules": 0.6897,
+  "abstain_all": 1.0,
+  "non_abstain_model": 27,
+  "non_abstain_rules": 9,
+  "source": "results/triage-v1/gold-08e.jsonl"
+ },
+ {
+  "label": "R5 triage v3 on 0.8 pooled (76 alerts)",
+  "n": 76,
+  "model": 0.1316,
+  "with_rules": 0.6447,
+  "abstain_all": 0.8553,
+  "non_abstain_model": 72,
+  "non_abstain_rules": 32,
+  "source": "results/triage-v1/gold-08b/08c/08e"
+ }
+]

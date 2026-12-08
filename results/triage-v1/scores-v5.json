@@ -1,0 +1,233 @@
+{
+ "note": "path-aware scorer (.tmp/score_v5.py) = what production does; v5b trains on v3 599 + modern half1 25 only, so half2 (22) and batch3 (29) are clean for it",
+ "sets": [
+  {
+   "set": "gold-v2 (60 benchmarks)",
+   "n": 60,
+   "v3": {
+    "model_only": 0.7333,
+    "with_rules": 0.9,
+    "model_dist": {
+     "confirmed": 50,
+     "insufficient": 5,
+     "likely": 5
+    },
+    "rules_dist": {
+     "confirmed": 36,
+     "insufficient": 19,
+     "likely": 5
+    },
+    "confirmed_prec": 0.72,
+    "source": ".tmp/score-v5-goldv2_v3.json"
+   },
+   "v5b": {
+    "model_only": 0.75,
+    "with_rules": 0.9167,
+    "model_dist": {
+     "confirmed": 51,
+     "insufficient": 5,
+     "likely": 4
+    },
+    "rules_dist": {
+     "confirmed": 37,
+     "insufficient": 19,
+     "likely": 4
+    },
+    "confirmed_prec": 0.725,
+    "source": ".tmp/score-v5-goldv2_v5b.json"
+   },
+   "v5": {
+    "model_only": 0.75,
+    "with_rules": 0.9167,
+    "model_dist": {
+     "confirmed": 51,
+     "insufficient": 5,
+     "likely": 4
+    },
+    "rules_dist": {
+     "confirmed": 37,
+     "insufficient": 19,
+     "likely": 4
+    },
+    "confirmed_prec": 0.725,
+    "source": ".tmp/score-v5-goldv2.json"
+   }
+  },
+  {
+   "set": "negatives (381 = 240 distractors + 141 hard)",
+   "n": 381,
+   "v3": {
+    "model_only": 0.9921,
+    "with_rules": 0.9186,
+    "model_dist": {
+     "insufficient": 258,
+     "confirmed": 55,
+     "likely": 68
+    },
+    "rules_dist": {
+     "insufficient": 286,
+     "confirmed": 27,
+     "likely": 68
+    },
+    "confirmed_prec": 0.945,
+    "source": ".tmp/score-v5-neg381_v3.json"
+   },
+   "v5b": {},
+   "v5": {
+    "model_only": 0.9921,
+    "with_rules": 0.9186,
+    "model_dist": {
+     "insufficient": 258,
+     "confirmed": 55,
+     "likely": 68
+    },
+    "rules_dist": {
+     "insufficient": 286,
+     "confirmed": 27,
+     "likely": 68
+    },
+    "confirmed_prec": 0.945,
+    "source": ".tmp/score-v5-neg381.json"
+   }
+  },
+  {
+   "set": "modern 0.8 half2 (22, clean for v3/v5b)",
+   "n": 22,
+   "v3": {
+    "model_only": 0.0909,
+    "with_rules": 0.7727,
+    "model_dist": {
+     "confirmed": 11,
+     "likely": 10,
+     "insufficient": 1
+    },
+    "rules_dist": {
+     "insufficient": 16,
+     "confirmed": 5,
+     "likely": 1
+    },
+    "confirmed_prec": 0.091,
+    "source": ".tmp/score-v5-half2_v3.json"
+   },
+   "v5b": {
+    "model_only": 0.2727,
+    "with_rules": 0.8182,
+    "model_dist": {
+     "confirmed": 11,
+     "likely": 6,
+     "insufficient": 5
+    },
+    "rules_dist": {
+     "insufficient": 17,
+     "confirmed": 4,
+     "likely": 1
+    },
+    "confirmed_prec": 0.091,
+    "source": ".tmp/score-v5-half2_v5b.json"
+   },
+   "v5": {}
+  },
+  {
+   "set": "modern 0.8 batch3 (29, clean for every adapter)",
+   "n": 29,
+   "v3": {
+    "model_only": 0.069,
+    "with_rules": 0.8621,
+    "model_dist": {
+     "likely": 16,
+     "insufficient": 2,
+     "confirmed": 11
+    },
+    "rules_dist": {
+     "insufficient": 25,
+     "confirmed": 1,
+     "likely": 3
+    },
+    "confirmed_prec": 0.0,
+    "source": ".tmp/score-v5-batch3_v3.json"
+   },
+   "v5b": {
+    "model_only": 0.4138,
+    "with_rules": 0.8621,
+    "model_dist": {
+     "insufficient": 12,
+     "likely": 7,
+     "confirmed": 10
+    },
+    "rules_dist": {
+     "insufficient": 25,
+     "confirmed": 1,
+     "likely": 3
+    },
+    "confirmed_prec": 0.0,
+    "source": ".tmp/score-v5-batch3_v5b.json"
+   },
+   "v5": {
+    "model_only": 0.4828,
+    "with_rules": 0.8966,
+    "model_dist": {
+     "insufficient": 14,
+     "likely": 10,
+     "confirmed": 5
+    },
+    "rules_dist": {
+     "insufficient": 26,
+     "likely": 3
+    },
+    "confirmed_prec": 0.0,
+    "source": ".tmp/score-v5-batch3.json"
+   }
+  },
+  {
+   "set": "modern 0.8 ten alerts (10, corrected truth)",
+   "n": 10,
+   "v3": {
+    "model_only": 0.6,
+    "with_rules": 1.0,
+    "model_dist": {
+     "confirmed": 8,
+     "likely": 1,
+     "insufficient": 1
+    },
+    "rules_dist": {
+     "insufficient": 5,
+     "confirmed": 4,
+     "likely": 1
+    },
+    "confirmed_prec": 0.5,
+    "source": ".tmp/score-v5-triage08_v3.json"
+   },
+   "v5b": {
+    "model_only": 0.5,
+    "with_rules": 0.9,
+    "model_dist": {
+     "likely": 3,
+     "confirmed": 6,
+     "insufficient": 1
+    },
+    "rules_dist": {
+     "insufficient": 5,
+     "confirmed": 3,
+     "likely": 2
+    },
+    "confirmed_prec": 0.5,
+    "source": ".tmp/score-v5-triage08_v5b.json"
+   },
+   "v5": {
+    "model_only": 0.6,
+    "with_rules": 0.9,
+    "model_dist": {
+     "likely": 1,
+     "confirmed": 6,
+     "insufficient": 3
+    },
+    "rules_dist": {
+     "insufficient": 6,
+     "confirmed": 4
+    },
+    "confirmed_prec": 0.667,
+    "source": ".tmp/score-v5-triage08.json"
+   }
+  }
+ ]
+}

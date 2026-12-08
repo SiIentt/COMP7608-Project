@@ -1,0 +1,86 @@
+{
+  "run": "R2-epoch1.jsonl",
+  "rows": 141,
+  "repaired": 84,
+  "parsed": 139,
+  "agreement": 0.3262,
+  "insufficient_recall": 0.0476,
+  "neg_n": 21,
+  "false_abstain_confirmed": 0.0769,
+  "confirmed_n": 52,
+  "likely_recall": 0.0,
+  "likely_n": 68,
+  "confusion": {
+    "confirmed->None": 2,
+    "confirmed->confirmed": 45,
+    "confirmed->insufficient": 4,
+    "confirmed->likely": 1,
+    "insufficient->confirmed": 20,
+    "insufficient->insufficient": 1,
+    "likely->confirmed": 67,
+    "likely->insufficient": 1
+  },
+  "by_detector": {
+    "timestamp": {
+      "n": 75,
+      "agreement": 0.0933,
+      "pred": {
+        "confirmed": 74,
+        "insufficient": 1
+      }
+    },
+    "tx-origin": {
+      "n": 25,
+      "agreement": 0.24,
+      "pred": {
+        "confirmed": 24,
+        "insufficient": 1
+      }
+    },
+    "reentrancy-no-eth": {
+      "n": 18,
+      "agreement": 0.9444,
+      "pred": {
+        "confirmed": 17,
+        "likely": 1
+      }
+    },
+    "reentrancy-unlimited-gas": {
+      "n": 10,
+      "agreement": 1.0,
+      "pred": {
+        "confirmed": 10
+      }
+    },
+    "unchecked-send": {
+      "n": 8,
+      "agreement": 0.5,
+      "pred": {
+        "confirmed": 4,
+        "insufficient": 4
+      }
+    },
+    "reentrancy-eth": {
+      "n": 2,
+      "agreement": 0.5,
+      "pred": {
+        "confirmed": 1,
+        "null": 1
+      }
+    },
+    "arbitrary-send-eth": {
+      "n": 2,
+      "agreement": 0.5,
+      "pred": {
+        "confirmed": 2
+      }
+    },
+    "unchecked-lowlevel": {
+      "n": 1,
+      "agreement": 0.0,
+      "pred": {
+        "null": 1
+      }
+    }
+  }
+}

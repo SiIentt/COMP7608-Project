@@ -1,0 +1,242 @@
+[
+ {
+  "adapter": "base",
+  "ctx": "slice",
+  "tool": "off",
+  "ret": "off",
+  "acc": 0.45,
+  "n": 60,
+  "json_valid": 0.95,
+  "evid": 0.8167
+ },
+ {
+  "adapter": "base",
+  "ctx": "slice",
+  "tool": "off",
+  "ret": "on",
+  "acc": 0.6167,
+  "n": 60,
+  "json_valid": 0.9667,
+  "evid": 0.9
+ },
+ {
+  "adapter": "base",
+  "ctx": "slice",
+  "tool": "on",
+  "ret": "off",
+  "acc": 0.6833,
+  "n": 60,
+  "json_valid": 1.0,
+  "evid": 1.0
+ },
+ {
+  "adapter": "base",
+  "ctx": "slice",
+  "tool": "on",
+  "ret": "on",
+  "acc": 0.8333,
+  "n": 60,
+  "json_valid": 1.0,
+  "evid": 1.0
+ },
+ {
+  "adapter": "base",
+  "ctx": "wide",
+  "tool": "off",
+  "ret": "off",
+  "acc": 0.2167,
+  "n": 60,
+  "json_valid": 0.9667,
+  "evid": 0.3833
+ },
+ {
+  "adapter": "base",
+  "ctx": "wide",
+  "tool": "off",
+  "ret": "on",
+  "acc": 0.2833,
+  "n": 60,
+  "json_valid": 1.0,
+  "evid": 0.3833
+ },
+ {
+  "adapter": "base",
+  "ctx": "wide",
+  "tool": "on",
+  "ret": "off",
+  "acc": 0.3,
+  "n": 60,
+  "json_valid": 1.0,
+  "evid": 0.5833
+ },
+ {
+  "adapter": "base",
+  "ctx": "wide",
+  "tool": "on",
+  "ret": "on",
+  "acc": 0.3833,
+  "n": 60,
+  "json_valid": 1.0,
+  "evid": 0.5667
+ },
+ {
+  "adapter": "rq1",
+  "ctx": "slice",
+  "tool": "off",
+  "ret": "off",
+  "acc": 0.5667,
+  "n": 60,
+  "json_valid": 0.9167,
+  "evid": 0.8833
+ },
+ {
+  "adapter": "rq1",
+  "ctx": "slice",
+  "tool": "off",
+  "ret": "on",
+  "acc": 0.65,
+  "n": 60,
+  "json_valid": 0.9,
+  "evid": 0.8833
+ },
+ {
+  "adapter": "rq1",
+  "ctx": "slice",
+  "tool": "on",
+  "ret": "off",
+  "acc": 0.8,
+  "n": 60,
+  "json_valid": 0.9667,
+  "evid": 0.9667
+ },
+ {
+  "adapter": "rq1",
+  "ctx": "slice",
+  "tool": "on",
+  "ret": "on",
+  "acc": 0.8333,
+  "n": 60,
+  "json_valid": 0.9667,
+  "evid": 0.9667
+ },
+ {
+  "adapter": "rq1",
+  "ctx": "wide",
+  "tool": "off",
+  "ret": "off",
+  "acc": 0.3167,
+  "n": 60,
+  "json_valid": 0.95,
+  "evid": 0.8167
+ },
+ {
+  "adapter": "rq1",
+  "ctx": "wide",
+  "tool": "off",
+  "ret": "on",
+  "acc": 0.3833,
+  "n": 60,
+  "json_valid": 1.0,
+  "evid": 0.5833
+ },
+ {
+  "adapter": "rq1",
+  "ctx": "wide",
+  "tool": "on",
+  "ret": "off",
+  "acc": 0.4,
+  "n": 60,
+  "json_valid": 1.0,
+  "evid": 0.65
+ },
+ {
+  "adapter": "rq1",
+  "ctx": "wide",
+  "tool": "on",
+  "ret": "on",
+  "acc": 0.5,
+  "n": 60,
+  "json_valid": 1.0,
+  "evid": 0.6667
+ },
+ {
+  "adapter": "v3",
+  "ctx": "slice",
+  "tool": "off",
+  "ret": "off",
+  "acc": 0.95,
+  "n": 60,
+  "json_valid": 0.9833,
+  "evid": 0.9833
+ },
+ {
+  "adapter": "v3",
+  "ctx": "slice",
+  "tool": "off",
+  "ret": "on",
+  "acc": 0.95,
+  "n": 60,
+  "json_valid": 1.0,
+  "evid": 1.0
+ },
+ {
+  "adapter": "v3",
+  "ctx": "slice",
+  "tool": "on",
+  "ret": "off",
+  "acc": 0.95,
+  "n": 60,
+  "json_valid": 1.0,
+  "evid": 1.0
+ },
+ {
+  "adapter": "v3",
+  "ctx": "slice",
+  "tool": "on",
+  "ret": "on",
+  "acc": 0.9667,
+  "n": 60,
+  "json_valid": 1.0,
+  "evid": 1.0
+ },
+ {
+  "adapter": "v3",
+  "ctx": "wide",
+  "tool": "off",
+  "ret": "off",
+  "acc": 0.5,
+  "n": 60,
+  "json_valid": 0.9667,
+  "evid": 0.9
+ },
+ {
+  "adapter": "v3",
+  "ctx": "wide",
+  "tool": "off",
+  "ret": "on",
+  "acc": 0.5167,
+  "n": 60,
+  "json_valid": 0.9833,
+  "evid": 0.9167
+ },
+ {
+  "adapter": "v3",
+  "ctx": "wide",
+  "tool": "on",
+  "ret": "off",
+  "acc": 0.4833,
+  "n": 60,
+  "json_valid": 1.0,
+  "evid": 0.9333
+ },
+ {
+  "adapter": "v3",
+  "ctx": "wide",
+  "tool": "on",
+  "ret": "on",
+  "acc": 0.5,
+  "n": 60,
+  "json_valid": 1.0,
+  "evid": 0.9333
+ }
+]

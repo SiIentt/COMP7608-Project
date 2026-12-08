@@ -1,0 +1,22 @@
+# Trace (COMP7608) Python Runtime Dependencies
+# Install CUDA-matched PyTorch first, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+# Tested stack: Python 3.10, torch 2.6.0+cu124
+
+# 7B 4-bit QLoRA inference & training
+transformers>=4.49.0
+peft>=0.14.0
+accelerate>=1.0.0
+bitsandbytes>=0.45.0
+safetensors>=0.4.5
+huggingface-hub>=0.27.0
+numpy>=1.26.0
+
+# Static analysis & Solidity compiler management
+slither-analyzer==0.11.6
+solc-select>=1.0.4
+
+# In-process EVM behavioral verification (RQ3 repair_evm_tests.py)
+eth-tester>=0.12.0b1
+py-evm>=0.10.1b1
+web3>=7.0.0

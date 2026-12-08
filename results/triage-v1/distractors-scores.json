@@ -1,0 +1,25 @@
+{
+  "rows": 240,
+  "insufficient_rate": 0.9917,
+  "by_detector": {
+    "arbitrary-send-eth": "105/107",
+    "reentrancy-eth": "4/4",
+    "reentrancy-unlimited-gas": "68/68",
+    "timestamp": "12/12",
+    "tx-origin": "24/24",
+    "unchecked-send": "22/22",
+    "weak-prng": "3/3"
+  },
+  "misses": [
+    [
+      "neg-a6c-0382-159",
+      "arbitrary-send-eth",
+      "confirmed"
+    ],
+    [
+      "neg-a6c-0420-207",
+      "arbitrary-send-eth",
+      "confirmed"
+    ]
+  ]
+}

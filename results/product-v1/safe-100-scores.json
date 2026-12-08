@@ -1,0 +1,253 @@
+{
+  "contracts": 100,
+  "by_repo": {
+    "openzeppelin-v5.0.2": 85,
+    "solmate": 12,
+    "solady": 3
+  },
+  "slither_mapped_alerts": 42,
+  "slither_mean_alerts_per_contract": 0.42,
+  "model_only": {
+    "dist": {
+      "insufficient": 22,
+      "likely": 11,
+      "confirmed": 9
+    },
+    "suppressed": 22,
+    "suppression_rate": 0.5238,
+    "remaining": 20,
+    "mean_remaining_per_contract": 0.2
+  },
+  "model_plus_rules": {
+    "dist": {
+      "insufficient": 26,
+      "likely": 8,
+      "confirmed": 8
+    },
+    "suppressed": 26,
+    "suppression_rate": 0.619,
+    "remaining": 16,
+    "mean_remaining_per_contract": 0.16,
+    "overridden": 4
+  },
+  "gold_v2_ref": {
+    "n": 60,
+    "model_only_acc": 0.75,
+    "with_rules_acc": 0.9167,
+    "true_alert_retention": {
+      "confirmed_total": 38,
+      "true_alerts_confirmed_plus_likely": 43,
+      "gold_insufficient_total": 17,
+      "model_only": {
+        "confirmed_exact": 37,
+        "confirmed_exact_rate": 0.9737,
+        "confirmed_non_dropped": 38,
+        "confirmed_non_dropped_rate": 1.0,
+        "true_alerts_retained": 43,
+        "true_alerts_retained_rate": 1.0,
+        "gold_insufficient_suppressed": 5,
+        "gold_insufficient_suppressed_rate": 0.2941
+      },
+      "model_plus_rules": {
+        "confirmed_exact": 36,
+        "confirmed_exact_rate": 0.9474,
+        "confirmed_non_dropped": 37,
+        "confirmed_non_dropped_rate": 0.9737,
+        "true_alerts_retained": 40,
+        "true_alerts_retained_rate": 0.9302,
+        "gold_insufficient_suppressed": 16,
+        "gold_insufficient_suppressed_rate": 0.9412
+      }
+    }
+  },
+  "per_detector": {
+    "timestamp": {
+      "total": 19,
+      "model_suppressed": 13,
+      "rules_suppressed": 15,
+      "rules_confirmed": 0,
+      "rules_likely": 4
+    },
+    "calls-loop": {
+      "total": 14,
+      "model_suppressed": 5,
+      "rules_suppressed": 5,
+      "rules_confirmed": 5,
+      "rules_likely": 4
+    },
+    "arbitrary-send-eth": {
+      "total": 4,
+      "model_suppressed": 0,
+      "rules_suppressed": 1,
+      "rules_confirmed": 3,
+      "rules_likely": 0
+    },
+    "divide-before-multiply": {
+      "total": 2,
+      "model_suppressed": 1,
+      "rules_suppressed": 2,
+      "rules_confirmed": 0,
+      "rules_likely": 0
+    },
+    "incorrect-shift": {
+      "total": 2,
+      "model_suppressed": 2,
+      "rules_suppressed": 2,
+      "rules_confirmed": 0,
+      "rules_likely": 0
+    },
+    "reentrancy-no-eth": {
+      "total": 1,
+      "model_suppressed": 1,
+      "rules_suppressed": 1,
+      "rules_confirmed": 0,
+      "rules_likely": 0
+    }
+  },
+  "remaining_items": [
+    {
+      "cid": "safe100-0005",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/access/extensions/AccessControlDefaultAdminRules.sol",
+      "detector": "timestamp",
+      "line": 261,
+      "model_verdict": "likely",
+      "effective_verdict": "likely",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0007",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/access/extensions/AccessControlDefaultAdminRules.sol",
+      "detector": "timestamp",
+      "line": 387,
+      "model_verdict": "likely",
+      "effective_verdict": "likely",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0010",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/finance/VestingWallet.sol",
+      "detector": "timestamp",
+      "line": 146,
+      "model_verdict": "likely",
+      "effective_verdict": "likely",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0011",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/Governor.sol",
+      "detector": "arbitrary-send-eth",
+      "line": 445,
+      "model_verdict": "confirmed",
+      "effective_verdict": "confirmed",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0012",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/Governor.sol",
+      "detector": "arbitrary-send-eth",
+      "line": 659,
+      "model_verdict": "confirmed",
+      "effective_verdict": "confirmed",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0013",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/Governor.sol",
+      "detector": "calls-loop",
+      "line": 445,
+      "model_verdict": "likely",
+      "effective_verdict": "likely",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0014",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+      "detector": "arbitrary-send-eth",
+      "line": 413,
+      "model_verdict": "confirmed",
+      "effective_verdict": "confirmed",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0019",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol",
+      "detector": "calls-loop",
+      "line": 301,
+      "model_verdict": "likely",
+      "effective_verdict": "likely",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0020",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol",
+      "detector": "calls-loop",
+      "line": 265,
+      "model_verdict": "confirmed",
+      "effective_verdict": "confirmed",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0021",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol",
+      "detector": "calls-loop",
+      "line": 270,
+      "model_verdict": "confirmed",
+      "effective_verdict": "confirmed",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0023",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol",
+      "detector": "calls-loop",
+      "line": 237,
+      "model_verdict": "likely",
+      "effective_verdict": "likely",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0028",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockCompound.sol",
+      "detector": "calls-loop",
+      "line": 104,
+      "model_verdict": "confirmed",
+      "effective_verdict": "confirmed",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0029",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockCompound.sol",
+      "detector": "calls-loop",
+      "line": 124,
+      "model_verdict": "confirmed",
+      "effective_verdict": "confirmed",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0036",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Wrapper.sol",
+      "detector": "calls-loop",
+      "line": 39,
+      "model_verdict": "likely",
+      "effective_verdict": "likely",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0037",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Wrapper.sol",
+      "detector": "calls-loop",
+      "line": 59,
+      "model_verdict": "confirmed",
+      "effective_verdict": "confirmed",
+      "override_checks": []
+    },
+    {
+      "cid": "safe100-0038",
+      "file": "data/raw/era08/openzeppelin-contracts/contracts/utils/types/Time.sol",
+      "detector": "timestamp",
+      "line": 76,
+      "model_verdict": "likely",
+      "effective_verdict": "likely",
+      "override_checks": []
+    }
+  ]
+}

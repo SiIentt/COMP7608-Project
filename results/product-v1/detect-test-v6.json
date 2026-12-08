@@ -1,0 +1,26 @@
+{
+ "v6-strict": {
+  "macro_f1": 0.7738927920895134,
+  "matched": 1567,
+  "targets": 1592,
+  "out_of_window": 0
+ },
+ "v6-tolerant": {
+  "macro_f1": 0.7738927920895134,
+  "matched": 1567,
+  "targets": 1592,
+  "out_of_window": 0
+ },
+ "v5-strict": {
+  "macro_f1": 0.22810004012050047,
+  "matched": 222,
+  "targets": 1592,
+  "out_of_window": 0
+ },
+ "v5-tolerant": {
+  "macro_f1": 0.5374153676194356,
+  "matched": 529,
+  "targets": 1592,
+  "out_of_window": 0
+ }
+}

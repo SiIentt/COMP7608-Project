@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace · Contract review</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f2b26'/%3E%3Cpath d='M9 11h14M16 11v12' stroke='%237fd7bd' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{--ink:#0f2b26;--ink-2:#274b44;--muted:#5f716c;--line:#dde6e1;--bg:#f4f6f4;--card:#fff;
+        --accent:#0f766e;--accent-2:#0b5d56;--mint:#e7f3ee;--amber:#fdf1dc;--rose:#fdeaea;
+        --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--sans:system-ui,"Segoe UI",sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+  header{display:flex;align-items:center;gap:14px;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+  .logo{font-weight:700;font-size:20px;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  .sub{color:var(--muted);font-size:13px}
+  main{max-width:1500px;margin:0 auto;padding:22px 24px 60px}
+  h1{font-size:27px;margin:0 0 4px;letter-spacing:-.02em}
+  .lead{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .upload{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px}
+  .drop{flex:1 1 320px;border:1.5px dashed #b9cdc6;border-radius:10px;padding:18px;text-align:center;color:var(--muted);cursor:pointer}
+  .drop.hot{border-color:var(--accent);background:var(--mint);color:var(--ink)}
+  button{font:inherit;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;cursor:pointer}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button.primary:disabled{opacity:.55;cursor:progress}
+  button:focus-visible,a:focus-visible{outline:3px solid #66bcae;outline-offset:2px}
+  #status{min-height:22px;color:var(--ink-2);font-size:13px;display:flex;align-items:center;gap:8px;margin:10px 0 0}
+  #status.running::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 1.1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
+  .stats-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:18px 0}
+  .stats{display:flex;flex-wrap:wrap;gap:10px}
+  .stat{padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);min-width:120px}
+  .stat b{display:block;font-size:22px;line-height:1.1}
+  .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .export-actions{display:flex;flex-wrap:wrap;gap:8px}
+  a.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 13px;text-decoration:none}
+  a.btn:hover{border-color:var(--accent);background:var(--mint);color:var(--accent-2)}
+  .examples{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;padding-top:4px;border-top:1px solid var(--line)}
+  .examples .hint{margin:0 4px 0 0}
+  .exbtn{font:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#f7faf8;color:var(--ink-2);cursor:pointer}
+  .exbtn:hover{border-color:var(--accent);background:var(--mint);color:var(--ink)}
+  .exbtn:disabled{opacity:.55;cursor:not-allowed}
+  .cols{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,2fr);gap:16px;align-items:start}
+  .list{padding:10px;max-height:70vh;overflow:auto}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .chip{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .item{display:block;width:100%;text-align:left;border:1px solid transparent;border-radius:9px;padding:10px;cursor:pointer;background:none}
+  .item:hover{background:#f7faf8}
+  .item[aria-current="true"]{background:var(--mint);border-color:#b7dcd0}
+  .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .det{font-family:var(--mono);font-size:12.5px;color:var(--ink)}
+  .meta{font-size:12px;color:var(--muted)}
+  .badge{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+  .v-confirmed{background:var(--mint);color:#0b5d45}
+  .v-likely{background:var(--amber);color:#8a5a00}
+  .v-insufficient{background:#eceff1;color:#455a64}
+  .v-unparsed{background:#f3f5f4;color:#64748b;border:1px dashed #cbd5d1}
+  .detail{display:flex;flex-direction:column;gap:14px}
+  .panel{padding:16px}
+  .panel h2{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .claim{font-family:var(--mono);font-size:13px;color:var(--ink-2);white-space:pre-wrap}
+  .verdict{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+  .quote{margin:8px 0 0;padding:10px 12px;background:var(--mint);border-left:3px solid var(--accent);font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;word-break:break-word}
+  .reason{margin:8px 0 0;color:var(--ink-2);font-size:13.5px}
+  .advice-why{margin:0 0 10px}
+  ol.how{margin:0;padding-left:20px}
+  ol.how li{margin:4px 0}
+  .effort{font-size:12px;color:var(--muted)}
+  .dsc{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .dsc .verdict{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  .dscnote{margin:6px 0 0;font-size:12.5px;color:var(--ink-2)}
+  .dsc pre.code{margin-top:8px}
+  pre.code{margin:0;background:#0f2b26;color:#dbe9e4;border-radius:10px;padding:14px 0;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.55;scrollbar-gutter:stable}
+  .ln{display:block;padding:0 14px 0 0;white-space:pre}
+  .ln .n{display:inline-block;width:52px;text-align:right;padding-right:12px;color:#6d8b84;user-select:none}
+  .ln.anchor{background:rgba(217,140,43,.24);box-shadow:inset 3px 0 0 #e5a349}
+  .ln.evidence{background:#1f4d3f;box-shadow:inset 3px 0 0 #7fd7bd}
+  .ln.anchor.evidence{background:linear-gradient(90deg,rgba(217,140,43,.24) 0%,#1f4d3f 55%);box-shadow:inset 3px 0 0 #7fd7bd}
+  .note{margin:14px 0 0;padding:12px 14px;background:#fff;border:1px solid var(--line);border-left:3px solid #d9a641;border-radius:8px;font-size:13px;color:var(--ink-2)}
+  .empty{padding:28px;text-align:center;color:var(--muted)}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  a.link{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+  @media (max-width:960px){.cols{grid-template-columns:1fr}.list{max-height:none}}
+
+  .tools{margin-left:auto;position:relative;display:flex;align-items:center;gap:10px}
+  .navlink{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+  .navlink:hover{border-color:var(--accent);background:var(--mint)}
+  #gear{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px}
+  .popover{position:absolute;right:0;top:calc(100% + 8px);width:272px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 14px 30px rgba(15,43,38,.16);z-index:20}
+  .pop-title{margin:0 0 10px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .pop-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  .segbtn{font:inherit;font-size:12.5px;padding:6px 11px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+  .segbtn[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+  .pop-hint{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted)}
+  details.drawer summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;user-select:none}
+  details.drawer summary::-webkit-details-marker{display:none}
+  details.drawer summary h2{margin:0;display:flex;align-items:center;gap:8px}
+  details.drawer summary::after{content:"▸";color:var(--muted);font-size:13px;transition:transform .15s ease}
+  details.drawer[open] summary::after{transform:rotate(90deg)}
+  details.drawer .drawer-body{margin-top:12px}
+  .patch-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .patch-btn{font:inherit;font-size:13px;font-weight:600;border-radius:9px;border:1px solid var(--accent);background:#f2faf7;color:var(--accent-2);padding:7px 13px;cursor:pointer}
+  .patch-btn:hover{background:var(--mint)}
+  .patch-btn:disabled{opacity:.55;cursor:progress}
+  .patch-box{margin-top:10px}
+  .patch-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+  pre.diff{margin:8px 0 0;background:#0f2b26;color:#dbe9e4;border-radius:10px;padding:12px 0;overflow:auto;font-family:var(--mono);font-size:12px;line-height:1.5;max-height:360px}
+  .df-ln{display:block;padding:0 14px;white-space:pre}
+  .df-add{background:rgba(46,160,67,.22);color:#b7f5c8}
+  .df-del{background:rgba(248,81,73,.22);color:#ffc1c0}
+  .df-hunk{color:#7fd7bd;background:rgba(127,215,189,.08)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Trace<span>.</span></div>
+  <div class="sub" data-i18n="sub">Tool recall + model judgement · upload a contract or a whole project</div>
+  <div class="tools">
+    <a class="navlink" href="/eval" target="_blank" rel="noopener" data-i18n="navEval">Evaluation panel ↗</a>
+    <button id="gear" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">⚙</span> <span data-i18n="settings">Settings</span></button>
+    <div class="popover" id="pop" role="dialog" aria-label="Settings" hidden>
+      <p class="pop-title" data-i18n="settings">Settings</p>
+      <div class="pop-row"><span data-i18n="language">Language</span>
+        <div class="seg" id="langSeg"><button type="button" class="segbtn" data-lang="en" aria-pressed="false">English</button><button type="button" class="segbtn" data-lang="zh" aria-pressed="false">中文</button></div>
+      </div>
+      <p class="pop-hint" data-i18n="langHint">Interface language only: model reasons, benchmark notes and the SWC text stay in the language they were produced in.</p>
+    </div>
+  </div>
+</header>
+<main>
+  <noscript><p class="note" data-i18n="noscript">This page needs JavaScript to upload a contract and show the review.</p></noscript>
+  <h1 data-i18n="h1">Smart contract review</h1>
+  <p class="lead" data-i18n="lead">Slither lists the alerts; the fine-tuned model says whether each one holds, and what to fix.</p>
+
+  <section class="card upload">
+    <label class="drop" id="drop" for="file">Drop a <code>.sol</code> file or a <code>.zip</code> project here, or click to choose<br>
+      <span class="hint">One file · UTF-8 · ≤64 KB · ≤1200 lines · no imports &nbsp;|&nbsp; Archive · ≤20 MB · ≤400 .sol · ≤1 MB each · imports resolved from the bundled trees</span></label>
+    <input id="file" type="file" accept=".sol,.zip" hidden>
+    <button class="primary" id="run" disabled data-i18n="run">Run review</button>
+    <div class="examples" id="examples" hidden></div>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section id="summary" hidden>
+    <div class="stats-bar">
+      <div class="stats" id="stats"></div>
+      <div class="export-actions" id="exports"></div>
+    </div>
+    <div class="cols">
+      <div class="card list">
+        <div class="filters" id="filters"></div>
+        <div id="items"></div>
+      </div>
+      <div class="detail" id="detail"></div>
+    </div>
+    <section class="card panel" id="discoveries" hidden>
+      <h2><span data-i18n="dscTitle">Model-only findings · independent discovery</span> <span class="meta" data-i18n="experimental">experimental</span></h2>
+      <p class="hint" id="dscNote"></p>
+      <div class="patch-bar">
+        <button type="button" class="patch-btn" id="cotDscBtn" data-i18n="cot.btn">Run pure 7B CoT scan (without Slither)</button>
+      </div>
+      <div id="cotDscBox"></div>
+      <div id="dscList"></div>
+    </section>
+    <div class="note" id="coverage" hidden></div>
+  </section>
+  <div class="empty card" id="placeholder" data-i18n="placeholder">No review yet. Upload a contract to start.</div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+const I18N = {
+  en: {
+    title: "Trace · Contract review",
+    sub: "Tool recall + model judgement · upload a contract or a whole project",
+    navEval: "Evaluation panel ↗",
+    settings: "Settings", language: "Language",
+    "examples.label": "Try an example:",
+    langHint: "Interface language only: model reasons, benchmark notes and the SWC text stay in the language they were produced in.",
+    h1: "Smart contract review",
+    lead: "Slither lists the alerts; the fine-tuned model says whether each one holds, and what to fix.",
+    noscript: "This page needs JavaScript to upload a contract and show the review.",
+    dropMain: "Drop a <code>.sol</code> file or a <code>.zip</code> project here, or click to choose",
+    dropHint: "One file · UTF-8 · ≤64 KB · ≤1200 lines · no imports &nbsp;|&nbsp; Archive · ≤20 MB · ≤400 .sol · ≤1 MB each · imports resolved from the bundled trees",
+    run: "Run review",
+    placeholder: "No review yet. Upload a contract to start.",
+    "status.choose": "Choose a .sol file or a .zip project.",
+    "status.tooBig": "Archive is {n} MB; the limit is 20 MB.",
+    "status.ready": "Ready. Slither + model review takes 20–60 s for a file, longer for a project.",
+    "status.uploading": "Uploading…",
+    "status.running": "Running Slither and the model… {n} s",
+    "status.done": "Review ready in {s} s · {name}",
+    "status.scanned": " · {n} file(s) scanned",
+    "status.skipped": " · {n} skipped",
+    "status.note": " · note: {x}",
+    "status.lost": "Lost connection: {x}",
+    "status.failed": "Review failed: {x}",
+    "status.fail": "Failed: {x}",
+    "stat.files": "Source files scanned",
+    "stat.alerts": "Slither alerts",
+    "stat.worth": "Worth fixing",
+    "stat.context": "Needs context",
+    "stat.suspect": "Insufficient evidence",
+    "stat.unjudged": "Model unavailable",
+    "stat.discovery": "Found without a tool alert",
+    "stat.roundtrip": "Round trip",
+    dscTitle: "Model-only findings · independent discovery",
+    experimental: "experimental",
+    "dsc.adapter": " Adapter: {x}.",
+    "dsc.rule": "Rule {id} overrode the model: {detail}",
+    "dsc.line": "line {n}",
+    "dsc.overlap": "no tool alert covers this line",
+    "filter.all": "All {n}", "filter.confirmed": "Confirmed {n}",
+    "filter.likely": "Likely {n}", "filter.insufficient": "Insufficient {n}",
+    "filter.unparsed": "Unjudged {n}",
+    "empty.filter": "No findings for this filter.",
+    "empty.selected": "Nothing selected.",
+    "panel.slither": "Slither finding",
+    "panel.model": "Model verdict",
+    "panel.fix": "Fix advice",
+    "panel.source": "Source excerpt",
+    "meta.lines": "lines {a}", "meta.impact": "impact {a}", "meta.conf": "confidence {a}",
+    "meta.evidence": "evidence line {n}",
+    "meta.enclosing": "Enclosing: {x}",
+    "no.desc": "(no description)",
+    "no.reason": "(no reason returned)",
+    "model.said": "Model said: {x}",
+    "override": "Model said <b>{v}</b>; sanity check <b>{id}</b> overrode it. {detail}",
+    "fix.header": "Fix advice · {label} · effort {effort}",
+    "label.confirmed": "worth fixing", "label.likely": "needs context",
+    "label.insufficient": "insufficient evidence - needs review", "label.unreviewed": "unreviewed",
+    "v.confirmed": "confirmed", "v.likely": "likely", "v.insufficient": "insufficient", "v.unparsed": "unjudged",
+    "effort.low": "low", "effort.medium": "medium", "effort.high": "high",
+    "know.header": "Standard definition &middot; {swc}",
+    "know.why": "Why it matters: {x}",
+    "know.fix": "Accepted fix · effort {effort}",
+    "know.note": "Template text from the standard taxonomy and the accepted mitigation for this detector — not contract-specific reasoning.",
+    "evid.title": "Evidence card",
+    "evid.none": "No labelled case in the benchmark set is close enough to this excerpt to serve as a reference.",
+    "evid.nearest": "Evidence card &middot; nearest labelled case",
+    "evid.count": "Evidence card &middot; nearest labelled cases ({n})",
+    "evid.id": "ID: {id}",
+    "evid.sim": "{x} similarity",
+    "evid.note": "These are human-labelled benchmark candidates with similar code, shown as context only: they are not a verdict for this contract.",
+    "swc.ref": "SWC Registry ↗",
+    "legend": "Orange = tool-reported lines · mint = model evidence line.",
+    "export.json": "Export report JSON",
+    "export.html": "Export report HTML",
+    "patch.btn": "Generate candidate patch (7B)",
+    "patch.running": "Generating and verifying patch on GPU…",
+    "patch.compiles": "solc compiles ✓",
+    "patch.compileFail": "Compile failed ✕",
+    "patch.cleared": "Alert cleared ✓",
+    "patch.persists": "Alert persists",
+    "patch.noSignal": "No mechanical detector",
+    "patch.abiSame": "ABI preserved ✓",
+    "patch.abiChanged": "ABI changed",
+    "patch.retryNote": "Auto-repaired after solc feedback (1 retry)",
+    "patch.download": "Download patched .sol",
+    "patch.noDiff": "No diff produced.",
+    "patch.err": "Patch failed: {x}",
+    "flow.header": "Recipient evidence · where the funds go",
+    "flow.call": "Transfer line",
+    "flow.recipient": "Recipient slot",
+    "flow.assign": "Set at",
+    "flow.by": "Who can change it",
+    "flow.guarded": "access-controlled",
+    "flow.open": "no access control",
+    "flow.deploy": "constructor",
+    "flow.noassign": "no assignment in the scanned sources",
+    "flow.missing": "Needs more files: {x}",
+    "flow.note": "Read from the whole file, not the excerpt: the model only sees a few lines around the alert, so the declaration and the setter usually sit outside its window.",
+    "flow.state.open_setter": "attacker-chosen", "flow.state.guarded_setter": "role-controlled",
+    "flow.state.fixed_at_deploy": "fixed at deploy", "flow.state.fixed_recipient": "literal address",
+    "flow.state.caller_controlled": "msg.sender", "flow.state.parameter": "caller parameter",
+    "flow.state.internal_only": "internal setter", "flow.state.never_assigned": "not in these files",
+    "flow.state.unresolved": "unresolved",
+    "flow.re.header": "Call ordering · does a re-entrant call see the old state?",
+    "flow.rc.header": "Return value · is the low-level call checked?",
+    "flow.ts.header": "Time dependence · is the clock a deadline or a value?",
+    "flow.lc.header": "Calls in a loop · can the caller stretch it?",
+    "flow.oc.header": "Origin check · is the caller the account or the contract?",
+    "flow.check": "Comparison line",
+    "flow.via": "Read inside modifier {s}()",
+    "flow.tr.header": "Token transfer · is a failure caught?",
+    "flow.dp.header": "Division precision · is the divisor a scale or data?",
+    "flow.lines": "Lines read",
+ "flow.impl": "Implementation read",
+ "flow.implNone": "The token type is not declared in the scanned tree, so a failing transfer cannot be classified.",
+    "flow.as.header": "Arithmetic safety · is overflow, truncation, or div-by-zero guarded?",
+    "flow.guard": "Reentrancy guard",
+    "flow.orderCall": "External call",
+    "flow.writes": "State written by this function",
+    "flow.writesNone": "This function writes no state variable.",
+    "flow.capture": "Stored in",
+    "flow.checked": "Checked at",
+    "cot.btn": "Run pure 7B CoT scan (without Slither)",
+    "cot.rerun": "Re-run pure 7B CoT scan",
+    "cot.running": "Running pure 7B 4-step Mechanism CoT audit on GPU…",
+    "cot.summary": "Pure 7B zero-shot CoT ({mode}) · {fns} function(s) scanned · Stage-1 {raw} → Stage-2 confirmed {conf} ({rej} filtered) · {s}s",
+    "cot.summarySingle": "Pure 7B zero-shot CoT (single_stage) · {fns} function(s) scanned · {conf} grounded finding(s) · {s}s",
+    "cot.none": "Pure 7B CoT scan finished ({fns} functions, {s}s): 0 vulnerabilities confirmed.",
+    "cot.noAlert": "No Slither alert on this line",
+    "cot.overlap": "Overlaps Slither alert",
+    "cot.reasoning": "Show Stage-1 Audit & Stage-2 Critic reasoning",
+    "cot.reasoningSingle": "Show 4-step Mechanism Audit reasoning",
+    "cot.s1": "Stage-1 Mechanism Audit",
+    "cot.s2": "Stage-2 Adversarial Critic",
+    "cot.rejected": "Filtered by Stage-2 Critic ({n} false-positive candidate(s))",
+    "cot.err": "7B CoT scan failed: {x}"
+  },
+  zh: {
+    title: "Trace · 合约审查",
+    sub: "工具召回 + 模型判定 · 上传单个合约或整个工程",
+    navEval: "评测面板 ↗",
+    settings: "设置", language: "语言",
+    "examples.label": "快速试跑示例：",
+    langHint: "只切换界面语言：模型理由、基准标注与 SWC 原文仍保持其生成时的语言。",
+    h1: "智能合约审查",
+    lead: "Slither 列出告警；微调模型判断每条是否成立，并给出修法。",
+    noscript: "本页需要 JavaScript 才能上传合约并显示审查结果。",
+    dropMain: "把 <code>.sol</code> 文件或 <code>.zip</code> 工程拖到这里，或点击选择",
+    dropHint: "单文件 · UTF-8 · ≤64 KB · ≤1200 行 · 不支持 import &nbsp;|&nbsp; 工程包 · ≤20 MB · ≤400 个 .sol · 单文件 ≤1 MB · 依赖从内置依赖树解析",
+    run: "开始审查",
+    placeholder: "还没有审查记录。上传一个合约开始。",
+    "status.choose": "请选择 .sol 文件或 .zip 工程。",
+    "status.tooBig": "工程包 {n} MB，上限 20 MB。",
+    "status.ready": "已就绪。单文件审查约 20–60 秒，工程包更久。",
+    "status.uploading": "上传中…",
+    "status.running": "正在运行 Slither 与模型… {n} 秒",
+    "status.done": "审查完成，用时 {s} 秒 · {name}",
+    "status.scanned": " · 扫描 {n} 个文件",
+    "status.skipped": " · 跳过 {n} 个",
+    "status.note": " · 提示：{x}",
+    "status.lost": "连接中断：{x}",
+    "status.failed": "审查失败：{x}",
+    "status.fail": "失败：{x}",
+    "stat.files": "已扫描文件",
+    "stat.alerts": "Slither 告警",
+    "stat.worth": "建议修复",
+    "stat.context": "需更多上下文",
+    "stat.suspect": "待复核",
+    "stat.unjudged": "模型未判定",
+    "stat.discovery": "工具未报的发现",
+    "stat.roundtrip": "总耗时",
+    dscTitle: "模型独立发现 · 工具未报的告警",
+    experimental: "实验性",
+    "dsc.adapter": " 适配器：{x}。",
+    "dsc.rule": "规则 {id} 改判：{detail}",
+    "dsc.line": "第 {n} 行",
+    "dsc.overlap": "工具未在本行报错",
+    "filter.all": "全部 {n}", "filter.confirmed": "已确认 {n}",
+    "filter.likely": "可能 {n}", "filter.insufficient": "证据不足 {n}",
+    "filter.unparsed": "未判定 {n}",
+    "empty.filter": "该筛选下没有发现。",
+    "empty.selected": "未选中任何条目。",
+    "panel.slither": "Slither 告警",
+    "panel.model": "模型判定",
+    "panel.fix": "修复建议",
+    "panel.source": "源码摘录",
+    "meta.lines": "第 {a} 行", "meta.impact": "影响 {a}", "meta.conf": "置信度 {a}",
+    "meta.evidence": "证据行 {n}",
+    "meta.enclosing": "所属函数：{x}",
+    "no.desc": "（无描述）",
+    "no.reason": "（模型未给出理由）",
+    "model.said": "模型原话：{x}",
+    "override": "模型判定 <b>{v}</b>，被确定性检查 <b>{id}</b> 改判：{detail}",
+    "fix.header": "修复建议 · {label} · 工作量 {effort}",
+    "label.confirmed": "建议修复", "label.likely": "需更多上下文",
+    "label.insufficient": "证据不足，待复核", "label.unreviewed": "未审查",
+    "v.confirmed": "已确认", "v.likely": "可能", "v.insufficient": "证据不足", "v.unparsed": "未判定",
+    "effort.low": "低", "effort.medium": "中", "effort.high": "高",
+    "know.header": "标准定义 &middot; {swc}",
+    "know.why": "影响：{x}",
+    "know.fix": "公认修法 · 工作量 {effort}",
+    "know.note": "以上为标准分类与公认缓解措施，不是针对本合约的具体推理。",
+    "evid.title": "证据卡",
+    "evid.none": "基准集里没有与该摘录足够接近的人工标注案例可作参照。",
+    "evid.nearest": "证据卡 &middot; 最相近的人工标注案例",
+    "evid.count": "证据卡 &middot; 最相近的人工标注案例 ({n})",
+    "evid.id": "证据 ID: {id}",
+    "evid.sim": "相似度 {x}",
+    "evid.note": "这些是代码相近的人工标注基准案例，只作参照，不构成对本合约的判定。",
+    "swc.ref": "SWC 标准库 ↗",
+    "legend": "橙色 = 工具报告行 · 薄荷色 = 模型证据行。",
+    "export.json": "导出 JSON 报告",
+    "export.html": "导出 HTML 报告",
+    "patch.btn": "生成候选补丁 (7B)",
+    "patch.running": "正在远端 GPU 生成并用 solc/Slither 校验补丁…",
+    "patch.compiles": "solc 编译通过 ✓",
+    "patch.compileFail": "编译失败 ✕",
+    "patch.cleared": "告警已消除 ✓",
+    "patch.persists": "告警仍存在",
+    "patch.noSignal": "无机械检测信号",
+    "patch.abiSame": "ABI 不变 ✓",
+    "patch.abiChanged": "ABI 有变更",
+    "patch.retryNote": "触发 solc 报错自动重试 1 次后修复",
+    "patch.download": "下载修复后 .sol",
+    "patch.noDiff": "未产生代码改动。",
+    "patch.err": "生成补丁失败：{x}",
+    "flow.header": "收款人证据 · 钱去了哪里",
+    "flow.call": "转账行",
+    "flow.recipient": "收款人变量",
+    "flow.assign": "赋值位置",
+    "flow.by": "谁能改",
+    "flow.guarded": "有权限校验",
+    "flow.open": "无访问控制",
+    "flow.deploy": "构造函数",
+    "flow.noassign": "已扫描源码里没有赋值",
+    "flow.missing": "需要更多文件：{x}",
+    "flow.note": "这些事实是从整份源码读出来的，不是摘录：模型只看告警附近几行，声明与 setter 通常在它的窗口之外。",
+    "flow.state.open_setter": "攻击者可选", "flow.state.guarded_setter": "权限控制",
+    "flow.state.fixed_at_deploy": "部署时固定", "flow.state.fixed_recipient": "字面地址",
+    "flow.state.caller_controlled": "msg.sender", "flow.state.parameter": "调用者参数",
+    "flow.state.internal_only": "内部 setter", "flow.state.never_assigned": "不在这些文件",
+    "flow.state.unresolved": "未确定",
+    "flow.re.header": "调用顺序证据 · 重入时看到的是新状态吗",
+    "flow.rc.header": "返回值证据 · 低级调用是否被检查",
+    "flow.ts.header": "时间依赖证据 · 时钟是期限还是取值",
+    "flow.lc.header": "循环内调用证据 · 调用者能拉长吗",
+    "flow.oc.header": "发起点证据 · 调用者是账户还是合约",
+    "flow.check": "比较行",
+    "flow.via": "在修饰符 {s}() 里读到",
+    "flow.tr.header": "代币转账证据 · 失败会被发现吗",
+    "flow.dp.header": "除法精度证据 · 除数是缩放还是数据",
+    "flow.lines": "读取的行",
+ "flow.impl": "读取的代币实现",
+ "flow.implNone": "代币类型不在已扫描的依赖树里，无法判断失败的转账是 revert 还是返回 false。",
+    "flow.as.header": "算术安全证据 · 溢出、截断或除零是否有守卫",
+    "flow.guard": "重入守卫",
+    "flow.orderCall": "外部调用",
+    "flow.writes": "本函数写入的状态",
+    "flow.writesNone": "本函数没有写任何状态变量。",
+    "flow.capture": "存入变量",
+    "flow.checked": "检查位置",
+    "cot.btn": "运行纯 7B CoT 独立检测（不依赖 Slither）",
+    "cot.rerun": "重新运行纯 7B CoT 检测",
+    "cot.running": "正在远端 GPU 运行纯 7B 四步机理 CoT 独立审计…",
+    "cot.summary": "纯 7B 零样本 CoT（{mode}）· 扫描 {fns} 个函数 · 一阶段候选 {raw} → 二阶段确认 {conf}（筛除 {rej} 条）· {s} 秒",
+    "cot.summarySingle": "纯 7B 零样本 CoT（单阶段 4 步机理）· 扫描 {fns} 个函数 · 精确落行发现 {conf} 条 · {s} 秒",
+    "cot.none": "纯 7B CoT 扫描完成（{fns} 个函数，{s} 秒）：未确认漏洞。",
+    "cot.noAlert": "Slither 未在该行告警",
+    "cot.overlap": "与 Slither 告警重叠",
+    "cot.reasoning": "展开一阶段机理审计与二阶段 Critic 验证过程",
+    "cot.reasoningSingle": "展开四步机理审计过程",
+    "cot.s1": "一阶段机理审计（Mechanism Audit）",
+    "cot.s2": "二阶段对抗反驳（Critic Verification）",
+    "cot.rejected": "二阶段 Critic 筛除候选（{n} 条疑似误报）",
+    "cot.err": "纯 7B CoT 检测失败：{x}"
+  }
+};
+
+let LANG = localStorage.getItem("trace.lang") || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+
+function t(key, vars){
+  const table = I18N[LANG] || I18N.en;
+  let s = (key in table) ? table[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key);
+  if(vars) Object.keys(vars).forEach(k => { s = s.split("{" + k + "}").join(String(vars[k])); });
+  return s;
+}
+function escapeHTML(s){ return String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+const state = {report: null, filter: "all", current: 0, job: null, name: "", pendingName: "", status: null, running: false, examples: [], patches: {}, cotDiscover: {}};
+
+function doneLine(){
+  const d = state.done;
+  if(!d) return "";
+  let line = t("status.done", {s: d.s, name: d.name});
+  if(d.kind === "project"){
+    line += t("status.scanned", {n: d.scanned});
+    if(d.failed) line += t("status.skipped", {n: d.failed});
+  }
+  if(d.warning) line += t("status.note", {x: d.warning});
+  return line;
+}
+
+function advLabel(a){
+  const loc = a.i18n && a.i18n[LANG] && a.i18n[LANG].label;
+  return loc || t("label." + (a.label || (a.worth_fixing ? "confirmed" : "insufficient")));
+}
+
+function setStatus(key, vars, running){
+  state.status = key ? {key: key, vars: vars || null} : null;
+  if(running !== undefined) state.running = !!running;
+  const el = $("status");
+  el.textContent = key ? t(key, vars) : "";
+  el.classList.toggle("running", state.running);
+}
+
+function renderExamples(){
+  const host = $("examples");
+  if(!host) return;
+  if(!state.examples.length){ host.hidden = true; return; }
+  host.hidden = false;
+  host.innerHTML = '<span class="hint">' + escapeHTML(t("examples.label")) + '</span>' +
+    state.examples.map(ex => {
+      const tag = LANG === "zh" ? (ex.tag_zh || ex.tag_en) : (ex.tag_en || ex.tag_zh);
+      return '<button type="button" class="exbtn" data-ex="' + escapeHTML(ex.id) + '"' +
+        (state.running ? ' disabled' : '') + '>' + escapeHTML(ex.name) +
+        (tag ? ' · ' + escapeHTML(tag) : '') + '</button>';
+    }).join("");
+}
+
+function renderExports(){
+  const box = $("exports");
+  if(!box) return;
+  if(!state.job){ box.innerHTML = ""; return; }
+  const exportUrl = "/api/report/" + state.job + ".json";
+  box.innerHTML = '<a class="btn" href="' + exportUrl + '">' + escapeHTML(t("export.json")) + '</a>' +
+    '<a class="btn" href="' + exportUrl.replace(".json", ".html") + '" target="_blank" rel="noopener">' + escapeHTML(t("export.html")) + '</a>';
+}
+
+async function post(path, body){
+  const res = await fetch(path, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body||{})});
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+  return data;
+}
+
+function toBase64(buffer){
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  for(let i = 0; i < bytes.length; i += 0x8000){
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
+}
+
+async function getJSON(path){
+  const res = await fetch(path, {cache:"no-store"});
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+  return data;
+}
+
+function paintDrop(){
+  const drop = $("drop");
+  if(state.pendingName){ drop.textContent = state.pendingName; return; }
+  drop.innerHTML = t("dropMain") + "<br><span class=\"hint\">" + t("dropHint") + "</span>";
+}
+
+function applyLang(){
+  document.documentElement.lang = LANG === "zh" ? "zh-CN" : "en";
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  paintDrop();
+  document.querySelectorAll("#langSeg .segbtn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+  renderExamples();
+  if(state.status) $("status").textContent = t(state.status.key, state.status.vars);
+  else if(state.done) $("status").textContent = doneLine();
+  $("status").classList.toggle("running", state.running);
+  if(state.report) render();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const input = $("file"), drop = $("drop"), runBtn = $("run"), gear = $("gear"), pop = $("pop");
+  let pending = null;
+
+  const MAX_ZIP_BYTES = 20 * 1024 * 1024;
+  const isZip = (file) => /\.zip$/i.test(file.name);
+
+  $("langSeg").addEventListener("click", (e) => {
+    const btn = e.target.closest(".segbtn");
+    if(!btn) return;
+    LANG = btn.dataset.lang === "zh" ? "zh" : "en";
+    localStorage.setItem("trace.lang", LANG);
+    applyLang();
+  });
+  gear.addEventListener("click", () => {
+    const open = pop.hidden;
+    pop.hidden = !open;
+    gear.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", (e) => {
+    if(!pop.hidden && !pop.contains(e.target) && e.target !== gear && !gear.contains(e.target)){
+      pop.hidden = true; gear.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if(e.key === "Escape"){ pop.hidden = true; gear.setAttribute("aria-expanded", "false"); return; }
+    const active = document.activeElement;
+    if(active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) return;
+    if(!state.report) return;
+    const rows = visible();
+    if(!rows.length) return;
+    if(e.key === "ArrowDown"){
+      e.preventDefault();
+      state.current = Math.min(state.current + 1, rows.length - 1);
+      renderList(); renderDetail();
+      const cur = $("items").querySelector('.item[aria-current="true"]');
+      if(cur) cur.scrollIntoView({block: "nearest"});
+    } else if(e.key === "ArrowUp"){
+      e.preventDefault();
+      state.current = Math.max(state.current - 1, 0);
+      renderList(); renderDetail();
+      const cur = $("items").querySelector('.item[aria-current="true"]');
+      if(cur) cur.scrollIntoView({block: "nearest"});
+    }
+  });
+
+  applyLang();
+  getJSON("/api/examples").then(data => {
+    state.examples = data.examples || [];
+    renderExamples();
+  }).catch(() => {});
+
+  $("examples").addEventListener("click", async (e) => {
+    const btn = e.target.closest(".exbtn");
+    if(!btn || state.running) return;
+    const exId = btn.dataset.ex;
+    runBtn.disabled = true;
+    state.done = null;
+    setStatus("status.uploading", null, true);
+    renderExamples();
+    try{
+      const sample = await getJSON("/api/example/" + encodeURIComponent(exId));
+      pending = null;
+      state.pendingName = sample.filename + " · " + Math.max(1, Math.round(sample.source.length / 1024)) + " KB";
+      paintDrop();
+      const data = await post("/api/review", {filename: sample.filename, source: sample.source});
+      state.name = data.filename;
+      poll(data.job);
+    }catch(err){
+      setStatus("status.fail", {x: err.message}, false);
+      renderExamples();
+      runBtn.disabled = !pending;
+    }
+  });
+
+  function accept(file){
+    if(!file) return;
+    if(!/\.(sol|zip)$/i.test(file.name)){
+      setStatus("status.choose", null, false);
+      runBtn.disabled = true;
+      pending = null; state.pendingName = "";
+      paintDrop();
+      return;
+    }
+    if(isZip(file) && file.size > MAX_ZIP_BYTES){
+      setStatus("status.tooBig", {n: Math.round(file.size/1024/1024)}, false);
+      runBtn.disabled = true;
+      pending = null; state.pendingName = "";
+      paintDrop();
+      return;
+    }
+    pending = file;
+    state.pendingName = file.name + " · " + Math.round(file.size/1024) + " KB";
+    paintDrop();
+    runBtn.disabled = false;
+    setStatus("status.ready", null, false);
+  }
+  input.addEventListener("change", () => accept(input.files[0]));
+  ["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => {e.preventDefault(); drop.classList.add("hot");}));
+  ["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => {e.preventDefault(); drop.classList.remove("hot");}));
+  drop.addEventListener("drop", e => accept(e.dataTransfer.files[0]));
+
+  runBtn.addEventListener("click", async () => {
+    if(!pending) return;
+    runBtn.disabled = true;
+    state.done = null;
+    setStatus("status.uploading", null, true);
+    renderExamples();
+    try{
+      const body = isZip(pending)
+        ? {filename: pending.name, zip_base64: toBase64(await pending.arrayBuffer())}
+        : {filename: pending.name, source: await pending.text()};
+      const data = await post("/api/review", body);
+      state.name = data.filename;
+      poll(data.job);
+    }catch(err){
+      setStatus("status.fail", {x: err.message}, false);
+      renderExamples();
+      runBtn.disabled = false;
+    }
+  });
+
+  const params = new URLSearchParams(location.search);
+  if(params.get("job")){ poll(params.get("job")); }
+
+  async function poll(jobId){
+    state.job = jobId;
+    state.running = true;
+    renderExamples();
+    const started = Date.now();
+    while(true){
+      await new Promise(r => setTimeout(r, 1500));
+      let data;
+      try{ data = await getJSON("/api/job/" + jobId); }
+      catch(err){ setStatus("status.lost", {x: err.message}, false); renderExamples(); runBtn.disabled = !pending; return; }
+      if(data.status === "done"){
+        state.report = data.report;
+        const c = data.report.contract;
+        state.running = false;
+        state.status = null;
+        state.done = {s: data.seconds, name: (c.file || state.name), kind: c.kind, scanned: c.scanned, failed: c.failed, warning: data.warning};
+        $("status").textContent = doneLine();
+        $("status").classList.remove("running");
+        render();
+        renderExamples();
+        runBtn.disabled = !pending;
+        return;
+      }
+      if(data.status === "error"){
+        setStatus("status.failed", {x: data.error}, false);
+        renderExamples();
+        runBtn.disabled = !pending;
+        return;
+      }
+      setStatus("status.running", {n: Math.round((Date.now()-started)/1000)}, true);
+    }
+  }
+});
+
+function verdictClass(v){ return "badge v-" + (["confirmed","likely","insufficient"].includes(v) ? v : "unparsed"); }
+function vlabel(v){ return t("v." + (["confirmed","likely","insufficient"].includes(v) ? v : "unparsed")); }
+function ev(f){ return f.model.effective_verdict || f.model.verdict; }
+function adv(f){
+  const a = f.advice || {};
+  const loc = a.i18n && a.i18n[LANG];
+  return loc ? Object.assign({}, a, loc) : a;
+}
+function overrideNote(f){
+  const checks = (f.model.checks || []).filter(c => c.status === "contradicts");
+  if(!checks.length) return "";
+  let detail = checks[0].detail;
+  if(LANG === "zh" && f.flow && f.flow.summary_zh){
+    detail = f.flow.summary_zh;
+  }
+  return "<p class=\"hint\" style=\"color:#9b2c2c\">" +
+    t("override", {v: vlabel(f.model.verdict), id: checks[0].id, detail: escapeHTML(detail)}) + "</p>";
+}
+
+function render(){
+  const r = state.report;
+  $("placeholder").hidden = true;
+  $("summary").hidden = false;
+  const counts = r.merged.counts;
+  $("stats").innerHTML = [
+    r.contract.kind === "project" ? [r.contract.scanned + "/" + r.contract.files.length, t("stat.files")] : null,
+    [counts.total, t("stat.alerts")],
+    [counts.confirmed, t("stat.worth")],
+    [counts.likely, t("stat.context")],
+    [counts.insufficient, t("stat.suspect")],
+    counts.unjudged ? [counts.unjudged, t("stat.unjudged")] : null,
+    (r.model && (r.model.discoveries || []).length) ? [(r.model.discoveries || []).length, t("stat.discovery")] : null,
+    [r.contract.elapsed_seconds + "s", t("stat.roundtrip")],
+  ].filter(Boolean).map(([v,l]) => '<div class="stat"><b>' + v + '</b><span>' + l + '</span></div>').join("");
+
+  const notes = [];
+  if(r.model && r.model.triage_status === "unavailable"){
+    notes.push("Model judgement unavailable: " + (r.model.triage_note || "the inference host could not be reached") +
+      ". Every alert below is Slither output only, so verdicts and fix advice are missing.");
+  }
+  if(r.coverage && r.coverage.categories_with_no_tool_alert.includes("arithmetic")){
+    const hasRecallArith = (r.coverage.recall_categories || []).includes("arithmetic");
+    notes.push(hasRecallArith
+      ? "Coverage note: Slither has no built-in integer-overflow detector; Trace supplemented arithmetic coverage here via local static patterns (pre-0.8 overflow, unchecked { }, narrowing casts, div-by-zero) + the arithmetic_safety evidence card."
+      : "Coverage note: Slither has no built-in integer-overflow detector; Trace checks arithmetic via local static patterns (pre-0.8 overflow, unchecked { }, narrowing casts, div-by-zero) + the arithmetic_safety card (none triggered on this file) and on-demand pure 7B CoT scan.");
+  }
+  const failed = (r.contract.files || []).filter(x => x.status && x.status !== "ok");
+  failed.forEach(x => notes.push("Skipped " + x.path + ": " + (x.error || "did not compile")));
+  if(notes.length){ const box = $("coverage"); box.hidden = false; box.textContent = notes.join(" "); }
+  else { $("coverage").hidden = true; }
+  renderExports();
+  renderFilters();
+  renderList();
+  renderDetail();
+  renderDiscoveries();
+}
+
+function dscVerdict(d){
+  return d.verdict || (d.model && (d.model.effective_verdict || d.model.verdict)) || "unjudged";
+}
+
+function renderCotDiscover(){
+  const box = $("cotDscBox");
+  const btn = $("cotDscBtn");
+  if(!box || !btn) return;
+  const key = state.job || "";
+  const c = state.cotDiscover[key];
+  btn.disabled = !!(c && c.loading);
+  if(!c){
+    btn.textContent = t("cot.btn");
+    box.innerHTML = "";
+    return;
+  }
+  if(c.loading){
+    btn.textContent = t("cot.btn");
+    box.innerHTML = '<p class="hint" style="margin-top:8px">' + escapeHTML(t("cot.running")) + '</p>';
+    return;
+  }
+  btn.textContent = t("cot.rerun");
+  if(c.error){
+    box.innerHTML = '<p class="hint" style="margin-top:8px;color:#9b2c2c">' + escapeHTML(t("cot.err", {x: c.error})) + '</p>';
+    return;
+  }
+  const fds = c.findings || [];
+  const rejs = c.rejected || [];
+  const isTwo = (c.mode === "two_stage");
+  const summary = '<p class="hint" style="margin-top:10px">' + escapeHTML(isTwo ? t("cot.summary", {
+    mode: c.mode,
+    fns: c.functions_scanned || 0,
+    raw: c.raw_candidates || 0,
+    conf: c.confirmed_count || fds.length,
+    rej: c.rejected_count || rejs.length,
+    s: c.elapsed_seconds || "?"
+  }) : t("cot.summarySingle", {
+    fns: c.functions_scanned || 0,
+    conf: c.confirmed_count || fds.length,
+    s: c.elapsed_seconds || "?"
+  })) + '</p>';
+
+  const cards = fds.length ? fds.map(f => {
+    const overlapBadge = f.slither_overlap
+      ? '<span class="badge v-insufficient">' + escapeHTML(t("cot.overlap")) + '</span>'
+      : '<span class="badge v-confirmed">' + escapeHTML(t("cot.noAlert")) + '</span>';
+    const where = (f.source_file ? f.source_file + " · " : "") +
+      (f.contract ? f.contract + "." + f.func + " · " : "") +
+      t("dsc.line", {n: f.line}) + (f.lens ? " · " + f.lens : "");
+    const snip = (f.snippet || []).map(l =>
+      '<span class="ln' + (l.n === f.line ? " evidence" : "") + '"><span class="n">' + l.n + '</span>' + escapeHTML(l.text) + '</span>'
+    ).join("");
+    const rTitle = f.critic_reasoning ? t("cot.reasoning") : t("cot.reasoningSingle");
+    const drawer = (f.audit_reasoning || f.critic_reasoning)
+      ? '<details class="drawer" style="margin-top:8px"><summary><span class="meta">' + escapeHTML(rTitle) + '</span></summary>' +
+          '<div class="drawer-body">' +
+          (f.audit_reasoning ? '<p class="hint"><strong>' + escapeHTML(t("cot.s1")) + '</strong></p><pre class="claim">' + escapeHTML(f.audit_reasoning) + '</pre>' : '') +
+          (f.critic_reasoning ? '<p class="hint" style="margin-top:8px"><strong>' + escapeHTML(t("cot.s2")) + '</strong></p><pre class="claim">' + escapeHTML(f.critic_reasoning) + '</pre>' : '') +
+          '</div></details>'
+      : '';
+    return '<div class="dsc"><div class="verdict">' +
+      '<span class="badge v-likely">' + escapeHTML(f.category) + '</span>' +
+      overlapBadge +
+      '<span class="meta">' + escapeHTML(where) + '</span></div>' +
+      '<div class="quote">' + escapeHTML(f.quote || "") + '</div>' +
+      (f.critic_summary ? '<div class="dscnote">' + escapeHTML(f.critic_summary) + '</div>' : '') +
+      drawer +
+      (snip ? '<pre class="code">' + snip + '</pre>' : '') +
+      '</div>';
+  }).join("") : '<p class="hint">' + escapeHTML(t("cot.none", {fns: c.functions_scanned || 0, s: c.elapsed_seconds || "?"})) + '</p>';
+
+  const rejDrawer = rejs.length
+    ? '<details class="drawer" style="margin-top:10px"><summary><span class="meta">' + escapeHTML(t("cot.rejected", {n: rejs.length})) + '</span></summary>' +
+        '<div class="drawer-body">' + rejs.map(rj =>
+          '<div class="dsc"><div class="verdict">' +
+          '<span class="badge v-insufficient">' + escapeHTML(rj.category) + '</span>' +
+          '<span class="meta">' + escapeHTML((rj.contract ? rj.contract + "." + rj.func + " · " : "") + t("dsc.line", {n: rj.line})) + '</span></div>' +
+          '<div class="quote">' + escapeHTML(rj.quote || "") + '</div>' +
+          (rj.critic_summary ? '<div class="dscnote">' + escapeHTML(rj.critic_summary) + '</div>' : '') +
+          '</div>'
+        ).join("") + '</div></details>'
+    : '';
+
+  box.innerHTML = summary + cards + rejDrawer;
+}
+
+function renderDiscoveries(){
+  const box = $("discoveries");
+  if(!state.report){ box.hidden = true; return; }
+  const m = state.report.model || {};
+  const rows = m.discoveries || [];
+  box.hidden = false;
+  $("dscNote").textContent = (m.discoveries_note || "") +
+    (m.discoveries_adapter ? t("dsc.adapter", {x: m.discoveries_adapter}) : "");
+  $("dscList").innerHTML = rows.map(d => {
+    const over = (d.checks || []).filter(c => c.status === "contradicts");
+    const note = over.length
+      ? '<div class="dscnote">' + t("dsc.rule", {id: escapeHTML(over[0].id), detail: escapeHTML(over[0].detail)}) + '</div>'
+      : (d.reason ? '<div class="dscnote">' + escapeHTML(d.reason) + '</div>' : '');
+    return '<div class="dsc"><div class="verdict">' +
+      '<span class="badge v-' + escapeHTML(dscVerdict(d)) + '">' + escapeHTML(vlabel(dscVerdict(d))) + '</span>' +
+      '<span class="badge">' + escapeHTML(d.category) + '</span>' +
+      '<span class="meta">' + escapeHTML(d.detector) + ' · ' + t("dsc.line", {n: (d.line != null ? d.line : (d.lines && d.lines[0]))}) + ' · ' + t("dsc.overlap") + '</span></div>' +
+      '<div class="quote">' + escapeHTML(d.quote || "") + '</div>' + note +
+      '<pre class="code">' + d.snippet.map(l => '<span class="ln' + (l.n === d.line ? " evidence" : "") + '">' +
+        '<span class="n">' + l.n + '</span>' + escapeHTML(l.text) + '</span>').join("") + '</pre></div>';
+  }).join("");
+
+  const cotBtn = $("cotDscBtn");
+  if(cotBtn && !cotBtn.dataset.bound){
+    cotBtn.dataset.bound = "1";
+    cotBtn.addEventListener("click", async () => {
+      const jobKey = state.job || "";
+      if(!jobKey) return;
+      const prev = state.cotDiscover[jobKey];
+      const force = !!(prev && !prev.error && !prev.loading);
+      state.cotDiscover[jobKey] = {loading: true};
+      renderCotDiscover();
+      try{
+        const res = await post("/api/discover", {job: jobKey, force: force});
+        state.cotDiscover[jobKey] = res;
+      }catch(err){
+        state.cotDiscover[jobKey] = {error: err.message};
+      }
+      renderCotDiscover();
+    });
+  }
+  renderCotDiscover();
+}
+
+function renderFilters(){
+  const counts = state.report.merged.counts;
+  const defs = [["all", t("filter.all", {n: counts.total})], ["confirmed", t("filter.confirmed", {n: counts.confirmed})],
+                ["likely", t("filter.likely", {n: counts.likely})], ["insufficient", t("filter.insufficient", {n: counts.insufficient})]];
+  if(counts.unjudged) defs.push(["unparsed", t("filter.unparsed", {n: counts.unjudged})]);
+  $("filters").innerHTML = defs.map(([k,label]) =>
+    '<button class="chip" data-f="'+k+'" aria-pressed="'+(state.filter===k)+'">'+label+'</button>').join("");
+  $("filters").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    state.filter = b.dataset.f; state.current = 0; renderFilters(); renderList(); renderDetail();
+  }));
+}
+
+function visible(){
+  const f = state.report.findings;
+  return state.filter === "all" ? f : f.filter(x => (ev(x) || "unparsed") === state.filter);
+}
+
+function renderList(){
+  const rows = visible();
+  $("items").innerHTML = rows.length ? rows.map((f, i) =>
+    '<button class="item" data-i="'+i+'" aria-current="'+(i===state.current)+'">' +
+      '<div class="row"><span class="det">' + f.detector + '</span>' +
+      '<span class="meta">' + (f.source_file ? escapeHTML(f.source_file) + " · " : "") +
+      'L' + f.lines[0] + (f.lines[1]!==f.lines[0] ? "–"+f.lines[1] : "") + '</span></div>' +
+      '<div class="row" style="margin-top:6px"><span class="' + verdictClass(ev(f)) + '">' + escapeHTML(vlabel(ev(f))) + '</span>' +
+      '<span class="meta">' + f.category + '</span></div>' +
+    '</button>').join("") : '<p class="empty">' + t("empty.filter") + '</p>';
+  $("items").querySelectorAll(".item").forEach(b => b.addEventListener("click", () => {
+    state.current = Number(b.dataset.i); renderList(); renderDetail();
+  }));
+}
+
+function stateClass(s){
+  const contra = ["fixed_at_deploy", "fixed_recipient", "guarded_setter"];
+  const support = ["open_setter", "caller_controlled", "parameter"];
+  return contra.indexOf(s) >= 0 ? "insufficient" : (support.indexOf(s) >= 0 ? "confirmed" : "unparsed");
+}
+function flowLine(n, text){
+  return '<div class="quote"><code>L' + n + ' &nbsp;' + escapeHTML(text) + '</code></div>';
+}
+function flowBadge(fl){
+  const hint = fl.hint || "unsettled";
+  const cls = hint === "contradicts" ? "insufficient" : (hint === "supports" ? "confirmed" : "unparsed");
+  const label = LANG === "zh" ? (fl.badge_zh || fl.badge || "") : (fl.badge || fl.state || "");
+  return '<span class="' + verdictClass(cls) + '">' + escapeHTML(label) + '</span>';
+}
+function reentrancyHTML(fl){
+  const c = fl.call || {}, rows = [];
+  const where = LANG === "zh" ? (fl.summary_zh || fl.summary) : fl.summary;
+  rows.push('<div class="verdict">' + flowBadge(fl) + '</div>');
+  rows.push('<p class="reason">' + escapeHTML(where || "") + '</p>');
+  if(fl.guard) rows.push('<p class="hint">' + escapeHTML(t("flow.guard")) + '</p>' + flowLine(fl.guard.line, fl.guard.text || ""));
+  rows.push('<p class="hint">' + escapeHTML(t("flow.orderCall")) + '</p>' + flowLine(c.line, c.text || ""));
+  const ws = fl.writes || [];
+  if(ws.length){
+    rows.push('<p class="hint">' + escapeHTML(t("flow.writes")) + '</p>' + ws.map(w => flowLine(w.line, w.text || "")).join(""));
+  } else {
+    rows.push('<p class="hint">' + escapeHTML(t("flow.writesNone")) + '</p>');
+  }
+  if(fl.missing) rows.push('<p class="hint">' + escapeHTML(t("flow.missing", {x: fl.missing})) + '</p>');
+  rows.push('<p class="hint">' + escapeHTML(t("flow.note")) + '</p>');
+  return '<div class="card panel"><h2>' + escapeHTML(t("flow.re.header")) + '</h2>' + rows.join("") + '</div>';
+}
+function returnCheckHTML(fl){
+  const c = fl.call || {}, rows = [];
+  const where = LANG === "zh" ? (fl.summary_zh || fl.summary) : fl.summary;
+  rows.push('<div class="verdict">' + flowBadge(fl) + '</div>');
+  rows.push('<p class="reason">' + escapeHTML(where || "") + '</p>');
+  rows.push('<p class="hint">' + escapeHTML(t("flow.orderCall")) + '</p>' + flowLine(c.line, c.text || ""));
+  if(fl.captured) rows.push('<p class="hint">' + escapeHTML(t("flow.capture")) + ' &middot; ' +
+    escapeHTML(fl.captured.name || "") + '</p>');
+  if(fl.checked_at && fl.checked_at !== c.line) rows.push('<p class="hint">' + escapeHTML(t("flow.checked")) +
+    ' &middot; L' + escapeHTML(String(fl.checked_at)) + '</p>');
+  if(fl.missing) rows.push('<p class="hint">' + escapeHTML(t("flow.missing", {x: fl.missing})) + '</p>');
+  rows.push('<p class="hint">' + escapeHTML(t("flow.note")) + '</p>');
+  return '<div class="card panel"><h2>' + escapeHTML(t("flow.rc.header")) + '</h2>' + rows.join("") + '</div>';
+}
+function plainHTML(fl, header, withCall){
+  const rows = [];
+  const where = LANG === "zh" ? (fl.summary_zh || fl.summary) : fl.summary;
+  rows.push('<div class="verdict">' + flowBadge(fl) + '</div>');
+  rows.push('<p class="reason">' + escapeHTML(where || "") + '</p>');
+  if(withCall && fl.call && fl.call.text) rows.push('<p class="hint">' + escapeHTML(t("flow.orderCall")) + '</p>' + flowLine(fl.call.line, fl.call.text));
+  const im = fl.impl || null;
+  if(withCall && im && im.file) rows.push('<p class="hint">' + escapeHTML(t("flow.impl")) + '</p>' + flowLine(im.line, im.file + " \u00b7 " + im.contract + "." + im.fn));
+  if(withCall && fl.kind === "token_return_flow" && fl.state === "token_unresolved") rows.push('<p class="hint">' + escapeHTML(t("flow.implNone")) + '</p>');
+  if(!withCall && fl.check && fl.check.text) rows.push('<p class="hint">' + escapeHTML(t("flow.check")) + '</p>' + flowLine(fl.check.line, fl.check.text));
+  if(!withCall && fl.via) rows.push('<p class="hint">' + escapeHTML(t("flow.via", {s: fl.via})) + '</p>');
+  const ls = fl.evidence_lines || [];
+  if(ls.length) rows.push('<p class="hint">' + escapeHTML(t("flow.lines")) + ' &middot; ' +
+    ls.map(n => "L" + n).join(", ") + '</p>');
+  rows.push('<p class="hint">' + escapeHTML(t("flow.note")) + '</p>');
+  return '<div class="card panel"><h2>' + escapeHTML(t(header)) + '</h2>' + rows.join("") + '</div>';
+}
+function flowHTML(f){
+  const fl = f.flow;
+  if(!fl) return "";
+  if(fl.kind === "timestamp_use") return plainHTML(fl, "flow.ts.header");
+  if(fl.kind === "loop_call") return plainHTML(fl, "flow.lc.header");
+  if(fl.kind === "origin_check") return plainHTML(fl, "flow.oc.header");
+  if(fl.kind === "token_return_flow") return plainHTML(fl, "flow.tr.header", true);
+  if(fl.kind === "division_precision") return plainHTML(fl, "flow.dp.header", true);
+  if(fl.kind === "arithmetic_safety") return plainHTML(fl, "flow.as.header", true);
+  if(!fl.call) return "";
+  if(fl.kind === "reentrancy_order") return reentrancyHTML(fl);
+  if(fl.kind === "return_check") return returnCheckHTML(fl);
+  const c = fl.call, r = fl.recipient || {}, d = r.decl || null, as = r.assignments || [];
+  const where = LANG === "zh" ? (fl.summary_zh || fl.summary) : fl.summary;
+  const rows = [];
+  rows.push('<div class="verdict"><span class="' + verdictClass(stateClass(fl.state)) + '">' +
+    escapeHTML(t("flow.state." + fl.state)) + '</span>' +
+    '<span class="meta">' + escapeHTML(t("flow.by")) + ': ' +
+    escapeHTML((LANG === "zh" ? (r.assignable_by_zh || r.assignable_by) : r.assignable_by) || "-") + '</span></div>');
+  rows.push('<p class="reason">' + escapeHTML(where || "") + '</p>');
+  rows.push('<p class="hint">' + escapeHTML(t("flow.call")) + '</p>' + flowLine(c.line, c.text || ""));
+  if(d) rows.push('<p class="hint">' + escapeHTML(t("flow.recipient")) + ' &middot; ' + escapeHTML(r.name || "") +
+    '</p>' + flowLine(d.line, d.text || ""));
+  if(as.length){
+    rows.push('<p class="hint">' + escapeHTML(t("flow.assign")) + '</p>' + as.map(a =>
+      flowLine(a.line, a.text || "") +
+      '<p class="hint">&nbsp;&nbsp;' + escapeHTML(a.kind === "deploy" ? t("flow.deploy") : (a.fn || "-") + "()") +
+      ' &middot; ' + escapeHTML(a.vis || "-") +
+      (a.kind === "deploy" ? "" : ' &middot; ' + escapeHTML(a.guarded ? t("flow.guarded") : t("flow.open"))) +
+      '</p>').join(""));
+  } else {
+    rows.push('<p class="hint">' + escapeHTML(t("flow.assign")) + ': ' + escapeHTML(t("flow.noassign")) + '</p>');
+  }
+  if(fl.missing) rows.push('<p class="hint">' + escapeHTML(t("flow.missing", {x: fl.missing})) + '</p>');
+  rows.push('<p class="hint">' + escapeHTML(t("flow.note")) + '</p>');
+  return '<div class="card panel"><h2>' + escapeHTML(t("flow.header")) + '</h2>' + rows.join("") + '</div>';
+}
+
+function knowledgeHTML(f){
+  const k = f.knowledge;
+  if(!k || !k.definition) return "";
+  const d = k.definition, fx = k.fix || {};
+  const swc = String(d.swc || "").trim();
+  const swcLink = /^SWC-\d+$/.test(swc)
+    ? '<a class="link" href="https://swcregistry.io/docs/' + escapeHTML(swc) + '/" target="_blank" rel="noopener">' + escapeHTML(swc) + ' ↗</a>'
+    : escapeHTML(swc || "-");
+  const advSteps = (f.advice && f.advice.how) || [];
+  const fxSteps = fx.steps || [];
+  const sameSteps = JSON.stringify(fxSteps) === JSON.stringify(advSteps);
+  return '<details class="card panel drawer"><summary><h2>' + t("know.header", {swc: escapeHTML(swc || "-")}) + '</h2></summary>' +
+    '<div class="drawer-body">' +
+    '<p><strong>' + escapeHTML(d.title || "") + '</strong> &nbsp; ' + swcLink + '</p>' +
+    '<p class="advice-why">' + escapeHTML(d.text || "") + '</p>' +
+    (d.consequence ? '<p class="hint">' + t("know.why", {x: escapeHTML(d.consequence)}) + '</p>' : "") +
+    (!sameSteps && fxSteps.length
+      ? '<h2 style="margin-top:16px">' + t("know.fix", {effort: t("effort." + (fx.effort || "medium"))}) + '</h2>' +
+        '<ol class="how">' + fxSteps.map(s => '<li>' + escapeHTML(s) + '</li>').join("") + '</ol>'
+      : '') +
+    '<p class="hint">' + t("know.note") + '</p></div></details>';
+}
+function evidenceHTML(f){
+  const rows = f.evidence || [];
+  const header = t("evid.count", {n: rows.length});
+  if(!rows.length) return '<details class="card panel drawer"><summary><h2>' + header + '</h2></summary>' +
+    '<div class="drawer-body"><p class="hint">' + t("evid.none") + '</p></div></details>';
+  return '<details class="card panel drawer"><summary><h2>' + header + '</h2></summary>' +
+    '<div class="drawer-body">' +
+    rows.map(e => '<div class="dsc"><div class="verdict">' +
+      '<span class="' + verdictClass(e.verdict) + '">' + escapeHTML(vlabel(e.verdict)) + '</span>' +
+      '<span class="meta">' + (e.cid ? '<code>' + escapeHTML(e.cid) + '</code> &middot; ' : '') +
+      escapeHTML(e.category) + ' &middot; ' + t("evid.sim", {x: e.similarity}) + ' &middot; ' +
+      escapeHTML(e.contract) + '</span></div>' +
+      (e.quote ? '<div class="quote"><code>' + escapeHTML(e.quote) + '</code></div>' : '') +
+      (e.note ? '<p class="hint">' + escapeHTML(e.note) + '</p>' : '') +
+      '</div>').join("") +
+    '<p class="hint">' + t("evid.note") + '</p></div></details>';
+}
+
+function snippetHTML(f){
+  const eLine = f.model.evidence_line;
+  return '<pre class="code">' + f.snippet.map(l => {
+    const anchor = l.n >= f.lines[0] && l.n <= f.lines[1];
+    const isEv = eLine === l.n;
+    return '<span class="ln' + (anchor ? " anchor" : "") + (isEv ? " evidence" : "") + '"><span class="n">' + l.n + '</span>' +
+      escapeHTML(l.text) + '</span>';
+  }).join("") + '</pre>';
+}
+
+function diffHTML(diff){
+  if(!diff || !diff.trim()) return '<p class="hint">' + escapeHTML(t("patch.noDiff")) + '</p>';
+  return '<pre class="diff">' + diff.split(/\r?\n/).map(ln => {
+    let cls = "df-ln";
+    if(ln.startsWith("+") && !ln.startsWith("+++")) cls += " df-add";
+    else if(ln.startsWith("-") && !ln.startsWith("---")) cls += " df-del";
+    else if(ln.startsWith("@@")) cls += " df-hunk";
+    return '<span class="' + cls + '">' + escapeHTML(ln) + '</span>';
+  }).join("") + '</pre>';
+}
+
+function renderPatchBox(f){
+  const box = $("patchBox");
+  if(!box) return;
+  const key = (state.job || "") + ":" + (f.cid || "");
+  const p = state.patches[key];
+  if(!p){ box.innerHTML = ""; return; }
+  if(p.loading){
+    box.innerHTML = '<p class="hint">' + escapeHTML(t("patch.running")) + '</p>';
+    return;
+  }
+  if(p.error){
+    box.innerHTML = '<p class="hint" style="color:#9b2c2c">' + escapeHTML(t("patch.err", {x: p.error})) + '</p>';
+    return;
+  }
+  const clrBadge = p.alert_cleared === true
+    ? '<span class="badge v-confirmed">' + escapeHTML(t("patch.cleared")) + '</span>'
+    : (p.alert_cleared === false
+      ? '<span class="badge v-likely">' + escapeHTML(t("patch.persists")) + '</span>'
+      : '<span class="badge v-insufficient">' + escapeHTML(t("patch.noSignal")) + '</span>');
+  const compBadge = p.compiles
+    ? '<span class="badge v-confirmed">' + escapeHTML(t("patch.compiles")) + '</span>'
+    : '<span class="badge v-insufficient">' + escapeHTML(t("patch.compileFail")) + '</span>';
+  const abiBadge = p.compiles
+    ? '<span class="badge ' + (p.abi_same ? "v-confirmed" : "v-likely") + '">' +
+      escapeHTML(p.abi_same ? t("patch.abiSame") : t("patch.abiChanged")) + '</span>'
+    : '';
+  box.innerHTML =
+    '<div class="patch-badges">' + compBadge + clrBadge + abiBadge +
+      '<span class="meta">' + (p.solc_version ? 'solc ' + escapeHTML(p.solc_version) + ' · ' : '') +
+      escapeHTML(String(p.elapsed_seconds || "?")) + 's</span></div>' +
+    (p.retries ? '<p class="hint">' + escapeHTML(t("patch.retryNote")) + '</p>' : '') +
+    (p.compile_error ? '<p class="hint" style="color:#9b2c2c">' + escapeHTML(p.compile_error) + '</p>' : '') +
+    diffHTML(p.diff) +
+    (p.patched_source ? '<p class="hint"><a class="link" href="#" id="dlPatch">' + escapeHTML(t("patch.download")) + '</a></p>' : '');
+  const dl = $("dlPatch");
+  if(dl){
+    dl.addEventListener("click", (e) => {
+      e.preventDefault();
+      const blob = new Blob([p.patched_source], {type: "text/plain;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = p.patched_filename || "patched.sol";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  }
+}
+
+function renderDetail(){
+  const rows = visible();
+  const box = $("detail");
+  if(!rows.length){ box.innerHTML = '<div class="card empty">' + t("empty.selected") + '</div>'; return; }
+  if(state.current >= rows.length) state.current = 0;
+  const f = rows[state.current];
+  const a = adv(f);
+  const exportUrl = "/api/report/" + state.job + ".json";
+  box.innerHTML =
+    '<div class="card panel"><h2>' + t("panel.model") + '</h2>' +
+      '<div class="verdict"><span class="' + verdictClass(ev(f)) + '">' + escapeHTML(vlabel(ev(f))) + '</span>' +
+      '<span class="meta">' + t("meta.evidence", {n: (f.model.evidence_line === undefined || f.model.evidence_line === null) ? "–" : f.model.evidence_line}) + '</span></div>' +
+      overrideNote(f) +
+      '<p class="reason">' + escapeHTML(f.model.reason || t("no.reason")) + '</p>' +
+      (f.model.evidence_quote ? '<div class="quote">' + escapeHTML(f.model.evidence_quote) + '</div>' : '') +
+    '</div>' +
+    flowHTML(f) +
+    '<div class="card panel"><h2>' + t("panel.source") + '</h2>' + snippetHTML(f) +
+      '<p class="hint">' + t("legend") + ' ' +
+      '<a class="link" href="' + exportUrl + '">' + t("export.json") + '</a> &middot; ' +
+      '<a class="link" href="' + exportUrl.replace(".json", ".html") + '" target="_blank" rel="noopener">' + t("export.html") + '</a></p></div>' +
+    '<div class="card panel"><h2>' + t("panel.slither") + '</h2>' +
+      '<div class="verdict"><span class="det">' + f.detector + '</span>' +
+      '<span class="meta">' + (f.source_file ? escapeHTML(f.source_file) + ' · ' : '') + f.category +
+      ' · ' + t("meta.lines", {a: f.lines.join("–")}) + ' · ' + t("meta.impact", {a: (f.impact||"?")}) +
+      ' · ' + t("meta.conf", {a: (f.confidence||"?")}) + '</span></div>' +
+      '<div class="claim">' + escapeHTML(f.tool_claim || t("no.desc")) + '</div>' +
+      (f.fn_sig ? '<p class="hint">' + t("meta.enclosing", {x: escapeHTML(f.fn_sig)}) + '</p>' : '') +
+    '</div>' +
+    '<div class="card panel"><h2>' + t("fix.header", {label: escapeHTML(advLabel(a)), effort: t("effort." + (a.effort || "medium"))}) + '</h2>' +
+      '<p class="advice-why">' + escapeHTML(a.why) + '</p>' +
+      '<ol class="how">' + (a.how || []).map(s => '<li>' + escapeHTML(s) + '</li>').join("") + '</ol>' +
+      (a.model_reason ? '<p class="hint">' + t("model.said", {x: escapeHTML(a.model_reason)}) + '</p>' : '') +
+      '<div class="patch-bar"><button type="button" class="patch-btn" id="patchBtn">' + escapeHTML(t("patch.btn")) + '</button></div>' +
+      '<div class="patch-box" id="patchBox"></div>' +
+    '</div>' +
+    knowledgeHTML(f) +
+    evidenceHTML(f);
+
+  renderPatchBox(f);
+  const pBtn = $("patchBtn");
+  if(pBtn){
+    const pKey = (state.job || "") + ":" + (f.cid || "");
+    pBtn.disabled = !!(state.patches[pKey] && state.patches[pKey].loading);
+    pBtn.addEventListener("click", async () => {
+      if(!state.job || !f.cid) return;
+      state.patches[pKey] = {loading: true};
+      pBtn.disabled = true;
+      renderPatchBox(f);
+      try{
+        const res = await post("/api/patch", {job: state.job, cid: f.cid});
+        state.patches[pKey] = res;
+      }catch(err){
+        state.patches[pKey] = {error: err.message};
+      }
+      pBtn.disabled = false;
+      const cur = visible()[state.current];
+      if(cur && cur.cid === f.cid) renderPatchBox(cur);
+    });
+  }
+}
+</script>
+</body>
+</html>

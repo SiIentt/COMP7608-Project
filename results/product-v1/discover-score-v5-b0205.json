@@ -1,0 +1,150 @@
+{
+ "summary": {
+  "format": {
+   "windows": 15,
+   "none": 11,
+   "findings": 18,
+   "quote_ok": 18,
+   "quote_bad": 0,
+   "parse_bad": 0
+  }
+ },
+ "windows": [
+  {
+   "window_id": "B05@43-171",
+   "findings": [
+    {
+     "category": "time_manipulation",
+     "line": 102,
+     "quote": "return"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 112,
+     "quote": "uint256 id61 = (id29 * (id46.id1() - id46.id2(address(id34)))) /"
+    }
+   ],
+   "quote_ok": [
+    true,
+    true
+   ]
+  },
+  {
+   "window_id": "B02@32-257",
+   "findings": [
+    {
+     "category": "front_running",
+     "line": 188,
+     "quote": "id34 += 2"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "B03@22-343",
+   "findings": [
+    {
+     "category": "reentrancy",
+     "line": 92,
+     "quote": "id10 memory id37 = id38"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "B05@43-316",
+   "findings": [
+    {
+     "category": "time_manipulation",
+     "line": 48,
+     "quote": "uint256 constant id29 = 600000 * 10**18"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 50,
+     "quote": "address public id30"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 53,
+     "quote": "address public id32"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 58,
+     "quote": "mapping(address => mapping(uint256 => uint256)) public id36"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 59,
+     "quote": "mapping(address => mapping(uint256 => uint256)) public id37"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 60,
+     "quote": "mapping(uint256 => uint256) public id38"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 61,
+     "quote": "mapping(uint256 => uint256) public id39"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 62,
+     "quote": "mapping(uint256 => uint256) public id40"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 63,
+     "quote": "mapping(uint256 => uint256) public id41"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 64,
+     "quote": "mapping(uint256 => uint256) public id42"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 65,
+     "quote": "mapping(uint256 => uint256) public id43"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 66,
+     "quote": "mapping(uint256 => uint256) public id44"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 67,
+     "quote": "mapping(uint256 => mapping(uint256 => uint256)) public id45"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 83,
+     "quote": "id56(id55)"
+    }
+   ],
+   "quote_ok": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ ]
+}

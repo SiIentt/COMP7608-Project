@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace review - reentrancy_insecure.sol</title><style>
+:root{--ink:#12211f;--muted:#5f716c;--line:#d8e0da;--mint:#e3f3e8;--sand:#fff7e6;--bg:#f4f6f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.stat{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;text-transform:uppercase}
+.v-confirmed{background:var(--mint);color:#0b5d45}
+.v-likely{background:var(--sand);color:#7a5300}
+.v-insufficient{background:#eceff1;color:#455a64}
+.v-unparsed{background:#eceff1;color:#455a64}
+.meta{color:var(--muted);font-size:13px}
+.quote{border-left:3px solid #66bcae;padding:6px 10px;background:#f3faf6;margin:8px 0}
+.note{background:#fffdf4;border:1px solid #f0e2b6;border-radius:10px;padding:10px 14px;font-size:14px}
+ol{margin:8px 0 0 18px}
+</style></head><body><main>
+<h1>Trace &middot; contract review</h1>
+<p class="meta">reentrancy_insecure.sol &middot; pragma ^0.5.0 &middot; solc 0.5.17 &middot; 31.3s round trip</p>
+<div class="stats">
+<div class="stat"><b>1</b><span>Slither alerts</span></div>
+<div class="stat"><b>1</b><span>Worth fixing</span></div>
+<div class="stat"><b>0</b><span>Needs context</span></div>
+<div class="stat"><b>0</b><span>Suspect false positive</span></div>
+</div>
+<h2>Findings</h2>
+<div class="card"><table><tr><th>Detector</th><th>Category</th><th>Lines</th><th>Verdict</th><th>Evidence</th></tr>
+<tr><td><code>reentrancy-eth</code></td><td>reentrancy</td><td>L17</td><td><span class="badge v-confirmed">confirmed</span></td><td>(bool success, ) = msg.sender.call.value(amountToWithdraw)(&quot;&quot;); // At this point, the caller&#x27;s code is executed, and can call withdrawBalance again</td></tr>
+</table></div>
+<h2>Verdicts and fix advice</h2>
+<div class="card">
+<b><code>reentrancy-eth</code> &middot; reentrancy &middot; L17</b> 
+<span class="badge v-confirmed">confirmed</span>
+<p>The excerpt carries the flagged construct on line 17 and the following lines show its consequence.</p>
+<div class="quote"><code>(bool success, ) = msg.sender.call.value(amountToWithdraw)(&quot;&quot;); // At this point, the caller&#x27;s code is executed, and can call withdrawBalance again</code></div>
+<p class="meta">Reentrancy ordering &middot; does the call see stale state?</p>
+<p><span class="badge v-confirmed">effects after call</span></p>
+<p>userBalances is read by the external call on line 17 but only updated on line 19, after the call returns: a re-entrant call can still see the old value.</p>
+<div class="quote"><code>L17 &nbsp;(bool success, ) = msg.sender.call.value(amountToWithdraw)(&quot;&quot;);</code><br><span class="meta">external call</span></div>
+<div class="quote"><code>L19 &nbsp;userBalances[msg.sender] = 0;</code><br><span class="meta">state written in this function</span></div>
+<p class="meta">Read from the whole file, not the excerpt.</p>
+<p class="meta">Fix advice &middot; worth fixing &middot; effort medium</p>
+<p>External call happens before the contract&#x27;s own state is updated, so the callee can re-enter.</p>
+<ol><li>Update balances/ownership before the external call (checks-effects-interactions).</li><li>Prefer transfer()/send() with 2300 gas, or a pull-payment pattern.</li><li>Add a reentrancy guard (nonReentrant) on the function that makes the call.</li></ol>
+<p class="meta">Standard definition &middot; <a href="https://swcregistry.io/docs/SWC-107/" target="_blank" rel="noopener">SWC-107</a></p>
+<p><b>Reentrancy</b></p>
+<p>An external call happens before the contract updates its own state, so the callee can re-enter and act on the stale state.</p>
+<p class="note">Why it matters: Repeated withdrawals drain the balance.</p>
+<p class="meta">Evidence card &middot; nearest labelled case</p>
+<div class="quote"><span class="badge v-confirmed">confirmed</span> <span class="meta">ID: <code>a6c-0206</code> &middot; reentrancy &middot; 0.731 similarity &middot; sol:Re-entrancy/7</span><br><code></code></div>
+<div class="quote"><span class="badge v-confirmed">confirmed</span> <span class="meta">ID: <code>a6c-0083</code> &middot; reentrancy &middot; 0.693 similarity &middot; sol:Re-entrancy/21</span><br><code>(bool success,)= msg.sender.call.value(userBalance_re_ent33[msg.sender])(&quot;&quot;);</code></div>
+<p class="meta">Labelled benchmark candidates with similar code; context only, not a verdict for this contract.</p>
+</div>
+<h2>Model-only findings (independent discovery)</h2>
+<div class="card"><p>Every pattern-recall candidate landed on a line Slither already alerts, so none was judged separately.</p></div>
+<p class="meta">Slither 0.11.6 &middot; triage adapter triage-lora-v5/epoch-1 &middot; discovery adapter triage-lora-v5/epoch-1</p>
+</main></body></html>

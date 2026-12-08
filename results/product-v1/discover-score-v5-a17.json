@@ -1,0 +1,120 @@
+{
+ "summary": {
+  "format": {
+   "windows": 21,
+   "none": 14,
+   "findings": 7,
+   "quote_ok": 7,
+   "quote_bad": 0,
+   "parse_bad": 0
+  },
+  "rows": 21,
+  "valid": 1.0,
+  "states": {
+   "valid": 21
+  },
+  "macro_f1": 0.26785714285714285,
+  "matched": 3,
+  "targets": 8,
+  "out_of_window": 0,
+  "classes": {
+   "access_control": 0,
+   "arithmetic": 0.5,
+   "denial_of_service": 0,
+   "other": 0.571
+  }
+ },
+ "windows": [
+  {
+   "window_id": "era:data/raw/era08b/DeFiVulnLabs/src/test/unsafe-downcast.sol:id2#53-69",
+   "findings": [
+    {
+     "category": "other",
+     "line": 60,
+     "quote": "uint8 balance = uint8(id17)"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "era:data/raw/era08b/DeFiVulnLabs/src/test/Array-deletion.sol:id2#53-64",
+   "findings": [
+    {
+     "category": "other",
+     "line": 58,
+     "quote": "delete id8[id12]"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "era:data/raw/era08b/DeFiVulnLabs/src/test/unsafe-downcast.sol:id4#71-89",
+   "findings": [
+    {
+     "category": "other",
+     "line": 80,
+     "quote": "uint8 id17 = id19.id20()"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "era:data/raw/era08b/DeFiVulnLabs/src/test/DataLocation.sol:id2#50-67",
+   "findings": [
+    {
+     "category": "other",
+     "line": 59,
+     "quote": "id19 memory id20 = id13[msg.sender]"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "era:data/raw/era08b/DeFiVulnLabs/src/test/payable-transfer.sol:id4#80-97",
+   "findings": [
+    {
+     "category": "reentrancy",
+     "line": 93,
+     "quote": "id15[msg.sender] -= id16"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "era:data/raw/era08b/DeFiVulnLabs/src/test/self-transfer.sol:id2#55-72",
+   "findings": [
+    {
+     "category": "arithmetic",
+     "line": 68,
+     "quote": "id12[id14] = id17 - id16"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  },
+  {
+   "window_id": "era:data/raw/era08b/DeFiVulnLabs/src/test/self-transfer.sol:id4#74-98",
+   "findings": [
+    {
+     "category": "arithmetic",
+     "line": 89,
+     "quote": "id12[id14] = id17 - id16"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  }
+ ]
+}

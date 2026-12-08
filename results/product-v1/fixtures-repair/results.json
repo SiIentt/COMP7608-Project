@@ -1,0 +1,415 @@
+[
+ {
+  "pair": "a1-bank",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "low-level-calls",
+   "reentrancy-eth",
+   "solc-version"
+  ],
+  "patched_dets": [
+   "low-level-calls",
+   "solc-version"
+  ],
+  "cleared": [
+   "reentrancy-eth"
+  ],
+  "left": [
+   "low-level-calls",
+   "solc-version"
+  ],
+  "vuln_raw": 3,
+  "patched_raw": 2,
+  "vuln_cands": [
+   "reentrancy-external-call"
+  ],
+  "patched_cands": [],
+  "abi_same": true
+ },
+ {
+  "pair": "a2-wallet",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "constable-states",
+   "low-level-calls",
+   "reentrancy-eth",
+   "solc-version",
+   "uninitialized-state"
+  ],
+  "patched_dets": [
+   "constable-states",
+   "low-level-calls",
+   "solc-version",
+   "uninitialized-state"
+  ],
+  "cleared": [
+   "reentrancy-eth"
+  ],
+  "left": [
+   "constable-states",
+   "low-level-calls",
+   "solc-version",
+   "uninitialized-state"
+  ],
+  "vuln_raw": 5,
+  "patched_raw": 4,
+  "vuln_cands": [
+   "reentrancy-external-call"
+  ],
+  "patched_cands": [],
+  "abi_same": true
+ },
+ {
+  "pair": "a3-refund",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "cache-array-length",
+   "calls-loop",
+   "low-level-calls",
+   "reentrancy-eth",
+   "solc-version",
+   "uninitialized-state"
+  ],
+  "patched_dets": [
+   "cache-array-length",
+   "calls-loop",
+   "low-level-calls",
+   "reentrancy-eth",
+   "solc-version",
+   "uninitialized-state"
+  ],
+  "cleared": [],
+  "left": [
+   "cache-array-length",
+   "calls-loop",
+   "low-level-calls",
+   "reentrancy-eth",
+   "solc-version",
+   "uninitialized-state"
+  ],
+  "vuln_raw": 6,
+  "patched_raw": 6,
+  "vuln_cands": [
+   "reentrancy-external-call"
+  ],
+  "patched_cands": [],
+  "abi_same": true
+ },
+ {
+  "pair": "b1-txorigin",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "arbitrary-send-eth",
+   "immutable-states",
+   "low-level-calls",
+   "solc-version",
+   "tx-origin"
+  ],
+  "patched_dets": [
+   "immutable-states",
+   "low-level-calls",
+   "solc-version"
+  ],
+  "cleared": [
+   "arbitrary-send-eth",
+   "tx-origin"
+  ],
+  "left": [
+   "immutable-states",
+   "low-level-calls",
+   "solc-version"
+  ],
+  "vuln_raw": 5,
+  "patched_raw": 3,
+  "vuln_cands": [],
+  "patched_cands": [],
+  "abi_same": true
+ },
+ {
+  "pair": "b2-missing-ac",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "missing-zero-check",
+   "solc-version"
+  ],
+  "patched_dets": [
+   "missing-zero-check",
+   "solc-version"
+  ],
+  "cleared": [],
+  "left": [
+   "missing-zero-check",
+   "solc-version"
+  ],
+  "vuln_raw": 2,
+  "patched_raw": 2,
+  "vuln_cands": [],
+  "patched_cands": [],
+  "abi_same": true
+ },
+ {
+  "pair": "b3-initializer",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "missing-zero-check",
+   "solc-version"
+  ],
+  "patched_dets": [
+   "missing-zero-check",
+   "solc-version"
+  ],
+  "cleared": [],
+  "left": [
+   "missing-zero-check",
+   "solc-version"
+  ],
+  "vuln_raw": 2,
+  "patched_raw": 2,
+  "vuln_cands": [],
+  "patched_cands": [],
+  "abi_same": true
+ },
+ {
+  "pair": "c1-lowlevel",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "low-level-calls",
+   "missing-zero-check",
+   "solc-version",
+   "unchecked-lowlevel"
+  ],
+  "patched_dets": [
+   "low-level-calls",
+   "missing-zero-check",
+   "solc-version"
+  ],
+  "cleared": [
+   "unchecked-lowlevel"
+  ],
+  "left": [
+   "low-level-calls",
+   "missing-zero-check",
+   "solc-version"
+  ],
+  "vuln_raw": 4,
+  "patched_raw": 3,
+  "vuln_cands": [
+   "unchecked-low-level-call"
+  ],
+  "patched_cands": [],
+  "abi_same": true
+ },
+ {
+  "pair": "c2-erc20-transfer",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "immutable-states",
+   "solc-version",
+   "unchecked-transfer"
+  ],
+  "patched_dets": [
+   "immutable-states",
+   "solc-version"
+  ],
+  "cleared": [
+   "unchecked-transfer"
+  ],
+  "left": [
+   "immutable-states",
+   "solc-version"
+  ],
+  "vuln_raw": 3,
+  "patched_raw": 2,
+  "vuln_cands": [
+   "unchecked-erc20-transfer"
+  ],
+  "patched_cands": [],
+  "abi_same": true
+ },
+ {
+  "pair": "c3-send",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "missing-zero-check",
+   "solc-version",
+   "unchecked-send"
+  ],
+  "patched_dets": [
+   "solc-version"
+  ],
+  "cleared": [
+   "missing-zero-check",
+   "unchecked-send"
+  ],
+  "left": [
+   "solc-version"
+  ],
+  "vuln_raw": 3,
+  "patched_raw": 1,
+  "vuln_cands": [
+   "unchecked-low-level-call"
+  ],
+  "patched_cands": [],
+  "abi_same": true
+ },
+ {
+  "pair": "d1-div-before-mul",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "constable-states",
+   "divide-before-multiply",
+   "solc-version"
+  ],
+  "patched_dets": [
+   "constable-states",
+   "solc-version"
+  ],
+  "cleared": [
+   "divide-before-multiply"
+  ],
+  "left": [
+   "constable-states",
+   "solc-version"
+  ],
+  "vuln_raw": 3,
+  "patched_raw": 2,
+  "vuln_cands": [],
+  "patched_cands": [],
+  "abi_same": true
+ },
+ {
+  "pair": "d2-unchecked-sub",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "solc-version"
+  ],
+  "patched_dets": [
+   "solc-version"
+  ],
+  "cleared": [],
+  "left": [
+   "solc-version"
+  ],
+  "vuln_raw": 1,
+  "patched_raw": 1,
+  "vuln_cands": [],
+  "patched_cands": [],
+  "abi_same": true
+ },
+ {
+  "pair": "d3-fee-truncation",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "divide-before-multiply",
+   "solc-version"
+  ],
+  "patched_dets": [
+   "solc-version"
+  ],
+  "cleared": [
+   "divide-before-multiply"
+  ],
+  "left": [
+   "solc-version"
+  ],
+  "vuln_raw": 2,
+  "patched_raw": 1,
+  "vuln_cands": [],
+  "patched_cands": [],
+  "abi_same": true
+ },
+ {
+  "pair": "e1-timestamp-draw",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "solc-version"
+  ],
+  "patched_dets": [
+   "constable-states",
+   "solc-version",
+   "uninitialized-state"
+  ],
+  "cleared": [],
+  "left": [
+   "solc-version"
+  ],
+  "vuln_raw": 1,
+  "patched_raw": 3,
+  "vuln_cands": [
+   "weak-randomness"
+  ],
+  "patched_cands": [],
+  "abi_same": false
+ },
+ {
+  "pair": "e2-blockhash-dice",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "solc-version",
+   "weak-prng"
+  ],
+  "patched_dets": [
+   "constable-states",
+   "solc-version",
+   "uninitialized-state"
+  ],
+  "cleared": [
+   "weak-prng"
+  ],
+  "left": [
+   "solc-version"
+  ],
+  "vuln_raw": 2,
+  "patched_raw": 3,
+  "vuln_cands": [
+   "weak-randomness"
+  ],
+  "patched_cands": [],
+  "abi_same": false
+ },
+ {
+  "pair": "e3-timestamp-eq",
+  "vuln_ok": true,
+  "patched_ok": true,
+  "vuln_dets": [
+   "immutable-states",
+   "incorrect-equality",
+   "solc-version",
+   "timestamp"
+  ],
+  "patched_dets": [
+   "immutable-states",
+   "solc-version",
+   "timestamp"
+  ],
+  "cleared": [
+   "incorrect-equality"
+  ],
+  "left": [
+   "immutable-states",
+   "solc-version",
+   "timestamp"
+  ],
+  "vuln_raw": 4,
+  "patched_raw": 3,
+  "vuln_cands": [
+   "weak-randomness"
+  ],
+  "patched_cands": [],
+  "abi_same": true
+ }
+]

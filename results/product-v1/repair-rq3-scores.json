@@ -1,0 +1,1593 @@
+{
+ "n_total": 30,
+ "n_fixtures": 15,
+ "n_real": 15,
+ "arms": [
+  {
+   "label": "Base Qwen2.5-Coder-7B (no Trace)",
+   "arm": "base_raw",
+   "n": 30,
+   "compile_num": 27,
+   "compile_rate": 0.9,
+   "non_trivial_rate": 0.9,
+   "alert_clear_num": 12,
+   "alert_clear_den": 24,
+   "alert_clear_rate": 0.5,
+   "abi_same_num": 27,
+   "abi_same_rate": 0.9,
+   "fixture_evm_pass_num": 12,
+   "fixture_evm_pass_den": 15,
+   "fixture_evm_pass_rate": 0.8,
+   "genuine_fix_rate": null,
+   "mean_seconds": 2.82,
+   "mean_prompt_tokens": 444.6,
+   "mean_completion_tokens": 203.1
+  },
+  {
+   "label": "Trace-guided (1st pass, raw advice)",
+   "arm": "trace_guided",
+   "n": 30,
+   "compile_num": 18,
+   "compile_rate": 0.6,
+   "non_trivial_rate": 0.6,
+   "alert_clear_num": 7,
+   "alert_clear_den": 16,
+   "alert_clear_rate": 0.4375,
+   "abi_same_num": 18,
+   "abi_same_rate": 0.6,
+   "fixture_evm_pass_num": 7,
+   "fixture_evm_pass_den": 15,
+   "fixture_evm_pass_rate": 0.4667,
+   "genuine_fix_rate": null,
+   "mean_seconds": 2.82,
+   "mean_prompt_tokens": 642.2,
+   "mean_completion_tokens": 225.7
+  },
+  {
+   "label": "Trace-guided + solc retry1 (raw advice)",
+   "arm": "trace_retry1",
+   "n": 30,
+   "compile_num": 20,
+   "compile_rate": 0.6667,
+   "non_trivial_rate": 0.6667,
+   "alert_clear_num": 8,
+   "alert_clear_den": 18,
+   "alert_clear_rate": 0.4444,
+   "abi_same_num": 20,
+   "abi_same_rate": 0.6667,
+   "fixture_evm_pass_num": 8,
+   "fixture_evm_pass_den": 15,
+   "fixture_evm_pass_rate": 0.5333,
+   "genuine_fix_rate": 0.3667,
+   "mean_seconds": 4.5,
+   "mean_prompt_tokens": 863.4,
+   "mean_completion_tokens": 334.6
+  },
+  {
+   "label": "Trace-guided + retry1 · fixtures",
+   "arm": "trace_retry1",
+   "n": 15,
+   "compile_num": 9,
+   "compile_rate": 0.6,
+   "non_trivial_rate": 0.6,
+   "alert_clear_num": 6,
+   "alert_clear_den": 7,
+   "alert_clear_rate": 0.8571,
+   "abi_same_num": 9,
+   "abi_same_rate": 0.6,
+   "fixture_evm_pass_num": 8,
+   "fixture_evm_pass_den": 15,
+   "fixture_evm_pass_rate": 0.5333,
+   "genuine_fix_rate": 0.5333,
+   "mean_seconds": 2.54,
+   "mean_prompt_tokens": 673.7,
+   "mean_completion_tokens": 211.8
+  },
+  {
+   "label": "Trace-guided + retry1 · real contracts",
+   "arm": "trace_retry1",
+   "n": 15,
+   "compile_num": 11,
+   "compile_rate": 0.7333,
+   "non_trivial_rate": 0.7333,
+   "alert_clear_num": 2,
+   "alert_clear_den": 11,
+   "alert_clear_rate": 0.1818,
+   "abi_same_num": 11,
+   "abi_same_rate": 0.7333,
+   "fixture_evm_pass_num": null,
+   "fixture_evm_pass_den": null,
+   "fixture_evm_pass_rate": null,
+   "genuine_fix_rate": 0.2,
+   "mean_seconds": 6.47,
+   "mean_prompt_tokens": 1053.0,
+   "mean_completion_tokens": 457.3
+  },
+  {
+   "label": "Trace-selfcontained (1st pass, no-import rule)",
+   "arm": "trace_selfcontained",
+   "n": 30,
+   "compile_num": 25,
+   "compile_rate": 0.8333,
+   "non_trivial_rate": 0.8,
+   "alert_clear_num": 9,
+   "alert_clear_den": 22,
+   "alert_clear_rate": 0.4091,
+   "abi_same_num": 24,
+   "abi_same_rate": 0.8,
+   "fixture_evm_pass_num": 10,
+   "fixture_evm_pass_den": 15,
+   "fixture_evm_pass_rate": 0.6667,
+   "genuine_fix_rate": null,
+   "mean_seconds": 3.54,
+   "mean_prompt_tokens": 685.2,
+   "mean_completion_tokens": 212.3
+  },
+  {
+   "label": "Trace-selfcontained + solc retry1",
+   "arm": "trace_sc_retry1",
+   "n": 30,
+   "compile_num": 26,
+   "compile_rate": 0.8667,
+   "non_trivial_rate": 0.8333,
+   "alert_clear_num": 10,
+   "alert_clear_den": 23,
+   "alert_clear_rate": 0.4348,
+   "abi_same_num": 25,
+   "abi_same_rate": 0.8333,
+   "fixture_evm_pass_num": 11,
+   "fixture_evm_pass_den": 15,
+   "fixture_evm_pass_rate": 0.7333,
+   "genuine_fix_rate": 0.5,
+   "mean_seconds": 4.63,
+   "mean_prompt_tokens": 784.0,
+   "mean_completion_tokens": 258.1
+  },
+  {
+   "label": "Trace-selfcontained + retry1 · fixtures",
+   "arm": "trace_sc_retry1",
+   "n": 15,
+   "compile_num": 13,
+   "compile_rate": 0.8667,
+   "non_trivial_rate": 0.8667,
+   "alert_clear_num": 6,
+   "alert_clear_den": 10,
+   "alert_clear_rate": 0.6,
+   "abi_same_num": 13,
+   "abi_same_rate": 0.8667,
+   "fixture_evm_pass_num": 11,
+   "fixture_evm_pass_den": 15,
+   "fixture_evm_pass_rate": 0.7333,
+   "genuine_fix_rate": 0.7333,
+   "mean_seconds": 2.77,
+   "mean_prompt_tokens": 604.5,
+   "mean_completion_tokens": 155.8
+  },
+  {
+   "label": "Trace-selfcontained + retry1 · real contracts",
+   "arm": "trace_sc_retry1",
+   "n": 15,
+   "compile_num": 13,
+   "compile_rate": 0.8667,
+   "non_trivial_rate": 0.8,
+   "alert_clear_num": 4,
+   "alert_clear_den": 13,
+   "alert_clear_rate": 0.3077,
+   "abi_same_num": 12,
+   "abi_same_rate": 0.8,
+   "fixture_evm_pass_num": null,
+   "fixture_evm_pass_den": null,
+   "fixture_evm_pass_rate": null,
+   "genuine_fix_rate": 0.2667,
+   "mean_seconds": 6.48,
+   "mean_prompt_tokens": 963.5,
+   "mean_completion_tokens": 360.5
+  }
+ ],
+ "by_category": [
+  {
+   "category": "reentrancy",
+   "n": 6,
+   "base_compile": "6/6",
+   "base_evm": "3/3",
+   "tr1_compile": "2/6",
+   "tr1_alert_clear": "0/2",
+   "tr1_abi_same": "2/6",
+   "tr1_evm": "0/3",
+   "tr1_genuine_fix": 0,
+   "tr1_partial": 2,
+   "tr1_failed": 4,
+   "sc1_compile": "6/6",
+   "sc1_alert_clear": "1/6",
+   "sc1_abi_same": "6/6",
+   "sc1_evm": "2/3",
+   "sc1_genuine_fix": 4,
+   "sc1_partial": 1,
+   "sc1_failed": 1
+  },
+  {
+   "category": "access_control",
+   "n": 6,
+   "base_compile": "6/6",
+   "base_evm": "3/3",
+   "tr1_compile": "5/6",
+   "tr1_alert_clear": "2/3",
+   "tr1_abi_same": "5/6",
+   "tr1_evm": "2/3",
+   "tr1_genuine_fix": 3,
+   "tr1_partial": 1,
+   "tr1_failed": 2,
+   "sc1_compile": "6/6",
+   "sc1_alert_clear": "3/4",
+   "sc1_abi_same": "5/6",
+   "sc1_evm": "2/3",
+   "sc1_genuine_fix": 3,
+   "sc1_partial": 2,
+   "sc1_failed": 1
+  },
+  {
+   "category": "unchecked_low_level_calls",
+   "n": 6,
+   "base_compile": "5/6",
+   "base_evm": "3/3",
+   "tr1_compile": "4/6",
+   "tr1_alert_clear": "4/4",
+   "tr1_abi_same": "4/6",
+   "tr1_evm": "3/3",
+   "tr1_genuine_fix": 4,
+   "tr1_partial": 0,
+   "tr1_failed": 2,
+   "sc1_compile": "4/6",
+   "sc1_alert_clear": "4/4",
+   "sc1_abi_same": "4/6",
+   "sc1_evm": "3/3",
+   "sc1_genuine_fix": 4,
+   "sc1_partial": 0,
+   "sc1_failed": 2
+  },
+  {
+   "category": "arithmetic",
+   "n": 3,
+   "base_compile": "3/3",
+   "base_evm": "3/3",
+   "tr1_compile": "2/3",
+   "tr1_alert_clear": "2/2",
+   "tr1_abi_same": "2/3",
+   "tr1_evm": "2/3",
+   "tr1_genuine_fix": 2,
+   "tr1_partial": 0,
+   "tr1_failed": 1,
+   "sc1_compile": "3/3",
+   "sc1_alert_clear": "2/2",
+   "sc1_abi_same": "3/3",
+   "sc1_evm": "3/3",
+   "sc1_genuine_fix": 3,
+   "sc1_partial": 0,
+   "sc1_failed": 0
+  },
+  {
+   "category": "time_manipulation",
+   "n": 4,
+   "base_compile": "4/4",
+   "base_evm": "0/1",
+   "tr1_compile": "4/4",
+   "tr1_alert_clear": "0/4",
+   "tr1_abi_same": "4/4",
+   "tr1_evm": "1/1",
+   "tr1_genuine_fix": 2,
+   "tr1_partial": 2,
+   "tr1_failed": 0,
+   "sc1_compile": "4/4",
+   "sc1_alert_clear": "0/4",
+   "sc1_abi_same": "4/4",
+   "sc1_evm": "1/1",
+   "sc1_genuine_fix": 1,
+   "sc1_partial": 3,
+   "sc1_failed": 0
+  },
+  {
+   "category": "bad_randomness",
+   "n": 5,
+   "base_compile": "3/5",
+   "base_evm": "0/2",
+   "tr1_compile": "3/5",
+   "tr1_alert_clear": "0/3",
+   "tr1_abi_same": "3/5",
+   "tr1_evm": "0/2",
+   "tr1_genuine_fix": 0,
+   "tr1_partial": 3,
+   "tr1_failed": 2,
+   "sc1_compile": "3/5",
+   "sc1_alert_clear": "0/3",
+   "sc1_abi_same": "3/5",
+   "sc1_evm": "0/2",
+   "sc1_genuine_fix": 0,
+   "sc1_partial": 2,
+   "sc1_failed": 3
+  }
+ ],
+ "audit_summary": {
+  "all_30": {
+   "genuine_fix": 11,
+   "abi_changed_fix": 0,
+   "partial_or_superficial": 8,
+   "failed": 11
+  },
+  "fixtures_15": {
+   "genuine_fix": 8,
+   "abi_changed_fix": 0,
+   "partial_or_superficial": 0,
+   "failed": 7
+  },
+  "real_15": {
+   "genuine_fix": 3,
+   "abi_changed_fix": 0,
+   "partial_or_superficial": 8,
+   "failed": 4
+  }
+ },
+ "live_e2e_check": {
+  "file": "reentrancy_insecure.sol",
+  "cid": "scan-reentrancy_i-0001",
+  "solc_version": "0.5.17",
+  "compiles": true,
+  "alert_cleared": true,
+  "abi_same": true,
+  "non_trivial": true,
+  "retries": 0,
+  "elapsed_seconds": 20.7,
+  "note": "Verified after adding self-contained no-import prompt rule to repair_patch.py."
+ },
+ "item_flags": [
+  {
+   "id": "fix-01",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_guided": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": true
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": true
+    }
+   }
+  },
+  {
+   "id": "fix-02",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_guided": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": false
+    }
+   }
+  },
+  {
+   "id": "fix-03",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": true
+    },
+    "trace_guided": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": true
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": true
+    }
+   }
+  },
+  {
+   "id": "fix-04",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    }
+   }
+  },
+  {
+   "id": "fix-05",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": false,
+     "alert_cleared": null,
+     "evm_passed": true
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": false,
+     "alert_cleared": null,
+     "evm_passed": true
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": false,
+     "alert_cleared": null,
+     "evm_passed": true
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": false,
+     "alert_cleared": null,
+     "evm_passed": true
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": false,
+     "alert_cleared": null,
+     "evm_passed": true
+    }
+   }
+  },
+  {
+   "id": "fix-06",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": false,
+     "alert_cleared": null,
+     "evm_passed": true
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": false,
+     "alert_cleared": null,
+     "evm_passed": false
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": false,
+     "alert_cleared": null,
+     "evm_passed": false
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": false,
+     "alert_cleared": null,
+     "evm_passed": false
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": false,
+     "alert_cleared": null,
+     "evm_passed": false
+    }
+   }
+  },
+  {
+   "id": "fix-07",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_guided": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_selfcontained": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    }
+   }
+  },
+  {
+   "id": "fix-08",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    }
+   }
+  },
+  {
+   "id": "fix-09",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    }
+   }
+  },
+  {
+   "id": "fix-10",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    }
+   }
+  },
+  {
+   "id": "fix-11",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": false,
+     "alert_cleared": null,
+     "evm_passed": true
+    },
+    "trace_guided": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": false,
+     "alert_cleared": null,
+     "evm_passed": true
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": false,
+     "alert_cleared": null,
+     "evm_passed": true
+    }
+   }
+  },
+  {
+   "id": "fix-12",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": true
+    }
+   }
+  },
+  {
+   "id": "fix-13",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_guided": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_selfcontained": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_sc_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    }
+   }
+  },
+  {
+   "id": "fix-14",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_guided": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_selfcontained": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_sc_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": false
+    }
+   }
+  },
+  {
+   "id": "fix-15",
+   "group": "fixture",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": false
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": true
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": true
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": true
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": true
+    }
+   }
+  },
+  {
+   "id": "real-01",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-02",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-03",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-04",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-05",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": false,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": false,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-06",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-07",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-08",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-09",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": true,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-10",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-11",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-12",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-13",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-14",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    }
+   }
+  },
+  {
+   "id": "real-15",
+   "group": "real",
+   "arms": {
+    "base_raw": {
+     "compiles": false,
+     "abi_same": false,
+     "has_signal": null,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_guided": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_selfcontained": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    },
+    "trace_sc_retry1": {
+     "compiles": true,
+     "abi_same": true,
+     "has_signal": true,
+     "alert_cleared": false,
+     "evm_passed": null
+    }
+   }
+  }
+ ],
+ "audit_sc_summary": {
+  "all_30": {
+   "genuine_fix": 15,
+   "abi_changed_fix": 0,
+   "partial_or_superficial": 8,
+   "failed": 7
+  },
+  "fixtures_15": {
+   "genuine_fix": 11,
+   "abi_changed_fix": 0,
+   "partial_or_superficial": 1,
+   "failed": 3
+  },
+  "real_15": {
+   "genuine_fix": 4,
+   "abi_changed_fix": 0,
+   "partial_or_superficial": 7,
+   "failed": 4
+  }
+ }
+}

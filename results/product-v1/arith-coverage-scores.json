@@ -1,0 +1,147 @@
+{
+  "a7_29contracts_116truth": {
+    "contracts": 29,
+    "windows": 131,
+    "truth_arithmetic_locations": 116,
+    "slither_hits": 0,
+    "mythril_hits": 18,
+    "base_7b_hits": 5,
+    "recall_raw_hits": 115,
+    "recall_plus_card_hits": 115,
+    "recall_plus_card_pred_total": 242,
+    "recall_plus_card_recall": 0.9914,
+    "recall_plus_card_precision": 0.4752,
+    "fp_on_non_arith_contracts": 74,
+    "non_arith_contracts": 24,
+    "detector_breakdown": {
+      "unguarded-arithmetic": 230,
+      "possible-div-by-zero": 12
+    }
+  },
+  "smartbugs_arithmetic_15": {
+    "files": 15,
+    "files_detected": 15,
+    "file_recall": 1.0,
+    "raw_candidates": 30,
+    "kept_candidates": 30,
+    "detector_breakdown": {
+      "unguarded-arithmetic": 28,
+      "possible-div-by-zero": 2
+    },
+    "missed_files": []
+  },
+  "era08_oz_solmate_150": {
+    "files": 150,
+    "clean_files": 141,
+    "clean_rate": 0.94,
+    "files_flagged_raw": 9,
+    "files_flagged_after_card": 9,
+    "raw_candidates": 18,
+    "kept_candidates": 18,
+    "kept_per_file": 0.12,
+    "detectors_raw": {
+      "narrowing-cast": 4,
+      "unchecked-block-arithmetic": 9,
+      "possible-div-by-zero": 5
+    },
+    "detectors_kept": {
+      "narrowing-cast": 4,
+      "unchecked-block-arithmetic": 9,
+      "possible-div-by-zero": 5
+    },
+    "sample_kept": [
+      {
+        "file": "data/raw/era08/openzeppelin-contracts/contracts/access/extensions/AccessControlDefaultAdminRules.sol",
+        "detector": "narrowing-cast",
+        "line": 331,
+        "state": "unsafe_narrowing_cast"
+      },
+      {
+        "file": "data/raw/era08/openzeppelin-contracts/contracts/access/manager/AccessManager.sol",
+        "detector": "narrowing-cast",
+        "line": 453,
+        "state": "unsafe_narrowing_cast"
+      },
+      {
+        "file": "data/raw/era08/openzeppelin-contracts/contracts/access/manager/AccessManager.sol",
+        "detector": "unchecked-block-arithmetic",
+        "line": 462,
+        "state": "unchecked_block_arith"
+      },
+      {
+        "file": "data/raw/era08/openzeppelin-contracts/contracts/finance/VestingWallet.sol",
+        "detector": "possible-div-by-zero",
+        "line": 151,
+        "state": "possible_div_by_zero"
+      },
+      {
+        "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol",
+        "detector": "narrowing-cast",
+        "line": 209,
+        "state": "unsafe_narrowing_cast"
+      },
+      {
+        "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol",
+        "detector": "unchecked-block-arithmetic",
+        "line": 326,
+        "state": "unchecked_block_arith"
+      },
+      {
+        "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesQuorumFraction.sol",
+        "detector": "possible-div-by-zero",
+        "line": 73,
+        "state": "possible_div_by_zero"
+      },
+      {
+        "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/Governor.sol",
+        "detector": "narrowing-cast",
+        "line": 804,
+        "state": "unsafe_narrowing_cast"
+      },
+      {
+        "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/Governor.sol",
+        "detector": "unchecked-block-arithmetic",
+        "line": 808,
+        "state": "unchecked_block_arith"
+      },
+      {
+        "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/Governor.sol",
+        "detector": "unchecked-block-arithmetic",
+        "line": 812,
+        "state": "unchecked_block_arith"
+      },
+      {
+        "file": "data/raw/era08/openzeppelin-contracts/contracts/governance/Governor.sol",
+        "detector": "unchecked-block-arithmetic",
+        "line": 816,
+        "state": "unchecked_block_arith"
+      },
+      {
+        "file": "data/raw/era08/openzeppelin-contracts/contracts/mocks/token/ERC1155ReceiverMock.sol",
+        "detector": "possible-div-by-zero",
+        "line": 45,
+        "state": "possible_div_by_zero"
+      }
+    ]
+  },
+  "sanity_checks": {
+    "CompletionRate": [],
+    "V3Oracle_L144_hit": true,
+    "V3Oracle_kept_count": 19,
+    "synth_08_unchecked": [
+      {
+        "detector": "unchecked-block-arithmetic",
+        "line": 10,
+        "state": "unchecked_block_arith"
+      }
+    ],
+    "synth_05_kept": [
+      {
+        "detector": "unguarded-arithmetic",
+        "line": 7,
+        "state": "pre08_raw_arith"
+      }
+    ],
+    "synth_05_filtered": 0
+  }
+}

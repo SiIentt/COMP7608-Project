@@ -1,0 +1,128 @@
+{
+  "label": "v3-slice-toolheader-retoff",
+  "run_rows": 381,
+  "repaired": 0,
+  "scored": 381,
+  "contracts": 39,
+  "json_valid": 1.0,
+  "evidence_valid": 1.0,
+  "empty_quote": 0.0,
+  "pred_dist": {
+    "insufficient": 239,
+    "confirmed": 69,
+    "likely": 73
+  },
+  "macro_by_contract": {
+    "json_valid": 1.0,
+    "evidence_valid": 1.0
+  },
+  "by_detector": {
+    "arbitrary-send-eth": {
+      "n": 109,
+      "json_valid": 1.0,
+      "evidence_valid": 1.0,
+      "pred": {
+        "insufficient": 95,
+        "confirmed": 9,
+        "likely": 5
+      }
+    },
+    "timestamp": {
+      "n": 87,
+      "json_valid": 1.0,
+      "evidence_valid": 1.0,
+      "pred": {
+        "insufficient": 10,
+        "confirmed": 10,
+        "likely": 67
+      }
+    },
+    "reentrancy-unlimited-gas": {
+      "n": 78,
+      "json_valid": 1.0,
+      "evidence_valid": 1.0,
+      "pred": {
+        "insufficient": 68,
+        "confirmed": 10
+      }
+    },
+    "tx-origin": {
+      "n": 49,
+      "json_valid": 1.0,
+      "evidence_valid": 1.0,
+      "pred": {
+        "insufficient": 39,
+        "likely": 1,
+        "confirmed": 9
+      }
+    },
+    "unchecked-send": {
+      "n": 30,
+      "json_valid": 1.0,
+      "evidence_valid": 1.0,
+      "pred": {
+        "insufficient": 20,
+        "confirmed": 10
+      }
+    },
+    "reentrancy-no-eth": {
+      "n": 18,
+      "json_valid": 1.0,
+      "evidence_valid": 1.0,
+      "pred": {
+        "confirmed": 18
+      }
+    },
+    "reentrancy-eth": {
+      "n": 6,
+      "json_valid": 1.0,
+      "evidence_valid": 1.0,
+      "pred": {
+        "insufficient": 4,
+        "confirmed": 2
+      }
+    },
+    "weak-prng": {
+      "n": 3,
+      "json_valid": 1.0,
+      "evidence_valid": 1.0,
+      "pred": {
+        "insufficient": 3
+      }
+    },
+    "unchecked-lowlevel": {
+      "n": 1,
+      "json_valid": 1.0,
+      "evidence_valid": 1.0,
+      "pred": {
+        "confirmed": 1
+      }
+    }
+  },
+  "gold": {
+    "n": 381,
+    "verdict_acc": 0.937,
+    "worth_fix_precision": 0.838,
+    "worth_fix_recall": 0.9917,
+    "confusion": {
+      "confirmed->confirmed": 52,
+      "insufficient->confirmed": 17,
+      "insufficient->insufficient": 238,
+      "insufficient->likely": 6,
+      "likely->insufficient": 1,
+      "likely->likely": 67
+    },
+    "gold_dist": {
+      "insufficient": 261,
+      "confirmed": 52,
+      "likely": 68
+    },
+    "macro_by_contract": {
+      "verdict_acc": 0.9246,
+      "worth_fix_precision": 0.7464,
+      "worth_fix_recall": 0.9976,
+      "overclaim": 0.1104
+    },
+    "contracts": 39
+  }
+}

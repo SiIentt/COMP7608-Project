@@ -1,0 +1,182 @@
+{
+  "n": 50,
+  "agreement": 0.78,
+  "cohen_kappa": 0.6736,
+  "per_class": {
+    "confirmed": {
+      "n": 13,
+      "agree": 1.0
+    },
+    "likely": {
+      "n": 14,
+      "agree": 0.7857
+    },
+    "insufficient": {
+      "n": 23,
+      "agree": 0.6522
+    }
+  },
+  "confusion": {
+    "confirmed->confirmed": 13,
+    "confirmed->insufficient": 4,
+    "confirmed->likely": 3,
+    "insufficient->insufficient": 15,
+    "likely->insufficient": 4,
+    "likely->likely": 11
+  },
+  "model_dist": {
+    "insufficient": 15,
+    "confirmed": 20,
+    "likely": 15
+  },
+  "other_dist": {
+    "insufficient": 23,
+    "confirmed": 13,
+    "likely": 14
+  },
+  "disagreements": [
+    {
+      "cid": "a6c-0389",
+      "detector": "timestamp",
+      "lines": [
+        126,
+        126
+      ],
+      "model": "likely",
+      "other": "insufficient",
+      "model_reason": "timestamp only in read-only return; no transfer within 4 lines",
+      "note": "bug_tmstmp25 is a view function that returns block.timestamp >= 1546300800 and nothing else; no payout, state write or access decision depends on it.",
+      "agree": false
+    },
+    {
+      "cid": "a6c-0179",
+      "detector": "reentrancy-unlimited-gas",
+      "lines": [
+        279,
+        279
+      ],
+      "model": "confirmed",
+      "other": "insufficient",
+      "model_reason": "The excerpt carries the flagged construct on line 279 and the following lines show its consequence.",
+      "note": "transfer passes only a 2300-gas stipend, too little for the receiver to re-enter claimReward_re_ent39, so writing redeemableEther_re_ent39[msg.sender] = 0 afterwards cannot be exploited.",
+      "agree": false
+    },
+    {
+      "cid": "a6c-0058",
+      "detector": "timestamp",
+      "lines": [
+        141,
+        141
+      ],
+      "model": "confirmed",
+      "other": "insufficient",
+      "model_reason": "The excerpt carries the flagged construct on line 141 and the following lines show its consequence.",
+      "note": "The timestamp comparison only gates a fixed transferValue_intou37 of 10 wei, so the few seconds a miner can shift now carry no economic gain.",
+      "agree": false
+    },
+    {
+      "cid": "a6c-0026",
+      "detector": "reentrancy-no-eth",
+      "lines": [
+        282,
+        282
+      ],
+      "model": "confirmed",
+      "other": "likely",
+      "model_reason": "state write userDetails[msg.sender~ at L282 after call",
+      "note": "The external token call happens before userDetails[msg.sender][tokenaddr] is decremented on line 283, but tokenaddr must first be a registered token (tokendetails status), and who may register one is outside the excerpt.",
+      "agree": false
+    },
+    {
+      "cid": "a6c-0573",
+      "detector": "reentrancy-no-eth",
+      "lines": [
+        141,
+        141
+      ],
+      "model": "confirmed",
+      "other": "likely",
+      "model_reason": "The excerpt carries the flagged construct on line 141 and the following lines show its consequence.",
+      "note": "Both token transfers run before staker[msg.sender].redeem = true on line 144, so a hostile token contract could re-enter redeem(); whether token can be hostile depends on how it is set, which the excerpt omits.",
+      "agree": false
+    },
+    {
+      "cid": "a6c-0423",
+      "detector": "timestamp",
+      "lines": [
+        13,
+        13
+      ],
+      "model": "likely",
+      "other": "insufficient",
+      "model_reason": "timestamp only in read-only return; no transfer within 4 lines",
+      "note": "bug_tmstmp25 merely returns a boolean derived from block.timestamp; no value or authorization flows from it.",
+      "agree": false
+    },
+    {
+      "cid": "a6c-0739",
+      "detector": "unchecked-send",
+      "lines": [
+        87,
+        87
+      ],
+      "model": "confirmed",
+      "other": "likely",
+      "model_reason": "The excerpt carries the flagged construct on line 87 and the following lines show its consequence.",
+      "note": "The full-balance send drops its boolean result, but the function first requires payedOut_unchk9 and no setter for that flag appears in the excerpt, so whether the path is reachable is unclear.",
+      "agree": false
+    },
+    {
+      "cid": "a6c-0314",
+      "detector": "reentrancy-unlimited-gas",
+      "lines": [
+        30,
+        30
+      ],
+      "model": "confirmed",
+      "other": "insufficient",
+      "model_reason": "The excerpt carries the flagged construct on line 30 and the following lines show its consequence.",
+      "note": "The receiver is the fixed owner_TOD10 (msg.sender is required to be it) and transfer's 2300-gas stipend is too little to re-enter before reward_TOD10 = msg.value.",
+      "agree": false
+    },
+    {
+      "cid": "a6c-0422",
+      "detector": "timestamp",
+      "lines": [
+        9,
+        9
+      ],
+      "model": "likely",
+      "other": "insufficient",
+      "model_reason": "timestamp only in read-only return; no transfer within 4 lines",
+      "note": "bug_tmstmp9 returns a timestamp comparison as a bool and has no caller-visible effect on funds or access.",
+      "agree": false
+    },
+    {
+      "cid": "a6c-0269",
+      "detector": "reentrancy-unlimited-gas",
+      "lines": [
+        264,
+        264
+      ],
+      "model": "confirmed",
+      "other": "insufficient",
+      "model_reason": "reward transferred then claimed flag flipped; reentry claims again",
+      "note": "msg.sender.transfer caps the receiver at 2300 gas, so it cannot re-enter claimReward_TOD20 before claimed_TOD20 = true on line 265.",
+      "agree": false
+    },
+    {
+      "cid": "a6c-0405",
+      "detector": "timestamp",
+      "lines": [
+        410,
+        410
+      ],
+      "model": "likely",
+      "other": "insufficient",
+      "model_reason": "timestamp only in read-only return; no transfer within 4 lines",
+      "note": "bug_tmstmp13 is a read-only helper returning block.timestamp >= 1546300800 with no effect on balance or permissions.",
+      "agree": false
+    }
+  ]
+}

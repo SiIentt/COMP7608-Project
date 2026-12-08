@@ -1,0 +1,888 @@
+{
+  "source": "Proposal §4.3 triage LoRA rank & training-size ablations on train-triage-v5.jsonl (seed=42, --constrain + path-aware triage_checks rules)",
+  "rank_ablation": [
+    {
+      "tag": "r8",
+      "label": "rank=8, 100% data (seed=42)",
+      "config": {
+        "rank": 8,
+        "alpha": 16,
+        "epochs": 2,
+        "accum": 4,
+        "learning_rate": 0.0002,
+        "rows": 646,
+        "steps": 324,
+        "seconds": 339.0
+      },
+      "sets": {
+        "gold-60": {
+          "n": 60,
+          "model_only": 0.7333,
+          "with_rules": 0.9,
+          "confirmed_prec_model": 0.72,
+          "confirmed_tp_fp": [
+            36,
+            14
+          ],
+          "model_dist": {
+            "confirmed": 50,
+            "insufficient": 5,
+            "likely": 5
+          },
+          "rules_dist": {
+            "confirmed": 36,
+            "insufficient": 19,
+            "likely": 5
+          }
+        },
+        "08c": {
+          "n": 22,
+          "model_only": 0.6364,
+          "with_rules": 0.9091,
+          "confirmed_prec_model": 0.167,
+          "confirmed_tp_fp": [
+            1,
+            5
+          ],
+          "model_dist": {
+            "confirmed": 6,
+            "insufficient": 13,
+            "likely": 3
+          },
+          "rules_dist": {
+            "insufficient": 19,
+            "confirmed": 3
+          }
+        },
+        "08e": {
+          "n": 29,
+          "model_only": 0.3448,
+          "with_rules": 0.8621,
+          "confirmed_prec_model": 0.0,
+          "confirmed_tp_fp": [
+            0,
+            15
+          ],
+          "model_dist": {
+            "insufficient": 10,
+            "confirmed": 15,
+            "likely": 4
+          },
+          "rules_dist": {
+            "insufficient": 25,
+            "confirmed": 3,
+            "likely": 1
+          }
+        },
+        "neg-381": {
+          "n": 381,
+          "model_only": 0.9869,
+          "with_rules": 0.9134,
+          "confirmed_prec_model": 0.929,
+          "confirmed_tp_fp": [
+            52,
+            4
+          ],
+          "model_dist": {
+            "confirmed": 56,
+            "insufficient": 256,
+            "likely": 69
+          },
+          "rules_dist": {
+            "confirmed": 28,
+            "insufficient": 284,
+            "likely": 69
+          }
+        }
+      }
+    },
+    {
+      "tag": "r32_100pct_seed42",
+      "label": "rank=32, 100% data (seed=42, ref)",
+      "config": {
+        "rank": 32,
+        "alpha": 64,
+        "epochs": 2,
+        "accum": 4,
+        "learning_rate": 0.0002,
+        "rows": 646,
+        "seed": 42
+      },
+      "sets": {
+        "gold-60": {
+          "n": 60,
+          "model_only": 0.75,
+          "with_rules": 0.9167,
+          "confirmed_prec_model": 0.725,
+          "confirmed_tp_fp": [
+            37,
+            14
+          ],
+          "model_dist": {
+            "confirmed": 51,
+            "insufficient": 5,
+            "likely": 4
+          },
+          "rules_dist": {
+            "confirmed": 37,
+            "insufficient": 19,
+            "likely": 4
+          }
+        },
+        "08c": {
+          "n": 22,
+          "model_only": 0.6818,
+          "with_rules": 0.8636,
+          "confirmed_prec_model": 0.0,
+          "confirmed_tp_fp": [
+            0,
+            2
+          ],
+          "model_dist": {
+            "confirmed": 2,
+            "insufficient": 16,
+            "likely": 4
+          },
+          "rules_dist": {
+            "insufficient": 20,
+            "likely": 1,
+            "confirmed": 1
+          }
+        },
+        "08e": {
+          "n": 29,
+          "model_only": 0.2414,
+          "with_rules": 0.8621,
+          "confirmed_prec_model": 0.0,
+          "confirmed_tp_fp": [
+            0,
+            5
+          ],
+          "model_dist": {
+            "insufficient": 7,
+            "confirmed": 5,
+            "likely": 17
+          },
+          "rules_dist": {
+            "insufficient": 25,
+            "likely": 4
+          }
+        },
+        "neg-381": {
+          "n": 381,
+          "model_only": 0.9974,
+          "with_rules": 0.9239,
+          "confirmed_prec_model": 0.981,
+          "confirmed_tp_fp": [
+            52,
+            1
+          ],
+          "model_dist": {
+            "insufficient": 260,
+            "confirmed": 53,
+            "likely": 68
+          },
+          "rules_dist": {
+            "insufficient": 288,
+            "confirmed": 25,
+            "likely": 68
+          }
+        }
+      }
+    },
+    {
+      "tag": "r32_100pct_3seed_mean",
+      "label": "rank=32, 100% data (3-seed mean ± sd)",
+      "config": {
+        "rank": 32,
+        "alpha": 64,
+        "rows": 646,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "sets": {
+        "gold-60": {
+          "n": 60,
+          "model_only": 0.7278,
+          "model_sd": 0.0208,
+          "with_rules": 0.8945,
+          "rules_sd": 0.0208
+        },
+        "08c": {
+          "n": 22,
+          "model_only": 0.803,
+          "model_sd": 0.0934,
+          "with_rules": 0.9242,
+          "rules_sd": 0.0429
+        },
+        "08e": {
+          "n": 29,
+          "model_only": 0.4943,
+          "model_sd": 0.2113,
+          "with_rules": 0.8736,
+          "rules_sd": 0.0163
+        },
+        "neg-381": {
+          "n": 381,
+          "model_only": 0.993,
+          "model_sd": 0.0045,
+          "with_rules": 0.9195,
+          "rules_sd": 0.0045
+        }
+      }
+    }
+  ],
+  "size_ablation": [
+    {
+      "tag": "f25",
+      "label": "rank=32, 25% data (161 rows, seed=42)",
+      "config": {
+        "rank": 32,
+        "alpha": 64,
+        "epochs": 2,
+        "accum": 4,
+        "learning_rate": 0.0002,
+        "rows": 161,
+        "steps": 82,
+        "seconds": 85.8
+      },
+      "sets": {
+        "gold-60": {
+          "n": 60,
+          "model_only": 0.55,
+          "with_rules": 0.6833,
+          "confirmed_prec_model": 0.676,
+          "confirmed_tp_fp": [
+            23,
+            11
+          ],
+          "model_dist": {
+            "confirmed": 34,
+            "likely": 10,
+            "insufficient": 16
+          },
+          "rules_dist": {
+            "confirmed": 23,
+            "likely": 10,
+            "insufficient": 27
+          }
+        },
+        "08c": {
+          "n": 22,
+          "model_only": 0.5455,
+          "with_rules": 0.8636,
+          "confirmed_prec_model": null,
+          "confirmed_tp_fp": [
+            0,
+            0
+          ],
+          "model_dist": {
+            "insufficient": 13,
+            "likely": 9
+          },
+          "rules_dist": {
+            "insufficient": 20,
+            "likely": 2
+          }
+        },
+        "08e": {
+          "n": 29,
+          "model_only": 0.6897,
+          "with_rules": 0.8966,
+          "confirmed_prec_model": null,
+          "confirmed_tp_fp": [
+            0,
+            0
+          ],
+          "model_dist": {
+            "insufficient": 20,
+            "likely": 9
+          },
+          "rules_dist": {
+            "insufficient": 26,
+            "likely": 3
+          }
+        },
+        "neg-381": {
+          "n": 381,
+          "model_only": 0.9055,
+          "with_rules": 0.832,
+          "confirmed_prec_model": 0.706,
+          "confirmed_tp_fp": [
+            36,
+            15
+          ],
+          "model_dist": {
+            "confirmed": 51,
+            "likely": 78,
+            "insufficient": 252
+          },
+          "rules_dist": {
+            "confirmed": 23,
+            "likely": 78,
+            "insufficient": 280
+          }
+        }
+      }
+    },
+    {
+      "tag": "f50",
+      "label": "rank=32, 50% data (323 rows, seed=42)",
+      "config": {
+        "rank": 32,
+        "alpha": 64,
+        "epochs": 2,
+        "accum": 4,
+        "learning_rate": 0.0002,
+        "rows": 323,
+        "steps": 162,
+        "seconds": 171.7
+      },
+      "sets": {
+        "gold-60": {
+          "n": 60,
+          "model_only": 0.7167,
+          "with_rules": 0.8833,
+          "confirmed_prec_model": 0.714,
+          "confirmed_tp_fp": [
+            35,
+            14
+          ],
+          "model_dist": {
+            "confirmed": 49,
+            "insufficient": 5,
+            "likely": 6
+          },
+          "rules_dist": {
+            "confirmed": 35,
+            "insufficient": 19,
+            "likely": 6
+          }
+        },
+        "08c": {
+          "n": 22,
+          "model_only": 0.4545,
+          "with_rules": 0.9091,
+          "confirmed_prec_model": 0.111,
+          "confirmed_tp_fp": [
+            1,
+            8
+          ],
+          "model_dist": {
+            "insufficient": 9,
+            "likely": 4,
+            "confirmed": 9
+          },
+          "rules_dist": {
+            "insufficient": 19,
+            "confirmed": 3
+          }
+        },
+        "08e": {
+          "n": 29,
+          "model_only": 0.4483,
+          "with_rules": 0.8621,
+          "confirmed_prec_model": 0.0,
+          "confirmed_tp_fp": [
+            0,
+            12
+          ],
+          "model_dist": {
+            "insufficient": 13,
+            "confirmed": 12,
+            "likely": 4
+          },
+          "rules_dist": {
+            "insufficient": 25,
+            "confirmed": 2,
+            "likely": 2
+          }
+        },
+        "neg-381": {
+          "n": 381,
+          "model_only": 0.9738,
+          "with_rules": 0.9003,
+          "confirmed_prec_model": 0.867,
+          "confirmed_tp_fp": [
+            52,
+            8
+          ],
+          "model_dist": {
+            "confirmed": 60,
+            "insufficient": 251,
+            "likely": 70
+          },
+          "rules_dist": {
+            "confirmed": 32,
+            "insufficient": 279,
+            "likely": 70
+          }
+        }
+      }
+    },
+    {
+      "tag": "r32_100pct_seed42",
+      "label": "rank=32, 100% data (seed=42, ref)",
+      "config": {
+        "rank": 32,
+        "alpha": 64,
+        "epochs": 2,
+        "accum": 4,
+        "learning_rate": 0.0002,
+        "rows": 646,
+        "seed": 42
+      },
+      "sets": {
+        "gold-60": {
+          "n": 60,
+          "model_only": 0.75,
+          "with_rules": 0.9167,
+          "confirmed_prec_model": 0.725,
+          "confirmed_tp_fp": [
+            37,
+            14
+          ],
+          "model_dist": {
+            "confirmed": 51,
+            "insufficient": 5,
+            "likely": 4
+          },
+          "rules_dist": {
+            "confirmed": 37,
+            "insufficient": 19,
+            "likely": 4
+          }
+        },
+        "08c": {
+          "n": 22,
+          "model_only": 0.6818,
+          "with_rules": 0.8636,
+          "confirmed_prec_model": 0.0,
+          "confirmed_tp_fp": [
+            0,
+            2
+          ],
+          "model_dist": {
+            "confirmed": 2,
+            "insufficient": 16,
+            "likely": 4
+          },
+          "rules_dist": {
+            "insufficient": 20,
+            "likely": 1,
+            "confirmed": 1
+          }
+        },
+        "08e": {
+          "n": 29,
+          "model_only": 0.2414,
+          "with_rules": 0.8621,
+          "confirmed_prec_model": 0.0,
+          "confirmed_tp_fp": [
+            0,
+            5
+          ],
+          "model_dist": {
+            "insufficient": 7,
+            "confirmed": 5,
+            "likely": 17
+          },
+          "rules_dist": {
+            "insufficient": 25,
+            "likely": 4
+          }
+        },
+        "neg-381": {
+          "n": 381,
+          "model_only": 0.9974,
+          "with_rules": 0.9239,
+          "confirmed_prec_model": 0.981,
+          "confirmed_tp_fp": [
+            52,
+            1
+          ],
+          "model_dist": {
+            "insufficient": 260,
+            "confirmed": 53,
+            "likely": 68
+          },
+          "rules_dist": {
+            "insufficient": 288,
+            "confirmed": 25,
+            "likely": 68
+          }
+        }
+      }
+    },
+    {
+      "tag": "r32_100pct_3seed_mean",
+      "label": "rank=32, 100% data (3-seed mean ± sd)",
+      "config": {
+        "rank": 32,
+        "alpha": 64,
+        "rows": 646,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "sets": {
+        "gold-60": {
+          "n": 60,
+          "model_only": 0.7278,
+          "model_sd": 0.0208,
+          "with_rules": 0.8945,
+          "rules_sd": 0.0208
+        },
+        "08c": {
+          "n": 22,
+          "model_only": 0.803,
+          "model_sd": 0.0934,
+          "with_rules": 0.9242,
+          "rules_sd": 0.0429
+        },
+        "08e": {
+          "n": 29,
+          "model_only": 0.4943,
+          "model_sd": 0.2113,
+          "with_rules": 0.8736,
+          "rules_sd": 0.0163
+        },
+        "neg-381": {
+          "n": 381,
+          "model_only": 0.993,
+          "model_sd": 0.0045,
+          "with_rules": 0.9195,
+          "rules_sd": 0.0045
+        }
+      }
+    }
+  ],
+  "mixture_ablation": [
+    {
+      "tag": "mix_injected",
+      "label": "injected_only (SolidiFI, seed=42)",
+      "config": {
+        "rank": 32,
+        "alpha": 64,
+        "epochs": 2,
+        "accum": 4,
+        "learning_rate": 0.0002,
+        "rows": 579,
+        "steps": 290,
+        "seconds": 312.8
+      },
+      "sets": {
+        "gold-60": {
+          "n": 60,
+          "model_only": 0.7167,
+          "with_rules": 0.8833,
+          "confirmed_prec_model": 0.714,
+          "confirmed_tp_fp": [
+            35,
+            14
+          ],
+          "model_dist": {
+            "confirmed": 49,
+            "insufficient": 6,
+            "likely": 5
+          },
+          "rules_dist": {
+            "confirmed": 35,
+            "insufficient": 20,
+            "likely": 5
+          }
+        },
+        "08c": {
+          "n": 22,
+          "model_only": 0.0909,
+          "with_rules": 0.7727,
+          "confirmed_prec_model": 0.071,
+          "confirmed_tp_fp": [
+            1,
+            13
+          ],
+          "model_dist": {
+            "confirmed": 14,
+            "likely": 7,
+            "insufficient": 1
+          },
+          "rules_dist": {
+            "insufficient": 16,
+            "confirmed": 5,
+            "likely": 1
+          }
+        },
+        "08e": {
+          "n": 29,
+          "model_only": 0.1379,
+          "with_rules": 0.8621,
+          "confirmed_prec_model": 0.0,
+          "confirmed_tp_fp": [
+            0,
+            15
+          ],
+          "model_dist": {
+            "confirmed": 15,
+            "likely": 10,
+            "insufficient": 4
+          },
+          "rules_dist": {
+            "insufficient": 25,
+            "likely": 4
+          }
+        },
+        "neg-381": {
+          "n": 381,
+          "model_only": 0.9974,
+          "with_rules": 0.9239,
+          "confirmed_prec_model": 0.981,
+          "confirmed_tp_fp": [
+            52,
+            1
+          ],
+          "model_dist": {
+            "insufficient": 260,
+            "confirmed": 53,
+            "likely": 68
+          },
+          "rules_dist": {
+            "insufficient": 288,
+            "confirmed": 25,
+            "likely": 68
+          }
+        }
+      }
+    },
+    {
+      "tag": "mix_real",
+      "label": "real_only (SmartBugs + 0.8, seed=42)",
+      "config": {
+        "rank": 32,
+        "alpha": 64,
+        "epochs": 2,
+        "accum": 4,
+        "learning_rate": 0.0002,
+        "rows": 67,
+        "steps": 34,
+        "seconds": 37.6
+      },
+      "sets": {
+        "gold-60": {
+          "n": 60,
+          "model_only": 0.5167,
+          "with_rules": 0.5167,
+          "confirmed_prec_model": 0.792,
+          "confirmed_tp_fp": [
+            19,
+            5
+          ],
+          "model_dist": {
+            "confirmed": 24,
+            "insufficient": 36
+          },
+          "rules_dist": {
+            "confirmed": 24,
+            "insufficient": 36
+          }
+        },
+        "08c": {
+          "n": 22,
+          "model_only": 0.8636,
+          "with_rules": 0.8636,
+          "confirmed_prec_model": 0.0,
+          "confirmed_tp_fp": [
+            0,
+            1
+          ],
+          "model_dist": {
+            "insufficient": 21,
+            "confirmed": 1
+          },
+          "rules_dist": {
+            "insufficient": 21,
+            "confirmed": 1
+          }
+        },
+        "08e": {
+          "n": 29,
+          "model_only": 1.0,
+          "with_rules": 1.0,
+          "confirmed_prec_model": null,
+          "confirmed_tp_fp": [
+            0,
+            0
+          ],
+          "model_dist": {
+            "insufficient": 29
+          },
+          "rules_dist": {
+            "insufficient": 29
+          }
+        },
+        "neg-381": {
+          "n": 381,
+          "model_only": 0.5591,
+          "with_rules": 0.5591,
+          "confirmed_prec_model": 0.181,
+          "confirmed_tp_fp": [
+            13,
+            59
+          ],
+          "model_dist": {
+            "insufficient": 307,
+            "confirmed": 72,
+            "None": 2
+          },
+          "rules_dist": {
+            "insufficient": 307,
+            "confirmed": 72,
+            "None": 2
+          }
+        }
+      }
+    },
+    {
+      "tag": "r32_100pct_seed42",
+      "label": "rank=32, 100% data (seed=42, ref)",
+      "config": {
+        "rank": 32,
+        "alpha": 64,
+        "epochs": 2,
+        "accum": 4,
+        "learning_rate": 0.0002,
+        "rows": 646,
+        "seed": 42
+      },
+      "sets": {
+        "gold-60": {
+          "n": 60,
+          "model_only": 0.75,
+          "with_rules": 0.9167,
+          "confirmed_prec_model": 0.725,
+          "confirmed_tp_fp": [
+            37,
+            14
+          ],
+          "model_dist": {
+            "confirmed": 51,
+            "insufficient": 5,
+            "likely": 4
+          },
+          "rules_dist": {
+            "confirmed": 37,
+            "insufficient": 19,
+            "likely": 4
+          }
+        },
+        "08c": {
+          "n": 22,
+          "model_only": 0.6818,
+          "with_rules": 0.8636,
+          "confirmed_prec_model": 0.0,
+          "confirmed_tp_fp": [
+            0,
+            2
+          ],
+          "model_dist": {
+            "confirmed": 2,
+            "insufficient": 16,
+            "likely": 4
+          },
+          "rules_dist": {
+            "insufficient": 20,
+            "likely": 1,
+            "confirmed": 1
+          }
+        },
+        "08e": {
+          "n": 29,
+          "model_only": 0.2414,
+          "with_rules": 0.8621,
+          "confirmed_prec_model": 0.0,
+          "confirmed_tp_fp": [
+            0,
+            5
+          ],
+          "model_dist": {
+            "insufficient": 7,
+            "confirmed": 5,
+            "likely": 17
+          },
+          "rules_dist": {
+            "insufficient": 25,
+            "likely": 4
+          }
+        },
+        "neg-381": {
+          "n": 381,
+          "model_only": 0.9974,
+          "with_rules": 0.9239,
+          "confirmed_prec_model": 0.981,
+          "confirmed_tp_fp": [
+            52,
+            1
+          ],
+          "model_dist": {
+            "insufficient": 260,
+            "confirmed": 53,
+            "likely": 68
+          },
+          "rules_dist": {
+            "insufficient": 288,
+            "confirmed": 25,
+            "likely": 68
+          }
+        }
+      }
+    },
+    {
+      "tag": "r32_100pct_3seed_mean",
+      "label": "rank=32, 100% data (3-seed mean ± sd)",
+      "config": {
+        "rank": 32,
+        "alpha": 64,
+        "rows": 646,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "sets": {
+        "gold-60": {
+          "n": 60,
+          "model_only": 0.7278,
+          "model_sd": 0.0208,
+          "with_rules": 0.8945,
+          "rules_sd": 0.0208
+        },
+        "08c": {
+          "n": 22,
+          "model_only": 0.803,
+          "model_sd": 0.0934,
+          "with_rules": 0.9242,
+          "rules_sd": 0.0429
+        },
+        "08e": {
+          "n": 29,
+          "model_only": 0.4943,
+          "model_sd": 0.2113,
+          "with_rules": 0.8736,
+          "rules_sd": 0.0163
+        },
+        "neg-381": {
+          "n": 381,
+          "model_only": 0.993,
+          "model_sd": 0.0045,
+          "with_rules": 0.9195,
+          "rules_sd": 0.0045
+        }
+      }
+    }
+  ]
+}

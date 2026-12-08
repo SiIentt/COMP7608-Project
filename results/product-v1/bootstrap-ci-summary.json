@@ -1,0 +1,469 @@
+{
+ "method": {
+  "kind": "item_level_percentile_bootstrap",
+  "n_resamples": 5000,
+  "seed": 42,
+  "ci_level": 0.95,
+  "scope_note": "Both trainable LoRA models report 3-seed variance: production triage-lora-v5 (seeds 42/43/44, results/triage-v1/scores-v5-seeds.json) and research reference detect-v7 (seeds 7608/7609/7610, results/product-v1/detect-v7-seeds.json). Zero-training greedy-decoding production arms (RQ1 base_ctx_cot and RQ3 trace_sc_retry1) have zero training-seed variance and report item-level 95% percentile bootstrap CIs below."
+ },
+ "rq1_c4": {
+  "base_ctx_cot": {
+   "arm": "base_ctx_cot",
+   "label": "Base 7B (structured ctx + Mechanism CoT)",
+   "n": 52,
+   "pos_total": 32,
+   "neg_total": 20,
+   "pos_hit": 14,
+   "neg_fp": 0,
+   "recall": {
+    "num": 14,
+    "den": 32,
+    "point": 0.4375,
+    "ci95": [
+     0.2812,
+     0.625
+    ]
+   },
+   "neg_fp_rate": {
+    "num": 0,
+    "den": 20,
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "precision": {
+    "point": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "f1": {
+    "point": 0.6087,
+    "ci95": [
+     0.439,
+     0.7692
+    ]
+   },
+   "mech_recall": {
+    "num": 7,
+    "den": 32,
+    "point": 0.2188,
+    "ci95": [
+     0.0938,
+     0.375
+    ]
+   }
+  },
+  "v7_anon": {
+   "arm": "v7_anon",
+   "label": "detect-v7 (anonymized, 28L ctx, pipe)",
+   "n": 52,
+   "pos_total": 32,
+   "neg_total": 20,
+   "pos_hit": 6,
+   "neg_fp": 0,
+   "recall": {
+    "num": 6,
+    "den": 32,
+    "point": 0.1875,
+    "ci95": [
+     0.0625,
+     0.3125
+    ]
+   },
+   "neg_fp_rate": {
+    "num": 0,
+    "den": 20,
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "precision": {
+    "point": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "f1": {
+    "point": 0.3158,
+    "ci95": [
+     0.1176,
+     0.4762
+    ]
+   },
+   "mech_recall": {
+    "num": 6,
+    "den": 32,
+    "point": 0.1875,
+    "ci95": [
+     0.0625,
+     0.3125
+    ]
+   }
+  },
+  "two_stage_s1_union": {
+   "arm": "two_stage_s1_union",
+   "label": "Base 7B (dual-lens CoT Stage-1 union)",
+   "n": 52,
+   "pos_total": 32,
+   "neg_total": 20,
+   "pos_hit": 14,
+   "neg_fp": 4,
+   "recall": {
+    "num": 14,
+    "den": 32,
+    "point": 0.4375,
+    "ci95": [
+     0.2812,
+     0.5938
+    ]
+   },
+   "neg_fp_rate": {
+    "num": 4,
+    "den": 20,
+    "point": 0.2,
+    "ci95": [
+     0.05,
+     0.4
+    ]
+   },
+   "precision": {
+    "point": 0.7778,
+    "ci95": [
+     0.6111,
+     0.9412
+    ]
+   },
+   "f1": {
+    "point": 0.56,
+    "ci95": [
+     0.383,
+     0.7059
+    ]
+   },
+   "mech_recall": {
+    "num": 6,
+    "den": 32,
+    "point": 0.1875,
+    "ci95": [
+     0.0625,
+     0.3438
+    ]
+   }
+  },
+  "base_deanon": {
+   "arm": "base_deanon",
+   "label": "Base 7B (de-anonymized, 28L ctx, pipe)",
+   "n": 52,
+   "pos_total": 32,
+   "neg_total": 20,
+   "pos_hit": 31,
+   "neg_fp": 20,
+   "recall": {
+    "num": 31,
+    "den": 32,
+    "point": 0.9688,
+    "ci95": [
+     0.9062,
+     1.0
+    ]
+   },
+   "neg_fp_rate": {
+    "num": 20,
+    "den": 20,
+    "point": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "point": 0.6078,
+    "ci95": [
+     0.5918,
+     0.6154
+    ]
+   },
+   "f1": {
+    "point": 0.747,
+    "ci95": [
+     0.716,
+     0.7619
+    ]
+   }
+  }
+ },
+ "rq2_safe100": {
+  "model_only_suppression": {
+   "num": 22,
+   "den": 42,
+   "point": 0.5238,
+   "ci95": [
+    0.381,
+    0.6667
+   ]
+  },
+  "model_plus_rules_suppression": {
+   "num": 26,
+   "den": 42,
+   "point": 0.619,
+   "ci95": [
+    0.4762,
+    0.7619
+   ]
+  },
+  "gold_v2_true_alert_retention_model_plus_rules": {
+   "confirmed_non_dropped": {
+    "num": 37,
+    "den": 38,
+    "point": 0.9737,
+    "ci95": [
+     0.9211,
+     1.0
+    ]
+   },
+   "confirmed_exact": {
+    "num": 36,
+    "den": 38,
+    "point": 0.9474,
+    "ci95": [
+     0.8684,
+     1.0
+    ]
+   },
+   "true_alerts_retained": {
+    "num": 40,
+    "den": 43,
+    "point": 0.9302,
+    "ci95": [
+     0.8372,
+     1.0
+    ]
+   },
+   "gold_insufficient_suppressed": {
+    "num": 16,
+    "den": 17,
+    "point": 0.9412,
+    "ci95": [
+     0.8235,
+     1.0
+    ]
+   }
+  }
+ },
+ "rq3_repair": {
+  "base_raw": {
+   "compile_rate": {
+    "num": 27,
+    "den": 30,
+    "point": 0.9,
+    "ci95": [
+     0.8,
+     1.0
+    ]
+   },
+   "abi_same_rate": {
+    "num": 27,
+    "den": 30,
+    "point": 0.9,
+    "ci95": [
+     0.7667,
+     1.0
+    ]
+   },
+   "alert_clear_rate": {
+    "num": 12,
+    "den": 24,
+    "point": 0.5,
+    "ci95": [
+     0.2917,
+     0.7083
+    ]
+   },
+   "fixture_evm_pass_rate": {
+    "num": 12,
+    "den": 15,
+    "point": 0.8,
+    "ci95": [
+     0.6,
+     1.0
+    ]
+   }
+  },
+  "trace_retry1": {
+   "compile_rate": {
+    "num": 20,
+    "den": 30,
+    "point": 0.6667,
+    "ci95": [
+     0.5,
+     0.8333
+    ]
+   },
+   "abi_same_rate": {
+    "num": 20,
+    "den": 30,
+    "point": 0.6667,
+    "ci95": [
+     0.5,
+     0.8333
+    ]
+   },
+   "alert_clear_rate": {
+    "num": 8,
+    "den": 18,
+    "point": 0.4444,
+    "ci95": [
+     0.2222,
+     0.6667
+    ]
+   },
+   "fixture_evm_pass_rate": {
+    "num": 8,
+    "den": 15,
+    "point": 0.5333,
+    "ci95": [
+     0.2667,
+     0.8
+    ]
+   },
+   "genuine_fix_rate": {
+    "num": 11,
+    "den": 30,
+    "point": 0.3667,
+    "ci95": [
+     0.2,
+     0.5333
+    ]
+   },
+   "genuine_fix_fixtures_rate": {
+    "num": 8,
+    "den": 15,
+    "point": 0.5333,
+    "ci95": [
+     0.2667,
+     0.8
+    ]
+   },
+   "genuine_fix_real_rate": {
+    "num": 3,
+    "den": 15,
+    "point": 0.2,
+    "ci95": [
+     0.0,
+     0.4
+    ]
+   }
+  },
+  "trace_sc_retry1": {
+   "compile_rate": {
+    "num": 26,
+    "den": 30,
+    "point": 0.8667,
+    "ci95": [
+     0.7333,
+     0.9667
+    ]
+   },
+   "abi_same_rate": {
+    "num": 25,
+    "den": 30,
+    "point": 0.8333,
+    "ci95": [
+     0.7,
+     0.9667
+    ]
+   },
+   "alert_clear_rate": {
+    "num": 10,
+    "den": 23,
+    "point": 0.4348,
+    "ci95": [
+     0.2174,
+     0.6522
+    ]
+   },
+   "fixture_evm_pass_rate": {
+    "num": 11,
+    "den": 15,
+    "point": 0.7333,
+    "ci95": [
+     0.5317,
+     0.9333
+    ]
+   },
+   "genuine_fix_rate": {
+    "num": 15,
+    "den": 30,
+    "point": 0.5,
+    "ci95": [
+     0.3,
+     0.6667
+    ]
+   },
+   "genuine_fix_fixtures_rate": {
+    "num": 11,
+    "den": 15,
+    "point": 0.7333,
+    "ci95": [
+     0.4667,
+     0.9333
+    ]
+   },
+   "genuine_fix_real_rate": {
+    "num": 4,
+    "den": 15,
+    "point": 0.2667,
+    "ci95": [
+     0.0667,
+     0.5333
+    ]
+   }
+  }
+ },
+ "kappa_review": {
+  "source": "results/triage-v1/kappa-scores.json",
+  "rater_pair": "model_vs_isolated_blind_rater",
+  "n": 50,
+  "agreement": 0.78,
+  "cohen_kappa": 0.6736,
+  "ci95": [
+   0.5052,
+   0.8208
+  ],
+  "n_resamples": 5000,
+  "seed": 42
+ },
+ "swc_audit": {
+  "jsonl_files_scanned": 206,
+  "model_emitted_swc_tokens": 0,
+  "files_with_model_swc": [],
+  "invented_swc_ids": [],
+  "invented_swc_rate": 0.0,
+  "static_registry_ids": [
+   "SWC-101",
+   "SWC-104",
+   "SWC-105",
+   "SWC-107",
+   "SWC-109",
+   "SWC-112",
+   "SWC-113",
+   "SWC-114",
+   "SWC-115",
+   "SWC-116",
+   "SWC-120",
+   "SWC-128",
+   "SWC-132"
+  ],
+  "static_registry_count": 13,
+  "static_registry_valid_count": 13,
+  "invalid_static_registry_ids": [],
+  "note": "Architectural zero-hallucination guarantee: model prompts require closed-set vulnerability categories or triage verdicts only; SWC identifiers displayed in the web UI and reports are bound deterministically from Slither/recall detector names via triage_evidence.SWC (13/13 validated against the official SWC Registry)."
+ }
+}

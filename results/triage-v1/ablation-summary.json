@@ -1,0 +1,78 @@
+{
+ "full": {
+  "verdict_acc": 0.95,
+  "n": 60,
+  "confusion": {
+   "confirmed->confirmed": 49,
+   "confirmed->likely": 2,
+   "insufficient->confirmed": 1,
+   "insufficient->insufficient": 5,
+   "likely->likely": 3
+  },
+  "pred_dist": {
+   "confirmed": 50,
+   "likely": 5,
+   "insufficient": 5
+  },
+  "json_valid": 1.0,
+  "evidence_valid": 1.0
+ },
+ "no_tool_text": {
+  "verdict_acc": 0.9667,
+  "n": 60,
+  "confusion": {
+   "confirmed->confirmed": 50,
+   "confirmed->likely": 1,
+   "insufficient->confirmed": 1,
+   "insufficient->insufficient": 5,
+   "likely->likely": 3
+  },
+  "pred_dist": {
+   "confirmed": 51,
+   "likely": 4,
+   "insufficient": 5
+  },
+  "json_valid": 1.0,
+  "evidence_valid": 1.0
+ },
+ "no_alert_header": {
+  "verdict_acc": 0.95,
+  "n": 60,
+  "confusion": {
+   "confirmed->confirmed": 50,
+   "confirmed->insufficient": 1,
+   "insufficient->confirmed": 1,
+   "insufficient->insufficient": 5,
+   "likely->None": 1,
+   "likely->likely": 2
+  },
+  "pred_dist": {
+   "confirmed": 51,
+   "null": 1,
+   "likely": 2,
+   "insufficient": 6
+  },
+  "json_valid": 0.9833,
+  "evidence_valid": 0.9833
+ },
+ "no_excerpt": {
+  "verdict_acc": 0.4833,
+  "n": 60,
+  "confusion": {
+   "confirmed->confirmed": 23,
+   "confirmed->insufficient": 22,
+   "confirmed->likely": 6,
+   "insufficient->confirmed": 1,
+   "insufficient->insufficient": 5,
+   "likely->insufficient": 2,
+   "likely->likely": 1
+  },
+  "pred_dist": {
+   "confirmed": 24,
+   "insufficient": 29,
+   "likely": 7
+  },
+  "json_valid": 1.0,
+  "evidence_valid": 0.9333
+ }
+}

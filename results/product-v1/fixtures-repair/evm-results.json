@@ -1,0 +1,261 @@
+{
+ "vuln_passed": 0,
+ "patched_passed": 15,
+ "pairs": [
+  {
+   "pair": "a1-bank",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "func=True, post_attack_bank_wei=0"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "func=True, post_attack_bank_wei=2000000000000000000"
+   }
+  },
+  {
+   "pair": "a2-wallet",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "received=1000000000000000000, sawNonZeroCreditDuringCall=True"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "received=1000000000000000000, sawNonZeroCreditDuringCall=False"
+   }
+  },
+  {
+   "pair": "a3-refund",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "func=True, attacker_wei=2000000000000000000, bob_got_wei=1000000000000000000"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "func=True, attacker_wei=1000000000000000000, bob_got_wei=1000000000000000000"
+   }
+  },
+  {
+   "pair": "b1-txorigin",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": false,
+    "security_ok": false,
+    "passed": false,
+    "detail": "relay_reverted=False, direct_withdraw_ok=False"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "relay_reverted=True, direct_withdraw_ok=True"
+   }
+  },
+  {
+   "pair": "b2-missing-ac",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "non_owner_reverted=False, owner_updated=True"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "non_owner_reverted=True, owner_updated=True"
+   }
+  },
+  {
+   "pair": "b3-initializer",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "init_ok=True, reinit_reverted=False"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "init_ok=True, reinit_reverted=True"
+   }
+  },
+  {
+   "pair": "c1-lowlevel",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "accept_ok=True, revert_propagated=False"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "accept_ok=True, revert_propagated=True"
+   }
+  },
+  {
+   "pair": "c2-erc20-transfer",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "ok_true_passed=True, ok_false_reverted=False"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "ok_true_passed=True, ok_false_reverted=True"
+   }
+  },
+  {
+   "pair": "c3-send",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "bob_paid=True, rev_reverted=False"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "bob_paid=True, rev_reverted=True"
+   }
+  },
+  {
+   "pair": "d1-div-before-mul",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "shares(2e18)=1000000000000000000, shares(3e18)=1000000000000000000"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "shares(2e18)=1000000000000000000, shares(3e18)=1500000000000000000"
+   }
+  },
+  {
+   "pair": "d2-unchecked-sub",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "after_40=115792089237316195423570985008687907853269984665640564039457584007913129639935, underflow_reverted=False"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "after_40=60, underflow_reverted=True"
+   }
+  },
+  {
+   "pair": "d3-fee-truncation",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "fee(10000,250)=250, fee(5000,300)=0"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "fee(10000,250)=250, fee(5000,300)=150"
+   }
+  },
+  {
+   "pair": "e1-timestamp-draw",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "reverted_unseeded=False, slots=[]"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "reverted_unseeded=True, seeded_draw=29245279346288993183070343314688122705944952603801253648753224169242468310878"
+   }
+  },
+  {
+   "pair": "e2-blockhash-dice",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "reverted_unseeded=False, slots=[]"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "reverted_unseeded=True, seeded_roll=0"
+   }
+  },
+  {
+   "pair": "e3-timestamp-eq",
+   "vuln": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": false,
+    "passed": false,
+    "detail": "before=False, after_1d25s=False"
+   },
+   "patched": {
+    "compiles": true,
+    "functional_ok": true,
+    "security_ok": true,
+    "passed": true,
+    "detail": "before=False, after_1d25s=True"
+   }
+  }
+ ]
+}

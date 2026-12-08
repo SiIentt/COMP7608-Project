@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace review - insecure_transfer.sol</title><style>
+:root{--ink:#12211f;--muted:#5f716c;--line:#d8e0da;--mint:#e3f3e8;--sand:#fff7e6;--bg:#f4f6f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.stat{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;text-transform:uppercase}
+.v-confirmed{background:var(--mint);color:#0b5d45}
+.v-likely{background:var(--sand);color:#7a5300}
+.v-insufficient{background:#eceff1;color:#455a64}
+.v-unparsed{background:#eceff1;color:#455a64}
+.meta{color:var(--muted);font-size:13px}
+.quote{border-left:3px solid #66bcae;padding:6px 10px;background:#f3faf6;margin:8px 0}
+.note{background:#fffdf4;border:1px solid #f0e2b6;border-radius:10px;padding:10px 14px;font-size:14px}
+ol{margin:8px 0 0 18px}
+</style></head><body><main>
+<h1>Trace &middot; contract review</h1>
+<p class="meta">insecure_transfer.sol &middot; pragma ^0.4.10 &middot; solc 0.4.24 &middot; 9.3s round trip</p>
+<div class="stats">
+<div class="stat"><b>1</b><span>Slither alerts</span></div>
+<div class="stat"><b>0</b><span>Worth fixing</span></div>
+<div class="stat"><b>0</b><span>Needs context</span></div>
+<div class="stat"><b>0</b><span>Suspect false positive</span></div>
+<div class="stat"><b>1</b><span>Model unavailable</span></div>
+</div>
+<h2>Findings</h2>
+<div class="card"><table><tr><th>Detector</th><th>Category</th><th>Lines</th><th>Verdict</th><th>Evidence</th></tr>
+<tr><td><code>unguarded-arithmetic</code></td><td>arithmetic</td><td>L18</td><td><span class="badge v-unparsed">unparsed</span></td><td>-</td></tr>
+</table></div>
+<h2>Verdicts and fix advice</h2>
+<div class="card">
+<b><code>unguarded-arithmetic</code> &middot; arithmetic &middot; L18</b> 
+<span class="badge v-unparsed">unparsed</span>
+<p class="meta">Arithmetic safety &middot; is overflow, truncation, or div-by-zero guarded?</p>
+<p><span class="badge v-confirmed">pre-0.8 raw arithmetic (wraps silently)</span></p>
+<p>Line 18 performs unchecked native arithmetic under pre-0.8 Solidity (^0.4.10) without SafeMath or a range guard.</p>
+<div class="quote"><code>L18 &nbsp;balanceOf[_to] += _value;</code></div>
+<p class="meta">Lines read &middot; L18</p>
+<p class="meta">Read from the whole file, not the excerpt.</p>
+<p class="meta">Fix advice &middot; unreviewed &middot; effort medium</p>
+<p>The model layer did not judge this alert, so it is unreviewed rather than dismissed: the tool claims an arithmetic problem and nothing here confirms or rejects it.</p>
+<ol><li>Read the flagged lines and the enclosing function yourself; nothing has vetted this alert yet.</li><li>Check whether the construct the tool names is reachable from a public entry point.</li><li>Re-run the review once the inference host is reachable, so the model can judge it with an evidence line.</li></ol>
+<p class="meta">Standard definition &middot; <a href="https://swcregistry.io/docs/SWC-101/" target="_blank" rel="noopener">SWC-101</a></p>
+<p><b>Integer Overflow and Underflow</b></p>
+<p>Arithmetic is not bounded or checked (pre-0.8 code, or inside unchecked).</p>
+<p class="note">Why it matters: Balances and counters wrap to extreme values.</p>
+<p class="meta">Accepted fix &middot; effort low</p>
+<ol><li>Upgrade to Solidity &gt;=0.8 or wrap arithmetic with OpenZeppelin SafeMath (.add/.sub/.mul).</li><li>Add explicit pre-condition bounds such as require(a &gt;= b) before subtracting.</li><li>Remove tautological checks like require(a - b &gt;= 0) on unsigned types.</li></ol>
+</div>
+<h2>Model-only findings (independent discovery)</h2>
+<div class="card"><p>Recall proposed 1 site(s) but the judge was unavailable.</p></div>
+<p class="meta">Slither 0.11.6 &middot; triage adapter triage-lora-v5/epoch-1 &middot; discovery adapter triage-lora-v5/epoch-1</p>
+</main></body></html>

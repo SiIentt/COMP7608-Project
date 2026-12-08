@@ -1,0 +1,27 @@
+{
+ "summary": {
+  "format": {
+   "windows": 15,
+   "none": 14,
+   "findings": 1,
+   "quote_ok": 1,
+   "quote_bad": 0,
+   "parse_bad": 0
+  }
+ },
+ "windows": [
+  {
+   "window_id": "B03@22-378",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 351,
+     "quote": "assembly {"
+    }
+   ],
+   "quote_ok": [
+    true
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "tx-origin": "access_control",
+  "suicidal": "access_control",
+  "arbitrary-send": "access_control",
+  "arbitrary-send-eth": "access_control",
+  "reentrancy-eth": "reentrancy",
+  "reentrancy-no-eth": "reentrancy",
+  "reentrancy-unlimited-gas": "reentrancy",
+  "timestamp": "time_manipulation",
+  "weak-prng": "bad_randomness",
+  "unchecked-lowlevel": "unchecked_low_level_calls",
+  "unchecked-send": "unchecked_low_level_calls",
+  "divide-before-multiply": "arithmetic"
+}

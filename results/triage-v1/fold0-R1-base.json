@@ -1,0 +1,148 @@
+{
+  "label": "run",
+  "run_rows": 926,
+  "repaired": 28,
+  "scored": 926,
+  "contracts": 44,
+  "json_valid": 0.9946,
+  "evidence_valid": 0.8499,
+  "empty_quote": 0.0,
+  "pred_dist": {
+    "confirmed": 583,
+    "insufficient": 309,
+    "likely": 29,
+    "null": 5
+  },
+  "macro_by_contract": {
+    "json_valid": 0.9947,
+    "evidence_valid": 0.895
+  },
+  "by_detector": {
+    "arbitrary-send-eth": {
+      "n": 285,
+      "json_valid": 1.0,
+      "evidence_valid": 0.814,
+      "pred": {
+        "confirmed": 245,
+        "insufficient": 38,
+        "likely": 2
+      }
+    },
+    "reentrancy-unlimited-gas": {
+      "n": 213,
+      "json_valid": 1.0,
+      "evidence_valid": 0.8075,
+      "pred": {
+        "confirmed": 94,
+        "insufficient": 102,
+        "likely": 17
+      }
+    },
+    "timestamp": {
+      "n": 135,
+      "json_valid": 0.9852,
+      "evidence_valid": 0.9852,
+      "pred": {
+        "confirmed": 86,
+        "insufficient": 39,
+        "null": 2,
+        "likely": 8
+      }
+    },
+    "tx-origin": {
+      "n": 116,
+      "json_valid": 1.0,
+      "evidence_valid": 0.9397,
+      "pred": {
+        "confirmed": 57,
+        "insufficient": 59
+      }
+    },
+    "unchecked-send": {
+      "n": 73,
+      "json_valid": 1.0,
+      "evidence_valid": 0.9315,
+      "pred": {
+        "confirmed": 32,
+        "insufficient": 41
+      }
+    },
+    "reentrancy-eth": {
+      "n": 40,
+      "json_valid": 0.975,
+      "evidence_valid": 0.4,
+      "pred": {
+        "confirmed": 31,
+        "insufficient": 7,
+        "likely": 1,
+        "null": 1
+      }
+    },
+    "weak-prng": {
+      "n": 25,
+      "json_valid": 0.92,
+      "evidence_valid": 0.92,
+      "pred": {
+        "confirmed": 16,
+        "insufficient": 7,
+        "null": 2
+      }
+    },
+    "reentrancy-no-eth": {
+      "n": 22,
+      "json_valid": 1.0,
+      "evidence_valid": 1.0,
+      "pred": {
+        "confirmed": 10,
+        "insufficient": 11,
+        "likely": 1
+      }
+    },
+    "unchecked-lowlevel": {
+      "n": 10,
+      "json_valid": 1.0,
+      "evidence_valid": 0.5,
+      "pred": {
+        "confirmed": 5,
+        "insufficient": 5
+      }
+    },
+    "divide-before-multiply": {
+      "n": 7,
+      "json_valid": 1.0,
+      "evidence_valid": 1.0,
+      "pred": {
+        "confirmed": 7
+      }
+    }
+  },
+  "gold": {
+    "n": 79,
+    "verdict_acc": 0.519,
+    "worth_fix_precision": 0.8596,
+    "worth_fix_recall": 0.7206,
+    "confusion": {
+      "confirmed->confirmed": 36,
+      "confirmed->insufficient": 15,
+      "confirmed->likely": 2,
+      "insufficient->confirmed": 8,
+      "insufficient->insufficient": 3,
+      "likely->None": 1,
+      "likely->confirmed": 9,
+      "likely->insufficient": 3,
+      "likely->likely": 2
+    },
+    "gold_dist": {
+      "confirmed": 53,
+      "insufficient": 11,
+      "likely": 15
+    },
+    "macro_by_contract": {
+      "verdict_acc": 0.5411,
+      "worth_fix_precision": 0.822,
+      "worth_fix_recall": 0.7049,
+      "overclaim": 0.8929
+    },
+    "contracts": 4
+  }
+}

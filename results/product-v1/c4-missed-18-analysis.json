@@ -1,0 +1,226 @@
+{
+ "benchmark": "Code4rena 52 windows (32 audited positives, blind-c4-v1)",
+ "target_arm": "base_ctx_cot",
+ "pos_total": 32,
+ "pos_hit": 14,
+ "missed_total": 18,
+ "categories": [
+  {
+   "id": "subtle_arithmetic_precision",
+   "label": "Subtle arithmetic / underflow / fee precision edge cases",
+   "count": 7,
+   "share": 0.3889,
+   "windows": [
+    {
+     "window_id": "c4:curves/Curves.getPrice@180-187",
+     "contest": "2024-01-curves",
+     "contract": "Curves",
+     "function": "getPrice",
+     "lines": "180-187",
+     "auditor_finding": "integer underflow",
+     "caught_by_other_7b_arms": ["base_cot_v2"],
+     "failure_mode": "Conservative CoT abstained on arithmetic formula edge cases (safe supply/amount bounds not flagged)."
+    },
+    {
+     "window_id": "c4:curves/Curves.getSellPrice@193-195",
+     "contest": "2024-01-curves",
+     "contract": "Curves",
+     "function": "getSellPrice",
+     "lines": "193-195",
+     "auditor_finding": "underflow on nonexistent supply",
+     "caught_by_other_7b_arms": ["v7_anon"],
+     "failure_mode": "Missed supply - amount subtraction underflow inside helper call getPrice(curvesTokenSubject) when supply is zero."
+    },
+    {
+     "window_id": "c4:curves/FeeSplitter.updateFeeCredit@63-71",
+     "contest": "2024-01-curves",
+     "contract": "FeeSplitter",
+     "function": "updateFeeCredit",
+     "lines": "63-71",
+     "auditor_finding": "precision loss",
+     "caught_by_other_7b_arms": ["v7_anon", "two_stage_s1_union"],
+     "failure_mode": "Missed cumulativeFeePerToken PRECISION scaling/rounding interaction during fee credit update."
+    },
+    {
+     "window_id": "c4:curves/FeeSplitter.getClaimableFees@73-78",
+     "contest": "2024-01-curves",
+     "contract": "FeeSplitter",
+     "function": "getClaimableFees",
+     "lines": "73-78",
+     "auditor_finding": "unclaimed fee accumulation",
+     "caught_by_other_7b_arms": ["v7_anon"],
+     "failure_mode": "Treated view accounting calculation as benign rather than tracking stale feeCredit offset accumulation."
+    },
+    {
+     "window_id": "c4:revert-lend/V3Oracle._requireMaxDifference@139-147",
+     "contest": "2024-03-revert-lend",
+     "contract": "V3Oracle",
+     "function": "_requireMaxDifference",
+     "lines": "139-147",
+     "auditor_finding": "division by zero",
+     "caught_by_other_7b_arms": ["v8_ep2", "two_stage_s1_union"],
+     "failure_mode": "Abstained instead of flagging potential division by zero when priceX96 is zero in ternary expression."
+    },
+    {
+     "window_id": "c4:wildcat/WildcatMarketToken.transfer@36-39",
+     "contest": "2023-10-wildcat",
+     "contract": "WildcatMarketToken",
+     "function": "transfer",
+     "lines": "36-39",
+     "auditor_finding": "underflow on transfer",
+     "caught_by_other_7b_arms": [],
+     "failure_mode": "3-line wrapper delegating to internal transfer logic; 7B stopped once nonReentrant modifier looked safe."
+    },
+    {
+     "window_id": "c4:wildcat/WildcatMarketToken.transferFrom@41-53",
+     "contest": "2023-10-wildcat",
+     "contract": "WildcatMarketToken",
+     "function": "transferFrom",
+     "lines": "41-53",
+     "auditor_finding": "underflow",
+     "caught_by_other_7b_arms": ["v7_anon", "v7_deanon"],
+     "failure_mode": "Abstained on allowance decrement / Solady-style arithmetic assumption under nonReentrant guard."
+    }
+   ]
+  },
+  {
+   "id": "defi_economics_oracle_invariants",
+   "label": "Multi-function DeFi economics, oracle manipulation & protocol invariants",
+   "count": 5,
+   "share": 0.2778,
+   "windows": [
+    {
+     "window_id": "c4:curves/Curves._transferFees@218-255",
+     "contest": "2024-01-curves",
+     "contract": "Curves",
+     "function": "_transferFees",
+     "lines": "218-255",
+     "auditor_finding": "protocol fee stuck on sell",
+     "caught_by_other_7b_arms": [],
+     "failure_mode": "Requires reasoning about asymmetric buy vs sell ETH destination when holdersFeePercent/protocolFeeDestination interact."
+    },
+    {
+     "window_id": "c4:curves/Curves._deployERC20@338-358",
+     "contest": "2024-01-curves",
+     "contract": "Curves",
+     "function": "_deployERC20",
+     "lines": "338-358",
+     "auditor_finding": "DoS when symbol unset",
+     "caught_by_other_7b_arms": [],
+     "failure_mode": "Requires cross-function counter/default-symbol lifecycle reasoning with setNameAndSymbol/buyCurvesTokenWithName."
+    },
+    {
+     "window_id": "c4:revert-lend/V3Oracle._getReferencePoolPriceX96@359-374",
+     "contest": "2024-03-revert-lend",
+     "contract": "V3Oracle",
+     "function": "_getReferencePoolPriceX96",
+     "lines": "359-374",
+     "auditor_finding": "spot price flashloan",
+     "caught_by_other_7b_arms": [],
+     "failure_mode": "Single-slot slot0/TWAP fallback semantics require DeFi oracle manipulation domain reasoning beyond 7B CoT."
+    },
+    {
+     "window_id": "c4:revert-lend/V3Vault._sendPositionValue@1032-1067",
+     "contest": "2024-03-revert-lend",
+     "contract": "V3Vault",
+     "function": "_sendPositionValue",
+     "lines": "1032-1067",
+     "auditor_finding": "missing slippage DoS",
+     "caught_by_other_7b_arms": [],
+     "failure_mode": "Zero-min-amount liquidity decrease / swap slippage tolerance invariant not present in generic security patterns."
+    },
+    {
+     "window_id": "c4:wildcat/WildcatMarketWithdrawals.queueWithdrawal@77-121",
+     "contest": "2023-10-wildcat",
+     "contract": "WildcatMarketWithdrawals",
+     "function": "queueWithdrawal",
+     "lines": "77-121",
+     "auditor_finding": "overflow DoS",
+     "caught_by_other_7b_arms": [],
+     "failure_mode": "Multi-batch withdrawal queueing / pendingWithdrawalExpiry state-machine accounting across calls."
+    }
+   ]
+  },
+  {
+   "id": "guarded_function_logic_callbacks",
+   "label": "Guarded-function logic errors, unvalidated config & untrusted callbacks",
+   "count": 4,
+   "share": 0.2222,
+   "windows": [
+    {
+     "window_id": "c4:revert-lend/Swapper._routerSwap@73-115",
+     "contest": "2024-03-revert-lend",
+     "contract": "Swapper",
+     "function": "_routerSwap",
+     "lines": "73-115",
+     "auditor_finding": "arbitrary swap data on router",
+     "caught_by_other_7b_arms": ["v7_anon"],
+     "failure_mode": "Internal helper trusting UniversalRouter call bytes; CoT treated internal visibility as benign."
+    },
+    {
+     "window_id": "c4:revert-lend/Automator.withdrawBalances@104-117",
+     "contest": "2024-03-revert-lend",
+     "contract": "Automator",
+     "function": "withdrawBalances",
+     "lines": "104-117",
+     "auditor_finding": "uninitialised loop",
+     "caught_by_other_7b_arms": [],
+     "failure_mode": "Early-stopped after seeing `if (msg.sender != withdrawer)` access check without auditing loop body logic."
+    },
+    {
+     "window_id": "c4:revert-lend/when.executeWithVault@87-94",
+     "contest": "2024-03-revert-lend",
+     "contract": "AutoCompound",
+     "function": "executeWithVault",
+     "lines": "87-94",
+     "auditor_finding": "missing nonReentrant",
+     "caught_by_other_7b_arms": [],
+     "failure_mode": "Early-stopped after seeing `if (!operators[msg.sender] || !vaults[vault])` guard; missed vault callback reentrancy."
+    },
+    {
+     "window_id": "c4:revert-lend/V3Oracle.setTokenConfig@201-236",
+     "contest": "2024-03-revert-lend",
+     "contract": "V3Oracle",
+     "function": "setTokenConfig",
+     "lines": "201-236",
+     "auditor_finding": "config validation gap / incomplete mode guard",
+     "caught_by_other_7b_arms": [],
+     "failure_mode": "Early-stopped on seeing `external onlyOwner` modifier and overlooked incomplete parameter validation inside admin setter."
+    }
+   ]
+  },
+  {
+   "id": "single_function_unbounded_dos",
+   "label": "Unbounded array / proof gas-limit DoS in non-payment paths",
+   "count": 2,
+   "share": 0.1111,
+   "windows": [
+    {
+     "window_id": "c4:curves/Curves.transferAllCurvesTokens@302-311",
+     "contest": "2024-01-curves",
+     "contract": "Curves",
+     "function": "transferAllCurvesTokens",
+     "lines": "302-311",
+     "auditor_finding": "DoS block gas limit",
+     "caught_by_other_7b_arms": [],
+     "failure_mode": "Step 3 checked external-call loops rather than pure storage/internal-call loops over unbounded ownedCurvesTokenSubjects."
+    },
+    {
+     "window_id": "c4:curves/Curves.verifyMerkle@422-426",
+     "contest": "2024-01-curves",
+     "contract": "Curves",
+     "function": "verifyMerkle",
+     "lines": "422-426",
+     "auditor_finding": "unbounded proof length",
+     "caught_by_other_7b_arms": [],
+     "failure_mode": "5-line wrapper around MerkleProof.verify treated as standard OZ library usage without bounding proof array."
+    }
+   ]
+  }
+ ],
+ "key_takeaways": [
+  "Conservative abstention on subtle arithmetic accounts for 7/18 (38.9%) of misses; notably, 5 of those 7 were triggered by legacy pattern/lens detectors (detect-v7, two_stage_s1_union, or v8_ep2), showing clear complementarity between specialized arithmetic detectors and CoT.",
+  "DeFi economic / oracle / cross-function lifecycle invariants (5/18, 27.8%) were missed by EVERY tested 7B arm (0/5 hit across v7, v8, single-stage, and dual-lens), marking a genuine 7B reasoning & cross-contract context ceiling.",
+  "Guard-present early stopping accounts for 4/18 (22.2%): once base_ctx_cot identifies onlyOwner or role checks, it tends to stop auditing downstream config validation, loop initialization, or reentrancy inside guarded functions."
+ ]
+}

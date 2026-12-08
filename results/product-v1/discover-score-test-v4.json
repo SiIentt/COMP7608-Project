@@ -1,0 +1,1716 @@
+{
+ "summary": {
+  "format": {
+   "windows": 351,
+   "none": 331,
+   "findings": 257,
+   "quote_ok": 0,
+   "quote_bad": 257,
+   "parse_bad": 793
+  },
+  "rows": 351,
+  "valid": 1.0,
+  "states": {
+   "valid": 351
+  },
+  "macro_f1": 0.18094541910331385,
+  "matched": 232,
+  "targets": 1592,
+  "out_of_window": 0,
+  "classes": {
+   "access_control": 0.267,
+   "arithmetic": 0,
+   "bad_randomness": 0,
+   "denial_of_service": 0,
+   "front_running": 0,
+   "other": 0,
+   "reentrancy": 0.316,
+   "time_manipulation": 0.625,
+   "unchecked_low_level_calls": 0.421
+  }
+ },
+ "windows": [
+  {
+   "window_id": "sol:Unchecked-Send/39@7-78",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 12,
+     "quote": "function id3() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 15,
+     "quote": "function id4() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 18,
+     "quote": "function id6() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 23,
+     "quote": "function id9() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 31,
+     "quote": "function id12() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 41,
+     "quote": "function id14() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 44,
+     "quote": "function id15() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 48,
+     "quote": "function id19() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 60,
+     "quote": "function id22() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 76,
+     "quote": "function id24() payable public{]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Unchecked-Send/49@7-78",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 12,
+     "quote": "function id3() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 15,
+     "quote": "function id4() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 18,
+     "quote": "function id6() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 23,
+     "quote": "function id9() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 31,
+     "quote": "function id12() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 41,
+     "quote": "function id14() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 44,
+     "quote": "function id15() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 48,
+     "quote": "function id19() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 60,
+     "quote": "function id22() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 76,
+     "quote": "function id24() payable public{]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Timestamp-Dependency/39@7-91",
+   "findings": [
+    {
+     "category": "time_manipulation",
+     "line": 15,
+     "quote": "function id6 () public payable {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 25,
+     "quote": "function id8() view public returns (bool) {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 29,
+     "quote": "address id10"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 37,
+     "quote": "uint256 id14 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 44,
+     "quote": "function id17() view public returns (bool) {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 55,
+     "quote": "uint256 id19 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 60,
+     "quote": "address id24"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 75,
+     "quote": "uint256 id28 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 90,
+     "quote": "uint256 id30 = block.timestamp;]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Timestamp-Dependency/49@7-91",
+   "findings": [
+    {
+     "category": "time_manipulation",
+     "line": 15,
+     "quote": "function id6 () public payable {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 25,
+     "quote": "function id8() view public returns (bool) {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 29,
+     "quote": "address id10"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 37,
+     "quote": "uint256 id14 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 44,
+     "quote": "function id17() view public returns (bool) {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 55,
+     "quote": "uint256 id19 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 60,
+     "quote": "address id24"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 75,
+     "quote": "uint256 id28 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 90,
+     "quote": "uint256 id30 = block.timestamp;]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Timestamp-Dependency/43@25-152",
+   "findings": [
+    {
+     "category": "time_manipulation",
+     "line": 32,
+     "quote": "function id11() view public returns (bool) {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 37,
+     "quote": "uint256 id13 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 47,
+     "quote": "function id19() view public returns (bool) {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 56,
+     "quote": "address id21"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 68,
+     "quote": "address id25"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 78,
+     "quote": "function id28 () public payable {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 93,
+     "quote": "function id31 () public payable {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 108,
+     "quote": "address id34"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 116,
+     "quote": "function id38 () public payable {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 129,
+     "quote": "address id40"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 138,
+     "quote": "address id43;]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Re-entrancy/39@7-143",
+   "findings": [
+    {
+     "category": "reentrancy",
+     "line": 18,
+     "quote": "address payable id4"
+    },
+    {
+     "category": "reentrancy",
+     "line": 27,
+     "quote": "mapping(address => uint) id7"
+    },
+    {
+     "category": "reentrancy",
+     "line": 34,
+     "quote": "mapping(address => uint) id11"
+    },
+    {
+     "category": "reentrancy",
+     "line": 45,
+     "quote": "mapping(address => uint) id16"
+    },
+    {
+     "category": "reentrancy",
+     "line": 58,
+     "quote": "uint256 id21 =0"
+    },
+    {
+     "category": "reentrancy",
+     "line": 74,
+     "quote": "mapping(address => uint) id23"
+    },
+    {
+     "category": "reentrancy",
+     "line": 85,
+     "quote": "bool id25 = true"
+    },
+    {
+     "category": "reentrancy",
+     "line": 96,
+     "quote": "mapping(address => uint) id30"
+    },
+    {
+     "category": "reentrancy",
+     "line": 111,
+     "quote": "mapping(address => uint) id34"
+    },
+    {
+     "category": "reentrancy",
+     "line": 135,
+     "quote": "bool id37 = true;]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Re-entrancy/49@7-143",
+   "findings": [
+    {
+     "category": "reentrancy",
+     "line": 18,
+     "quote": "address payable id4"
+    },
+    {
+     "category": "reentrancy",
+     "line": 27,
+     "quote": "mapping(address => uint) id7"
+    },
+    {
+     "category": "reentrancy",
+     "line": 34,
+     "quote": "mapping(address => uint) id11"
+    },
+    {
+     "category": "reentrancy",
+     "line": 45,
+     "quote": "mapping(address => uint) id16"
+    },
+    {
+     "category": "reentrancy",
+     "line": 58,
+     "quote": "uint256 id21 =0"
+    },
+    {
+     "category": "reentrancy",
+     "line": 74,
+     "quote": "mapping(address => uint) id23"
+    },
+    {
+     "category": "reentrancy",
+     "line": 85,
+     "quote": "bool id25 = true"
+    },
+    {
+     "category": "reentrancy",
+     "line": 96,
+     "quote": "mapping(address => uint) id30"
+    },
+    {
+     "category": "reentrancy",
+     "line": 111,
+     "quote": "mapping(address => uint) id34"
+    },
+    {
+     "category": "reentrancy",
+     "line": 135,
+     "quote": "bool id37 = true;]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Unchecked-Send/4@28-157",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 32,
+     "quote": "function id8() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 35,
+     "quote": "function id10() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 39,
+     "quote": "function id12() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 42,
+     "quote": "function id14() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 45,
+     "quote": "function id16() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 49,
+     "quote": "function id18() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 52,
+     "quote": "function id20() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 56,
+     "quote": "function id22() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 59,
+     "quote": "function id24() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 62,
+     "quote": "function id26() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 65,
+     "quote": "function id28() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 95,
+     "quote": "function id32() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 101,
+     "quote": "function id33() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 107,
+     "quote": "function id34() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 133,
+     "quote": "function id36() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 145,
+     "quote": "function id38() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 155,
+     "quote": "function id39() payable public{]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:tx.origin/17@203-322",
+   "findings": [
+    {
+     "category": "access_control",
+     "line": 209,
+     "quote": "function id82(address id31, uint id32,address id83) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 215,
+     "quote": "function id85(address payable id36, uint id32,address id86) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 221,
+     "quote": "function id88(address payable id36, uint id32,address id89) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 226,
+     "quote": "function id91(address id31, uint id32,address id92) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 239,
+     "quote": "function id99(address payable id8,address id100) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 263,
+     "quote": "function id103(address id104) public{"
+    },
+    {
+     "category": "access_control",
+     "line": 274,
+     "quote": "function id106(address id31, uint id32,address id107) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 288,
+     "quote": "function id108(  address id109) public{"
+    },
+    {
+     "category": "access_control",
+     "line": 299,
+     "quote": "function id111(address id31, uint id32,address id112) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 311,
+     "quote": "function id114(address id115) public{"
+    },
+    {
+     "category": "access_control",
+     "line": 318,
+     "quote": "function id118(address payable id36, uint id32,address id119) public {"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Unhandled-Exceptions/17@218-356",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 223,
+     "quote": "function id79() public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 230,
+     "quote": "function id82(address payable id8) public {"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 235,
+     "quote": "bool public id84 = false"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 245,
+     "quote": "bool public id89 = false"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 263,
+     "quote": "function id99(address payable id8) public {"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 286,
+     "quote": "function id102(address payable id30) public payable{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 297,
+     "quote": "function id104(address payable id30) public payable{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 310,
+     "quote": "bool public id105 = false"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 327,
+     "quote": "function id110 () public"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 344,
+     "quote": "bool public id113 = false"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 354,
+     "quote": "function id117(address payable id38) public"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Timestamp-Dependency/4@28-161",
+   "findings": [
+    {
+     "category": "time_manipulation",
+     "line": 39,
+     "quote": "address id9"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 45,
+     "quote": "address id14"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 52,
+     "quote": "address id17"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 57,
+     "quote": "address id20"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 62,
+     "quote": "function id23 () public payable {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 73,
+     "quote": "address id26"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 79,
+     "quote": "function id29 () public payable {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 90,
+     "quote": "address id32"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 96,
+     "quote": "function id35 () public payable {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 106,
+     "quote": "function id38() view public returns (bool) {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 110,
+     "quote": "address id40"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 121,
+     "quote": "uint256 id44 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 144,
+     "quote": "address id46"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 153,
+     "quote": "function id48() view public returns (bool) {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 160,
+     "quote": "uint256 id49 = block.timestamp;]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Unchecked-Send/29@138-354",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 155,
+     "quote": "function id23() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 161,
+     "quote": "function id24() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 167,
+     "quote": "function id26() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 173,
+     "quote": "function id29() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 179,
+     "quote": "function id32() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 232,
+     "quote": "function id41() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 235,
+     "quote": "function id44() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 238,
+     "quote": "function id46() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 265,
+     "quote": "function id50() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 298,
+     "quote": "function id59() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 315,
+     "quote": "function id61() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 327,
+     "quote": "function id63() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 335,
+     "quote": "function id65() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 343,
+     "quote": "function id68() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 352,
+     "quote": "function id70() payable public{]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:tx.origin/4@28-187",
+   "findings": [
+    {
+     "category": "access_control",
+     "line": 34,
+     "quote": "function id10(address id11) public{"
+    },
+    {
+     "category": "access_control",
+     "line": 38,
+     "quote": "function id13(  address id14) public{"
+    },
+    {
+     "category": "access_control",
+     "line": 43,
+     "quote": "function id16(address payable id8,address id17) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 48,
+     "quote": "function id19(address id20) public{"
+    },
+    {
+     "category": "access_control",
+     "line": 52,
+     "quote": "function id22(address id4, uint id23,address id24) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 58,
+     "quote": "function id26(address id4, uint id23,address id27) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 63,
+     "quote": "function id29(address payable id8,address id30) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 69,
+     "quote": "function id32(address payable id8,address id33) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 74,
+     "quote": "function id35(address id36) public{"
+    },
+    {
+     "category": "access_control",
+     "line": 78,
+     "quote": "function id38(address id4, uint id23,address id39) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 83,
+     "quote": "function id41(  address id42) public{"
+    },
+    {
+     "category": "access_control",
+     "line": 114,
+     "quote": "function id46(address id4, uint id23,address id47) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 122,
+     "quote": "function id48(address id49) public{"
+    },
+    {
+     "category": "access_control",
+     "line": 129,
+     "quote": "function id50(address payable id51, uint id23,address id52) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 157,
+     "quote": "function id54(address id4, uint id23,address id55) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 171,
+     "quote": "function id57(address id4, uint id23,address id58) public {"
+    },
+    {
+     "category": "access_control",
+     "line": 183,
+     "quote": "function id59(address payable id51, uint id23,address id60) public {"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Re-entrancy/29@156-386",
+   "findings": [
+    {
+     "category": "reentrancy",
+     "line": 180,
+     "quote": "mapping(address => uint) id28"
+    },
+    {
+     "category": "reentrancy",
+     "line": 194,
+     "quote": "bool id30 = true"
+    },
+    {
+     "category": "reentrancy",
+     "line": 206,
+     "quote": "mapping(address => uint) id33"
+    },
+    {
+     "category": "reentrancy",
+     "line": 218,
+     "quote": "mapping(address => uint) id38"
+    },
+    {
+     "category": "reentrancy",
+     "line": 229,
+     "quote": "mapping(address => uint) id43"
+    },
+    {
+     "category": "reentrancy",
+     "line": 288,
+     "quote": "bool id54 = true"
+    },
+    {
+     "category": "reentrancy",
+     "line": 297,
+     "quote": "mapping(address => uint) id58"
+    },
+    {
+     "category": "reentrancy",
+     "line": 305,
+     "quote": "bool id61 = true"
+    },
+    {
+     "category": "reentrancy",
+     "line": 339,
+     "quote": "address payable id66"
+    },
+    {
+     "category": "reentrancy",
+     "line": 378,
+     "quote": "mapping(address => uint) id77;]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Timestamp-Dependency/29@150-359",
+   "findings": [
+    {
+     "category": "time_manipulation",
+     "line": 174,
+     "quote": "address id29"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 182,
+     "quote": "function id31 () public payable {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 195,
+     "quote": "address id34"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 204,
+     "quote": "address id38"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 213,
+     "quote": "address id42"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 268,
+     "quote": "uint256 id52 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 270,
+     "quote": "uint256 id55 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 272,
+     "quote": "uint256 id57 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 283,
+     "quote": "uint256 id60 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 291,
+     "quote": "uint256 id62 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 300,
+     "quote": "function id63 () public payable {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 340,
+     "quote": "address id73;]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Unchecked-Send/18@146-348",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 208,
+     "quote": "function id72() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 235,
+     "quote": "function id79() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 258,
+     "quote": "function id81() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 292,
+     "quote": "function id89() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 299,
+     "quote": "function id91() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 306,
+     "quote": "function id93() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 312,
+     "quote": "function id95() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 322,
+     "quote": "function id96() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 330,
+     "quote": "function id100() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 339,
+     "quote": "function id103() payable public{]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Unhandled-Exceptions/4@28-214",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 33,
+     "quote": "function id9(uint id10, uint id11, address payable id12) public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 39,
+     "quote": "function id15 () public"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 50,
+     "quote": "function id18() public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 56,
+     "quote": "function id21(address payable id22) public payable{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 60,
+     "quote": "function id24(address payable id8) public {"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 65,
+     "quote": "function id26() public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 74,
+     "quote": "bool public id30 = false"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 85,
+     "quote": "function id35(address payable id36) public"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 88,
+     "quote": "function id38(address payable id22) public payable{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 92,
+     "quote": "function id40(address payable id22) public payable{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 96,
+     "quote": "bool public id42 = false"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 133,
+     "quote": "function id49 () public"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 146,
+     "quote": "bool public id51 = false"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 156,
+     "quote": "function id53(address payable id36) public"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 182,
+     "quote": "function id55() public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 197,
+     "quote": "bool public id58 = false"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 211,
+     "quote": "function id60(address id8) public {]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Unhandled-Exceptions/18@174-371",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 193,
+     "quote": "function id66 () public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 204,
+     "quote": "function id71() public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 213,
+     "quote": "function id75 () public"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 223,
+     "quote": "function id78(address payable id29) public payable{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 231,
+     "quote": "function id80 () public"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 234,
+     "quote": "function id85 () public"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 244,
+     "quote": "function id88(uint id89, uint id90, address payable id91) public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 250,
+     "quote": "bool public id94 = false"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 263,
+     "quote": "function id101(address payable id29) public payable{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 267,
+     "quote": "function id103(uint id89, uint id90, address payable id104)public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 273,
+     "quote": "function id107(address payable id29) public payable{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 277,
+     "quote": "function id109(address payable id29) public payable{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 282,
+     "quote": "function id111(address id9) public {"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 312,
+     "quote": "function id116(address payable id9) public {"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 340,
+     "quote": "function id123() public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 366,
+     "quote": "function id126(address payable id9) public {"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Timestamp-Dependency/4@28-206",
+   "findings": [
+    {
+     "category": "time_manipulation",
+     "line": 39,
+     "quote": "address id9"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 45,
+     "quote": "address id14"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 52,
+     "quote": "address id17"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 57,
+     "quote": "address id20"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 62,
+     "quote": "function id23 () public payable {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 73,
+     "quote": "address id26"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 79,
+     "quote": "function id29 () public payable {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 90,
+     "quote": "address id32"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 96,
+     "quote": "function id35 () public payable {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 106,
+     "quote": "function id38() view public returns (bool) {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 110,
+     "quote": "address id40"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 121,
+     "quote": "uint256 id44 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 144,
+     "quote": "address id46"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 153,
+     "quote": "function id48() view public returns (bool) {"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 160,
+     "quote": "uint256 id49 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 185,
+     "quote": "uint256 id51 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 196,
+     "quote": "uint256 id53 = block.timestamp"
+    },
+    {
+     "category": "time_manipulation",
+     "line": 205,
+     "quote": "uint256 id54 = block.timestamp; ]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "window_id": "sol:Unchecked-Send/18@146-474",
+   "findings": [
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 208,
+     "quote": "function id72() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 235,
+     "quote": "function id79() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 258,
+     "quote": "function id81() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 292,
+     "quote": "function id89() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 299,
+     "quote": "function id91() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 306,
+     "quote": "function id93() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 312,
+     "quote": "function id95() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 322,
+     "quote": "function id96() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 330,
+     "quote": "function id100() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 339,
+     "quote": "function id103() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 349,
+     "quote": "function id104() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 359,
+     "quote": "function id105() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 384,
+     "quote": "function id108() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 401,
+     "quote": "function id109() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 425,
+     "quote": "function id110() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 436,
+     "quote": "function id111() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 451,
+     "quote": "function id113() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 461,
+     "quote": "function id114() payable public{"
+    },
+    {
+     "category": "unchecked_low_level_calls",
+     "line": 471,
+     "quote": "function id117() payable public{]"
+    }
+   ],
+   "quote_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ ]
+}

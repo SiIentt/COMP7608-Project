@@ -1,0 +1,141 @@
+{"cid": "a6c-0017", "verdict": "insufficient", "clause": "N2", "note": "fixed privileged recipient: if (!owner.send(this.balance)) th~"}
+{"cid": "a6c-0511", "verdict": "confirmed", "clause": "U", "note": "no negative evidence in slice"}
+{"cid": "a6c-0001", "verdict": "confirmed", "clause": "N6", "note": "state write delete m_txs[_h]; at L284 after call"}
+{"cid": "a6c-0081", "verdict": "confirmed", "clause": "N6", "note": "state write balances_re_ent8[msg.sender] = 0; at L291 after call"}
+{"cid": "a6c-0018", "verdict": "confirmed", "clause": "N6", "note": "state write numTransfers++; at L375 after call"}
+{"cid": "a6c-0026", "verdict": "confirmed", "clause": "N6", "note": "state write userDetails[msg.sender][tokenaddr~ at L283 after call"}
+{"cid": "a6c-0027", "verdict": "confirmed", "clause": "N6", "note": "state write feeAmount[admin][tokenAddr]=0; at L305 after call"}
+{"cid": "a6c-0084", "verdict": "confirmed", "clause": "N6", "note": "state write userDetails[msg.sender][tokenaddr~ at L309 after call"}
+{"cid": "a6c-0085", "verdict": "confirmed", "clause": "N6", "note": "state write feeAmount[admin][tokenAddr]=0; at L335 after call"}
+{"cid": "a6c-0238", "verdict": "confirmed", "clause": "N6", "note": "state write userDetails[msg.sender][tokenaddr~ at L452 after call"}
+{"cid": "a6c-0239", "verdict": "confirmed", "clause": "N6", "note": "state write feeAmount[admin][tokenAddr]=0; at L483 after call"}
+{"cid": "a6c-0349", "verdict": "confirmed", "clause": "N6", "note": "state write userDetails[msg.sender][tokenaddr~ at L258 after call"}
+{"cid": "a6c-0350", "verdict": "confirmed", "clause": "N6", "note": "state write feeAmount[admin][tokenAddr]=0; at L279 after call"}
+{"cid": "a6c-0518", "verdict": "confirmed", "clause": "N6", "note": "state write userDetails[msg.sender][tokenaddr~ at L187 after call"}
+{"cid": "a6c-0519", "verdict": "confirmed", "clause": "N6", "note": "state write feeAmount[admin][tokenAddr]=0; at L207 after call"}
+{"cid": "a6c-0573", "verdict": "confirmed", "clause": "N6", "note": "state write staker[msg.sender].redeem = true; at L144 after call"}
+{"cid": "a6c-0618", "verdict": "confirmed", "clause": "N6", "note": "state write userDetails[msg.sender][tokenaddr~ at L243 after call"}
+{"cid": "a6c-0619", "verdict": "confirmed", "clause": "N6", "note": "state write feeAmount[admin][tokenAddr]=0; at L264 after call"}
+{"cid": "a6c-0685", "verdict": "confirmed", "clause": "N6", "note": "state write staker[msg.sender].redeem = true; at L204 after call"}
+{"cid": "a6c-0765", "verdict": "confirmed", "clause": "N6", "note": "state write userDetails[msg.sender][tokenaddr~ at L223 after call"}
+{"cid": "a6c-0766", "verdict": "confirmed", "clause": "N6", "note": "state write feeAmount[admin][tokenAddr]=0; at L245 after call"}
+{"cid": "a6c-0845", "verdict": "confirmed", "clause": "N6", "note": "state write staker[msg.sender].redeem = true; at L179 after call"}
+{"cid": "a6c-0028", "verdict": "confirmed", "clause": "N6", "note": "state write userDetails[msg.sender][address(0~ at L275 after call"}
+{"cid": "a6c-0029", "verdict": "confirmed", "clause": "N6", "note": "state write feeAmount[admin][address(0)]=0; at L299 after call"}
+{"cid": "a6c-0100", "verdict": "confirmed", "clause": "N6", "note": "state write userDetails[msg.sender][address(0~ at L301 after call"}
+{"cid": "a6c-0258", "verdict": "confirmed", "clause": "N6", "note": "state write userDetails[msg.sender][address(0~ at L444 after call"}
+{"cid": "a6c-0259", "verdict": "confirmed", "clause": "N6", "note": "state write feeAmount[admin][address(0)]=0; at L477 after call"}
+{"cid": "a6c-0352", "verdict": "confirmed", "clause": "N6", "note": "state write feeAmount[admin][address(0)]=0; at L273 after call"}
+{"cid": "a6c-0520", "verdict": "confirmed", "clause": "N6", "note": "state write userDetails[msg.sender][address(0~ at L179 after call"}
+{"cid": "a6c-0521", "verdict": "confirmed", "clause": "N6", "note": "state write feeAmount[admin][address(0)]=0; at L201 after call"}
+{"cid": "a6c-0624", "verdict": "confirmed", "clause": "N6", "note": "state write feeAmount[admin][address(0)]=0; at L258 after call"}
+{"cid": "a6c-0768", "verdict": "confirmed", "clause": "N6", "note": "state write feeAmount[admin][address(0)]=0; at L239 after call"}
+{"cid": "a6c-0012", "verdict": "likely", "clause": "N5", "note": "timestamp only for unlock accounting; no transfer within 4 lines"}
+{"cid": "a6c-0015", "verdict": "likely", "clause": "N5", "note": "timestamp only for unlock accounting; no transfer within 4 lines"}
+{"cid": "a6c-0353", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0354", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0355", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0356", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0357", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0358", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0359", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0360", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0362", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0363", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0364", "verdict": "confirmed", "clause": "N5", "note": "timestamp gates transfer: msg.sender.transfer(address(this)~ (L144)"}
+{"cid": "a6c-0367", "verdict": "confirmed", "clause": "N5", "note": "timestamp gates transfer: msg.sender.transfer(address(this)~ (L172)"}
+{"cid": "a6c-0368", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0370", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0372", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0373", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0374", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0375", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0388", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0389", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0390", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0391", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0393", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0394", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0395", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0396", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0398", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0400", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0402", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0403", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0404", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0405", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0406", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0407", "verdict": "confirmed", "clause": "N5", "note": "timestamp gates transfer: msg.sender.transfer(address(this)~ (L437)"}
+{"cid": "a6c-0422", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0423", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0424", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0425", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0426", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0427", "verdict": "confirmed", "clause": "N5", "note": "timestamp gates transfer: msg.sender.transfer(address(this)~ (L90)"}
+{"cid": "a6c-0429", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0430", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0431", "verdict": "confirmed", "clause": "N5", "note": "timestamp gates transfer: msg.sender.transfer(address(this)~ (L119)"}
+{"cid": "a6c-0434", "verdict": "confirmed", "clause": "N5", "note": "timestamp gates transfer: msg.sender.transfer(address(this)~ (L145)"}
+{"cid": "a6c-0435", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0437", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0438", "verdict": "confirmed", "clause": "N5", "note": "timestamp gates transfer: require(token.transfer(msg.sender~ (L199)"}
+{"cid": "a6c-0440", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0441", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0442", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0443", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0450", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0451", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0458", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0459", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0460", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0461", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0462", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0463", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0464", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0465", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0466", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0469", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0471", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0472", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0473", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0474", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0476", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0477", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0478", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0480", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0482", "verdict": "likely", "clause": "N5", "note": "timestamp only in read-only return; no transfer within 4 lines"}
+{"cid": "a6c-0483", "verdict": "likely", "clause": "N5", "note": "timestamp only gates a winner state write; no transfer within 4 lines"}
+{"cid": "a6c-0769", "verdict": "insufficient", "clause": "N3", "note": "guard at L6 only; no write or transfer after"}
+{"cid": "a6c-0770", "verdict": "insufficient", "clause": "N3", "note": "guard at L10 only; no write or transfer after"}
+{"cid": "a6c-0771", "verdict": "confirmed", "clause": "N3", "note": "guard then transfer: _recipient.transfer(address(this)~ (L15)"}
+{"cid": "a6c-0788", "verdict": "insufficient", "clause": "N3", "note": "guard at L205 only; no write or transfer after"}
+{"cid": "a6c-0790", "verdict": "insufficient", "clause": "N3", "note": "guard at L252 only; no write or transfer after"}
+{"cid": "a6c-0792", "verdict": "insufficient", "clause": "N3", "note": "guard at L418 only; no write or transfer after"}
+{"cid": "a6c-0814", "verdict": "insufficient", "clause": "N3", "note": "guard at L186 only; no write or transfer after"}
+{"cid": "a6c-0815", "verdict": "insufficient", "clause": "N3", "note": "guard at L203 only; no write or transfer after"}
+{"cid": "a6c-0817", "verdict": "insufficient", "clause": "N3", "note": "guard at L239 only; no write or transfer after"}
+{"cid": "a6c-0822", "verdict": "insufficient", "clause": "N3", "note": "guard at L330 only; no write or transfer after"}
+{"cid": "a6c-0824", "verdict": "insufficient", "clause": "N3", "note": "guard at L369 only; no write or transfer after"}
+{"cid": "a6c-0829", "verdict": "insufficient", "clause": "N3", "note": "guard at L420 only; no write or transfer after"}
+{"cid": "a6c-0850", "verdict": "insufficient", "clause": "N3", "note": "guard at L29 only; no write or transfer after"}
+{"cid": "a6c-0852", "verdict": "insufficient", "clause": "N3", "note": "guard at L82 only; no write or transfer after"}
+{"cid": "a6c-0853", "verdict": "confirmed", "clause": "N3", "note": "guard then transfer: to.call.value(amount); (L87)"}
+{"cid": "a6c-0863", "verdict": "insufficient", "clause": "N3", "note": "guard at L145 only; no write or transfer after"}
+{"cid": "a6c-0874", "verdict": "insufficient", "clause": "N3", "note": "guard at L20 only; no write or transfer after"}
+{"cid": "a6c-0876", "verdict": "insufficient", "clause": "N3", "note": "guard at L73 only; no write or transfer after"}
+{"cid": "a6c-0900", "verdict": "confirmed", "clause": "N3", "note": "guard then transfer: to.call.value(amount); (L31)"}
+{"cid": "a6c-0902", "verdict": "confirmed", "clause": "N3", "note": "guard then transfer: receiver.transfer(amount); (L40)"}
+{"cid": "a6c-0912", "verdict": "insufficient", "clause": "N3", "note": "guard at L152 only; no write or transfer after"}
+{"cid": "a6c-0913", "verdict": "insufficient", "clause": "N3", "note": "guard at L162 only; no write or transfer after"}
+{"cid": "a6c-0915", "verdict": "insufficient", "clause": "N3", "note": "guard at L182 only; no write or transfer after"}
+{"cid": "a6c-0918", "verdict": "confirmed", "clause": "N3", "note": "guard then transfer: to.call.value(amount); (L204)"}
+{"cid": "a6c-0925", "verdict": "insufficient", "clause": "N3", "note": "guard at L270 only; no write or transfer after"}
+{"cid": "a6c-0691", "verdict": "confirmed", "clause": "N4", "note": "return value dropped: dst.call.value(msg.value)(\"\");"}
+{"cid": "a6c-0019", "verdict": "confirmed", "clause": "N4", "note": "return value dropped: owner.send(this.balance - SubX);"}
+{"cid": "a6c-0628", "verdict": "confirmed", "clause": "N4", "note": "return value dropped: dst.send(msg.value);"}
+{"cid": "a6c-0633", "verdict": "confirmed", "clause": "N4", "note": "return value dropped: callee.send(5 ether);"}
+{"cid": "a6c-0671", "verdict": "confirmed", "clause": "N4", "note": "return value dropped: callee.send(5 ether);"}
+{"cid": "a6c-0696", "verdict": "confirmed", "clause": "N4", "note": "return value dropped: callee.send(5 ether);"}
+{"cid": "a6c-0703", "verdict": "confirmed", "clause": "N4", "note": "return value dropped: {addr.send (4 ether); }"}
+{"cid": "a6c-0734", "verdict": "confirmed", "clause": "N4", "note": "return value dropped: callee.send(5 ether);"}
+{"cid": "a6c-0748", "verdict": "confirmed", "clause": "N4", "note": "return value dropped: msg.sender.send(address(this).bal~"}
